@@ -1,24 +1,25 @@
 <!DOCTYPE html>
-<html lang="ms" class="dark">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#06070b" />
+  <meta name="theme-color" content="#09090b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Lyra" />
   <link rel="manifest" href="manifest.json" />
-  <title>Lyra — Liquid Glass Music</title>
+  <title>Lyra — Studio Music</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #06070b;
-      --accent-1: #6366f1;
-      --accent-2: #ec4899;
-      --accent-3: #06b6d4;
-      --glass-border: rgba(255, 255, 255, 0.15);
-      --glass-specular: rgba(255, 255, 255, 0.28);
+      --bg-app: #09090b;
+      --surface-1: #141418;
+      --surface-2: #1e1e24;
+      --surface-hover: #27272f;
+      --accent: #1ed760;
+      --accent-soft: rgba(30, 215, 96, 0.16);
+      --border-subtle: rgba(255, 255, 255, 0.08);
     }
 
     * {
@@ -30,93 +31,67 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg-base);
-      color: #f8fafc;
+      background: var(--bg-app);
+      color: #f4f4f5;
       height: 100%;
       overflow: hidden;
       user-select: none;
     }
 
-    /* Ringan: blur lebih rendah dan gerak halus */
-    .aurora-canvas {
+    .top-glow {
       position: fixed;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 480px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(30, 215, 96, 0.18) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 72%);
       pointer-events: none;
-      background: radial-gradient(circle at 50% 0%, rgba(32, 36, 62, 0.55), #06070b 78%);
+      z-index: 0;
     }
 
-    .aurora-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(44px);
-      opacity: 0.36;
-      will-change: transform;
-      animation: liquidDrift 18s infinite alternate ease-in-out;
+    .card-surface {
+      background: var(--surface-1);
+      border: 1px solid var(--border-subtle);
+      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
     }
 
-    .orb-1 { width: 290px; height: 290px; top: -70px; left: -60px; background: var(--accent-1); }
-    .orb-2 { width: 280px; height: 280px; bottom: 10%; right: -70px; background: var(--accent-2); animation-delay: -6s; }
-    .orb-3 { width: 220px; height: 220px; top: 42%; left: 22%; background: var(--accent-3); opacity: 0.22; animation-delay: -11s; }
-
-    @keyframes liquidDrift {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(18px, -14px, 0) scale(1.06); }
-      100% { transform: translate3d(-14px, 18px, 0) scale(0.96); }
+    .card-surface:active {
+      transform: scale(0.985);
+      background: var(--surface-hover);
     }
 
-    /* Liquid Glass enteng tanpa mask berlapis di setiap item */
-    .liquid-glass {
-      position: relative;
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.11) 0%,
-        rgba(255, 255, 255, 0.04) 55%,
-        rgba(255, 255, 255, 0.08) 100%
-      );
-      backdrop-filter: blur(16px) saturate(165%);
-      -webkit-backdrop-filter: blur(16px) saturate(165%);
-      border: 1px solid var(--glass-border);
-      box-shadow:
-        0 10px 24px -10px rgba(0, 0, 0, 0.6),
-        inset 0 1px 0 var(--glass-specular);
+    .glass-bar {
+      background: rgba(18, 18, 22, 0.88);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .liquid-dock {
-      background: linear-gradient(180deg, rgba(28, 32, 48, 0.82) 0%, rgba(11, 13, 21, 0.92) 100%);
-      backdrop-filter: blur(20px) saturate(175%);
-      -webkit-backdrop-filter: blur(20px) saturate(175%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    .pill-btn {
+      transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
     }
 
     .touch-surface {
       will-change: transform;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
     .touch-surface.dragging {
       transition: none;
     }
 
-    .spring-btn {
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
-    }
-
-    .spring-btn:active {
-      transform: scale(0.95);
-    }
-
     .now-playing-sheet {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: linear-gradient(180deg, rgba(14, 16, 26, 0.94) 0%, rgba(6, 7, 11, 0.98) 100%);
-      backdrop-filter: blur(24px) saturate(175%);
-      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      background: linear-gradient(180deg, #1b2620 0%, #0d0e11 48%, #09090b 100%);
       transform: translate3d(0, 102%, 0);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
       will-change: transform;
@@ -132,36 +107,25 @@
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       border-radius: 999px;
-      height: 5px;
+      height: 4px;
       outline: none;
     }
 
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: #ffffff;
       cursor: pointer;
     }
-
-    .eq-bar {
-      width: 3px;
-      border-radius: 99px;
-      background: linear-gradient(to top, var(--accent-1), var(--accent-2));
-      transition: height 0.12s ease;
-    }
   </style>
 </head>
 <body>
-  <div class="aurora-canvas">
-    <div class="aurora-orb orb-1"></div>
-    <div class="aurora-orb orb-2"></div>
-    <div class="aurora-orb orb-3"></div>
-  </div>
+  <div class="top-glow"></div>
 
   <audio id="audioEngine" preload="metadata"></audio>
   <input type="file" id="offlineFileInput" accept="audio/*,.mp3,.flac,.wav,.ogg,.m4a" multiple class="hidden" />
@@ -172,103 +136,111 @@
   <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md"></div>
 
   <div class="relative z-10 flex flex-col h-full max-w-lg mx-auto">
-    <header class="px-5 pt-4 pb-3 flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl liquid-glass flex items-center justify-center">
-          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+    <!-- Top Header ala App Streaming -->
+    <header class="px-4 pt-4 pb-2 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-[#1ed760] text-zinc-950 flex items-center justify-center font-black shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
           </svg>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-xl font-extrabold tracking-tight text-white">Lyra</h1>
-            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-indigo-300">Liquid</span>
-          </div>
-          <p id="networkStatusText" class="text-[11px] text-emerald-400 flex items-center gap-1.5 font-medium">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Dalam Talian • Sedia
-          </p>
+          <h1 id="greetingTitle" class="text-lg font-extrabold tracking-tight text-white leading-tight">Lyra Studio</h1>
+          <p id="networkStatusText" class="text-[11px] text-emerald-400 font-medium">● Online • Siap diputar</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="openSleepModal()" class="spring-btn w-10 h-10 rounded-2xl liquid-glass flex items-center justify-center text-slate-200" title="Pemasa Tidur">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+      <div class="flex items-center gap-1.5">
+        <button onclick="openSleepModal()" class="pill-btn w-9 h-9 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-200" title="Sleep Timer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
           </svg>
         </button>
-        <button onclick="openEqModal()" class="spring-btn w-10 h-10 rounded-2xl liquid-glass flex items-center justify-center text-slate-200" title="Equalizer 5-Jalur">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+        <button onclick="openEqModal()" class="pill-btn w-9 h-9 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-200" title="Equalizer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>
           </svg>
         </button>
       </div>
     </header>
 
-    <div class="px-5 pb-3 shrink-0">
-      <div class="liquid-glass p-1.5 rounded-2xl grid grid-cols-2 gap-1.5">
-        <button id="modeOfflineBtn" onclick="switchSourceMode('offline')" class="spring-btn py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 bg-white text-slate-950">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-          </svg>
-          Offline (HP)
-        </button>
-        <button id="modeOnlineBtn" onclick="switchSourceMode('online')" class="spring-btn py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 text-slate-300 hover:text-white">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/>
-          </svg>
-          Online (YouTube)
-        </button>
-      </div>
+    <!-- Filter Chips Bar -->
+    <div class="px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+      <button id="chip-offline" onclick="switchSourceMode('offline')" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1ed760] text-zinc-950 shrink-0">
+        Offline (HP)
+      </button>
+      <button id="chip-online" onclick="switchSourceMode('online')" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0">
+        YouTube
+      </button>
+      <button onclick="shufflePlayCurrentMode()" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0">
+        Acak Cepat
+      </button>
+      <button onclick="switchTab('library')" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0">
+        Playlist
+      </button>
     </div>
 
-    <main id="mainScroll" class="flex-1 overflow-y-auto no-scrollbar px-5 pb-44">
+    <!-- Main Content -->
+    <main id="mainScroll" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-1 pb-44">
       <div id="swipeStage" class="touch-surface">
+
         <!-- TAB 1: UTAMA -->
         <section id="view-home" class="space-y-4">
-          <div id="offlineBar" class="liquid-glass rounded-3xl p-3.5 flex items-center justify-between gap-3">
+          <!-- Quick Grid ala Spotify Home -->
+          <div id="quickMixGrid" class="grid grid-cols-2 gap-2"></div>
+
+          <!-- Source Action Box -->
+          <div id="offlineBar" class="card-surface rounded-xl p-3 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <p class="text-xs font-bold text-white">Lagu Tersimpan di Peranti</p>
-              <p id="offlineSyncStatus" class="text-[11px] text-slate-300/80 truncate">Auto-muncul dari storan tersimpan</p>
+              <p class="text-xs font-bold text-white">Penyimpanan Lokal HP</p>
+              <p id="offlineSyncStatus" class="text-[11px] text-zinc-400 truncate">Otomatis muncul dari penyimpanan tersimpan</p>
             </div>
-            <button onclick="triggerOfflinePicker()" class="spring-btn px-3.5 py-2 rounded-xl bg-white text-slate-950 text-xs font-bold shrink-0">
-              + Tambah Lagu
+            <button onclick="triggerOfflinePicker()" class="pill-btn px-3 py-1.5 rounded-full bg-white text-zinc-950 text-xs font-extrabold shrink-0">
+              + File
             </button>
           </div>
 
-          <div id="onlineBar" class="hidden liquid-glass rounded-3xl p-3.5 space-y-2.5">
-            <p class="text-xs font-bold text-white">Tambah Pautan YouTube</p>
+          <div id="onlineBar" class="hidden card-surface rounded-xl p-3 space-y-2">
+            <p class="text-xs font-bold text-white">Tambah Link YouTube</p>
             <div class="flex gap-2">
-              <input id="ytUrlInput" type="url" placeholder="https://youtu.be/... atau youtube.com/watch?v=..." class="flex-1 bg-black/35 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-400" />
-              <button onclick="addYoutubeTrack()" id="addYtBtn" class="spring-btn px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-pink-500 text-white text-xs font-bold shrink-0">
-                Tambah
+              <input id="ytUrlInput" type="url" placeholder="Tempel URL YouTube..." class="flex-1 bg-zinc-900 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#1ed760]" />
+              <button onclick="addYoutubeTrack()" id="addYtBtn" class="pill-btn px-4 py-2 rounded-lg bg-[#1ed760] text-zinc-950 text-xs font-extrabold shrink-0">
+                Simpan
               </button>
             </div>
           </div>
 
-          <div class="flex items-center justify-between">
-            <h2 id="homeListTitle" class="text-sm font-bold text-white">Lagu Offline (HP)</h2>
-            <div class="flex items-center gap-3">
-              <span id="homeTrackCount" class="text-[11px] text-slate-400">0 lagu</span>
-              <button onclick="shufflePlayCurrentMode()" class="spring-btn text-xs font-bold text-indigo-300 hover:text-white flex items-center gap-1">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-                Acak
-              </button>
+          <!-- Track List -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 id="homeListTitle" class="text-base font-extrabold text-white">Koleksi Offline (HP)</h2>
+              <span id="homeTrackCount" class="text-xs font-medium text-zinc-400">0 trek</span>
             </div>
+            <div id="homeTrackList" class="space-y-1.5"></div>
           </div>
-
-          <div id="homeTrackList" class="space-y-2"></div>
         </section>
 
         <!-- TAB 2: CARI -->
         <section id="view-search" class="hidden space-y-4">
-          <div class="liquid-glass rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
-            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input id="searchInput" type="text" oninput="renderSearchResults()" placeholder="Taip tajuk lagu atau artis untuk mencari..." class="w-full bg-transparent text-sm text-white placeholder-slate-400 focus:outline-none" />
+          <div class="bg-white text-zinc-950 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 shadow-sm">
+            <svg class="w-4 h-4 text-zinc-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+            <input id="searchInput" type="text" oninput="renderSearchResults()" placeholder="Cari lagu, artis, atau sumber..." class="w-full bg-transparent text-sm font-semibold text-zinc-950 placeholder-zinc-600 focus:outline-none" />
           </div>
-          <div id="searchResultsContainer" class="space-y-2">
-            <div class="liquid-glass rounded-3xl p-7 text-center">
-              <p class="text-xs text-slate-400">Masukkan kata kunci di atas untuk mencari lagu Offline atau YouTube.</p>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="quickSearchPreset('offline')" class="pill-btn rounded-xl p-3.5 text-left bg-gradient-to-br from-emerald-600 to-emerald-900 border border-white/10">
+              <p class="text-xs font-extrabold text-white">Lagu Offline</p>
+              <p class="text-[11px] text-emerald-100/80 mt-0.5">File lokal di HP</p>
+            </button>
+            <button onclick="quickSearchPreset('online')" class="pill-btn rounded-xl p-3.5 text-left bg-gradient-to-br from-zinc-700 to-zinc-900 border border-white/10">
+              <p class="text-xs font-extrabold text-white">YouTube</p>
+              <p class="text-[11px] text-zinc-300/80 mt-0.5">Trek tersimpan online</p>
+            </button>
+          </div>
+
+          <div id="searchResultsContainer" class="space-y-1.5">
+            <div class="card-surface rounded-xl p-6 text-center">
+              <p class="text-xs text-zinc-400">Ketik judul lagu atau pilih kategori di atas untuk mencari.</p>
             </div>
           </div>
         </section>
@@ -276,160 +248,158 @@
         <!-- TAB 3: PUSTAKA -->
         <section id="view-library" class="hidden space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="text-base font-bold text-white">Pustaka</h2>
-            <button onclick="openPlaylistModal()" class="spring-btn px-3 py-1.5 rounded-xl liquid-glass text-xs font-bold text-indigo-300">+ Playlist Baru</button>
+            <h2 class="text-base font-extrabold text-white">Pustaka Kamu</h2>
+            <button onclick="openPlaylistModal()" class="pill-btn px-3 py-1.5 rounded-full bg-zinc-800 border border-white/10 text-xs font-bold text-[#1ed760]">
+              + Playlist
+            </button>
           </div>
 
-          <button onclick="toggleLikedFilterView()" id="likedFilterCard" class="spring-btn w-full liquid-glass p-3.5 rounded-2xl flex items-center justify-between text-left">
+          <button onclick="toggleLikedFilterView()" id="likedFilterCard" class="card-surface w-full p-3 rounded-xl flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-pink-500 to-rose-600 flex items-center justify-center">
+              <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
               </div>
               <div>
-                <p class="text-xs font-bold text-white">Lagu Disukai</p>
-                <p id="libraryLikedCount" class="text-[11px] text-slate-400">0 lagu</p>
+                <p class="text-sm font-bold text-white">Lagu Disukai</p>
+                <p id="libraryLikedCount" class="text-xs text-zinc-400">0 trek</p>
               </div>
             </div>
-            <span id="likedBadgeState" class="text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white/10 text-slate-300">Lihat</span>
+            <span id="likedBadgeState" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-200">Buka</span>
           </button>
 
-          <div id="libraryLikedTracks" class="hidden space-y-2"></div>
+          <div id="libraryLikedTracks" class="hidden space-y-1.5"></div>
 
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Playlist Peribadi</p>
-            <div id="playlistsContainer" class="grid grid-cols-2 gap-2.5"></div>
+            <p class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Playlist</p>
+            <div id="playlistsContainer" class="space-y-2"></div>
           </div>
         </section>
+
       </div>
     </main>
 
-    <!-- Mini Player + Dock -->
-    <div class="fixed bottom-0 left-0 right-0 z-40 px-4 pb-4 pt-2 max-w-lg mx-auto pointer-events-none">
-      <div id="miniPlayer" onclick="openNowPlaying()" class="hidden pointer-events-auto mb-2.5 liquid-glass rounded-2xl overflow-hidden cursor-pointer">
-        <div class="w-full h-[2.5px] bg-white/10">
-          <div id="miniProgressBar" class="h-full bg-gradient-to-r from-indigo-400 via-pink-400 to-cyan-400 w-0"></div>
-        </div>
-        <div class="p-2.5 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <img id="miniCover" src="" alt="Cover" class="w-11 h-11 rounded-xl object-cover bg-white/10 shrink-0" />
+    <!-- Floating Mini Player + Bottom Nav -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 px-3 pb-3 pt-1.5 max-w-lg mx-auto pointer-events-none">
+      <div id="miniPlayer" onclick="openNowPlaying()" class="hidden pointer-events-auto mb-2 glass-bar rounded-xl overflow-hidden cursor-pointer shadow-xl">
+        <div class="p-2 flex items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img id="miniCover" src="" alt="Cover" class="w-10 h-10 rounded-lg object-cover bg-zinc-800 shrink-0" />
             <div class="min-w-0">
-              <p id="miniTitle" class="text-xs font-bold text-white truncate">Tiada Lagu</p>
+              <p id="miniTitle" class="text-xs font-bold text-white truncate">Belum ada lagu</p>
               <div class="flex items-center gap-1.5">
-                <span id="miniSourceTag" class="text-[9px] font-bold uppercase px-1.5 py-0.2 rounded bg-white/10 text-indigo-300">HP</span>
-                <p id="miniArtist" class="text-[11px] text-slate-300 truncate">Pilih trek untuk mula</p>
+                <span id="miniSourceTag" class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-[#1ed760]/20 text-[#1ed760]">HP</span>
+                <p id="miniArtist" class="text-[11px] text-zinc-400 truncate">Pilih trek</p>
               </div>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0" onclick="event.stopPropagation()">
-            <button onclick="toggleLikeCurrent()" id="miniLikeBtn" class="spring-btn w-9 h-9 rounded-xl flex items-center justify-center text-slate-300">
+          <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+            <button onclick="toggleLikeCurrent()" id="miniLikeBtn" class="pill-btn w-8 h-8 rounded-full flex items-center justify-center text-zinc-300">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
             </button>
-            <button onclick="togglePlayPause()" class="spring-btn w-10 h-10 rounded-xl bg-white text-slate-950 flex items-center justify-center">
-              <svg id="miniPlayIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <button onclick="togglePlayPause()" class="pill-btn w-9 h-9 rounded-full bg-white text-zinc-950 flex items-center justify-center">
+              <svg id="miniPlayIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </button>
           </div>
         </div>
+        <div class="w-full h-[2px] bg-white/10">
+          <div id="miniProgressBar" class="h-full bg-[#1ed760] w-0"></div>
+        </div>
       </div>
 
-      <nav class="pointer-events-auto liquid-dock rounded-3xl px-3 py-2 grid grid-cols-3 gap-1">
-        <button onclick="switchTab('home')" id="nav-home" class="spring-btn py-2 rounded-2xl flex flex-col items-center gap-1 text-white bg-white/10">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      <nav class="pointer-events-auto glass-bar rounded-2xl px-2 py-1.5 grid grid-cols-3 gap-1">
+        <button onclick="switchTab('home')" id="nav-home" class="pill-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
           <span class="text-[10px] font-bold">Utama</span>
         </button>
-        <button onclick="switchTab('search')" id="nav-search" class="spring-btn py-2 rounded-2xl flex flex-col items-center gap-1 text-slate-400">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
-          <span class="text-[10px] font-bold">Cari</span>
+        <button onclick="switchTab('search')" id="nav-search" class="pill-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-zinc-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+          <span class="text-[10px] font-semibold">Cari</span>
         </button>
-        <button onclick="switchTab('library')" id="nav-library" class="spring-btn py-2 rounded-2xl flex flex-col items-center gap-1 text-slate-400">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-          <span class="text-[10px] font-bold">Pustaka</span>
+        <button onclick="switchTab('library')" id="nav-library" class="pill-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-zinc-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          <span class="text-[10px] font-semibold">Pustaka</span>
         </button>
       </nav>
     </div>
   </div>
 
-  <!-- NOW PLAYING FULLSCREEN SHEET -->
+  <!-- FULL NOW PLAYING SHEET -->
   <div id="nowPlayingSheet" class="now-playing-sheet">
     <div class="max-w-lg mx-auto w-full h-full flex flex-col px-6 pt-5 pb-7 overflow-y-auto no-scrollbar">
       <div class="flex items-center justify-between mb-4 shrink-0">
-        <button onclick="closeNowPlaying()" class="spring-btn w-10 h-10 rounded-2xl liquid-glass flex items-center justify-center text-white">
+        <button onclick="closeNowPlaying()" class="pill-btn w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
         </button>
         <div class="text-center">
-          <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Sedang Dimainkan</p>
-          <p id="npSourceBadge" class="text-xs font-bold text-indigo-300">Storan HP</p>
+          <p class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Memutar Dari</p>
+          <p id="npSourceBadge" class="text-xs font-bold text-[#1ed760]">Penyimpanan HP</p>
         </div>
-        <button onclick="openAddToPlaylistModal()" class="spring-btn w-10 h-10 rounded-2xl liquid-glass flex items-center justify-center text-white">
+        <button onclick="openAddToPlaylistModal()" class="pill-btn w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
         </button>
       </div>
 
       <div class="flex justify-center gap-2 mb-5 shrink-0">
-        <button onclick="setNpView('cover')" id="npTabCover" class="spring-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950">Kulit Album</button>
-        <button onclick="setNpView('lyrics')" id="npTabLyrics" class="spring-btn px-3.5 py-1.5 rounded-full text-xs font-bold liquid-glass text-slate-200">Lirik</button>
-        <button onclick="setNpView('queue')" id="npTabQueue" class="spring-btn px-3.5 py-1.5 rounded-full text-xs font-bold liquid-glass text-slate-200">Giliran</button>
+        <button onclick="setNpView('cover')" id="npTabCover" class="pill-btn px-3.5 py-1 rounded-full text-xs font-bold bg-white text-zinc-950">Sampul</button>
+        <button onclick="setNpView('lyrics')" id="npTabLyrics" class="pill-btn px-3.5 py-1 rounded-full text-xs font-bold bg-white/10 text-zinc-200">Lirik</button>
+        <button onclick="setNpView('queue')" id="npTabQueue" class="pill-btn px-3.5 py-1 rounded-full text-xs font-bold bg-white/10 text-zinc-200">Antrean</button>
       </div>
 
       <div id="npViewCover" class="flex-1 flex flex-col items-center justify-center my-auto">
-        <div class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-[2rem] p-2 liquid-glass">
-          <img id="npCoverImg" src="" alt="Album Art" class="w-full h-full object-cover rounded-[1.5rem]" />
-          <div id="spectrumBars" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-end gap-1 h-6 px-3 py-1 rounded-full bg-black/50">
-            <div class="eq-bar h-2"></div><div class="eq-bar h-4"></div><div class="eq-bar h-3"></div>
-            <div class="eq-bar h-5"></div><div class="eq-bar h-2"></div><div class="eq-bar h-4"></div>
-            <div class="eq-bar h-3"></div>
-          </div>
+        <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-2xl overflow-hidden bg-zinc-900 shadow-2xl border border-white/10">
+          <img id="npCoverImg" src="" alt="Album Art" class="w-full h-full object-cover" />
         </div>
       </div>
 
-      <div id="npViewLyrics" class="hidden flex-1 flex flex-col liquid-glass rounded-3xl p-4 overflow-hidden my-2">
+      <div id="npViewLyrics" class="hidden flex-1 flex flex-col bg-zinc-900/90 border border-white/10 rounded-2xl p-4 overflow-hidden my-2">
         <div class="flex items-center justify-between mb-2 shrink-0">
-          <span class="text-xs font-bold text-indigo-300">Lirik Lagu</span>
-          <button onclick="toggleLyricsEdit()" class="spring-btn text-xs font-bold px-2.5 py-1 rounded-lg bg-white/10 text-white">Edit</button>
+          <span class="text-xs font-bold text-[#1ed760]">Lirik</span>
+          <button onclick="toggleLyricsEdit()" class="pill-btn text-xs font-bold px-2.5 py-1 rounded-full bg-white/10 text-white">Edit</button>
         </div>
-        <div id="lyricsDisplayArea" class="flex-1 overflow-y-auto no-scrollbar space-y-3 py-2 text-center"></div>
+        <div id="lyricsDisplayArea" class="flex-1 overflow-y-auto no-scrollbar space-y-2.5 py-2 text-center"></div>
         <div id="lyricsEditorArea" class="hidden flex-1 flex flex-col gap-2">
-          <textarea id="lyricsTextarea" placeholder="Tampal lirik lagu di sini..." class="flex-1 w-full bg-black/40 border border-white/15 rounded-2xl p-3 text-xs text-white focus:outline-none resize-none"></textarea>
-          <button onclick="saveTrackLyrics()" class="spring-btn py-2 rounded-xl bg-white text-slate-950 text-xs font-bold">Simpan Lirik</button>
+          <textarea id="lyricsTextarea" placeholder="Tempel lirik lagu..." class="flex-1 w-full bg-black/40 border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none resize-none"></textarea>
+          <button onclick="saveTrackLyrics()" class="pill-btn py-2 rounded-full bg-[#1ed760] text-zinc-950 text-xs font-extrabold">Simpan Lirik</button>
         </div>
       </div>
 
-      <div id="npViewQueue" class="hidden flex-1 flex flex-col liquid-glass rounded-3xl p-4 overflow-hidden my-2">
-        <p class="text-xs font-bold text-indigo-300 mb-2.5 shrink-0">Giliran Seterusnya</p>
-        <div id="queueListContainer" class="flex-1 overflow-y-auto no-scrollbar space-y-2"></div>
+      <div id="npViewQueue" class="hidden flex-1 flex flex-col bg-zinc-900/90 border border-white/10 rounded-2xl p-4 overflow-hidden my-2">
+        <p class="text-xs font-bold text-[#1ed760] mb-2 shrink-0">Antrean Lagu</p>
+        <div id="queueListContainer" class="flex-1 overflow-y-auto no-scrollbar space-y-1.5"></div>
       </div>
 
       <div class="mt-5 flex items-center justify-between gap-3 shrink-0">
         <div class="min-w-0">
-          <h2 id="npTitle" class="text-xl font-extrabold text-white truncate">Tajuk Lagu</h2>
-          <p id="npArtist" class="text-sm text-slate-300 truncate">Artis</p>
+          <h2 id="npTitle" class="text-xl font-extrabold text-white truncate">Judul Lagu</h2>
+          <p id="npArtist" class="text-sm text-zinc-400 truncate">Artis</p>
         </div>
-        <button onclick="toggleLikeCurrent()" id="npLikeBtn" class="spring-btn w-11 h-11 rounded-2xl liquid-glass flex items-center justify-center text-slate-200 shrink-0">
+        <button onclick="toggleLikeCurrent()" id="npLikeBtn" class="pill-btn w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-zinc-200 shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
         </button>
       </div>
 
       <div class="mt-4 space-y-1.5 shrink-0">
         <input id="seekSlider" type="range" min="0" max="100" value="0" oninput="onSeekInput(this.value)" class="w-full" />
-        <div class="flex justify-between text-[11px] font-semibold text-slate-400">
+        <div class="flex justify-between text-[11px] font-medium text-zinc-400">
           <span id="currentTimeLabel">0:00</span>
           <span id="durationTimeLabel">0:00</span>
         </div>
       </div>
 
       <div class="mt-4 flex items-center justify-between shrink-0">
-        <button onclick="toggleShuffle()" id="shuffleBtn" class="spring-btn w-10 h-10 rounded-2xl flex items-center justify-center text-slate-400">
+        <button onclick="toggleShuffle()" id="shuffleBtn" class="pill-btn w-10 h-10 rounded-full flex items-center justify-center text-zinc-400">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
         </button>
-        <button onclick="prevTrack()" class="spring-btn w-12 h-12 rounded-2xl liquid-glass flex items-center justify-center text-white">
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        <button onclick="prevTrack()" class="pill-btn w-11 h-11 rounded-full flex items-center justify-center text-white">
+          <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
         </button>
-        <button onclick="togglePlayPause()" class="spring-btn w-16 h-16 rounded-3xl bg-white text-slate-950 flex items-center justify-center">
+        <button onclick="togglePlayPause()" class="pill-btn w-16 h-16 rounded-full bg-[#1ed760] text-zinc-950 flex items-center justify-center shadow-lg">
           <svg id="npPlayIcon" class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </button>
-        <button onclick="nextTrack()" class="spring-btn w-12 h-12 rounded-2xl liquid-glass flex items-center justify-center text-white">
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        <button onclick="nextTrack()" class="pill-btn w-11 h-11 rounded-full flex items-center justify-center text-white">
+          <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
         </button>
-        <button onclick="toggleRepeat()" id="repeatBtn" class="spring-btn w-10 h-10 rounded-2xl flex items-center justify-center text-slate-400">
+        <button onclick="toggleRepeat()" id="repeatBtn" class="pill-btn w-10 h-10 rounded-full flex items-center justify-center text-zinc-400">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4-4 4"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 13v2a4 4 0 01-4 4H3"/></svg>
         </button>
       </div>
@@ -437,66 +407,66 @@
   </div>
 
   <!-- MODALS -->
-  <div id="eqModal" class="hidden fixed inset-0 z-[70] bg-black/70 flex items-end justify-center p-4">
-    <div class="liquid-glass w-full max-w-md rounded-3xl p-5 space-y-4">
+  <div id="eqModal" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-end justify-center p-4">
+    <div class="card-surface w-full max-w-md rounded-2xl p-5 space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-base font-bold text-white">Equalizer 5-Jalur</h3>
-          <p class="text-[11px] text-slate-300">Penalaan audio langsung untuk fail storan HP</p>
+          <h3 class="text-base font-bold text-white">Equalizer 5-Band</h3>
+          <p class="text-[11px] text-zinc-400">Audio lokal HP</p>
         </div>
-        <button onclick="closeModal('eqModal')" class="spring-btn w-8 h-8 rounded-xl bg-white/10 text-white text-sm font-bold">✕</button>
+        <button onclick="closeModal('eqModal')" class="pill-btn w-8 h-8 rounded-full bg-white/10 text-white text-xs font-bold">✕</button>
       </div>
-      <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="applyEqPreset('flat')" class="spring-btn px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold text-white shrink-0">Flat</button>
-        <button onclick="applyEqPreset('bass')" class="spring-btn px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold text-indigo-300 shrink-0">Bass Boost</button>
-        <button onclick="applyEqPreset('vocal')" class="spring-btn px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold text-pink-300 shrink-0">Vocal Clear</button>
-        <button onclick="applyEqPreset('night')" class="spring-btn px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold text-cyan-300 shrink-0">Night Spatial</button>
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button onclick="applyEqPreset('flat')" class="pill-btn px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-white shrink-0">Flat</button>
+        <button onclick="applyEqPreset('bass')" class="pill-btn px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-[#1ed760] shrink-0">Bass Boost</button>
+        <button onclick="applyEqPreset('vocal')" class="pill-btn px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-zinc-200 shrink-0">Vocal</button>
+        <button onclick="applyEqPreset('night')" class="pill-btn px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-zinc-200 shrink-0">Night</button>
       </div>
       <div class="grid grid-cols-5 gap-3 pt-2 text-center">
-        <div><input type="range" min="-12" max="12" value="0" data-band="0" oninput="updateEqBand(0, this.value)" class="w-full"><p class="text-[10px] text-slate-400 mt-2">60Hz</p></div>
-        <div><input type="range" min="-12" max="12" value="0" data-band="1" oninput="updateEqBand(1, this.value)" class="w-full"><p class="text-[10px] text-slate-400 mt-2">230Hz</p></div>
-        <div><input type="range" min="-12" max="12" value="0" data-band="2" oninput="updateEqBand(2, this.value)" class="w-full"><p class="text-[10px] text-slate-400 mt-2">910Hz</p></div>
-        <div><input type="range" min="-12" max="12" value="0" data-band="3" oninput="updateEqBand(3, this.value)" class="w-full"><p class="text-[10px] text-slate-400 mt-2">4kHz</p></div>
-        <div><input type="range" min="-12" max="12" value="0" data-band="4" oninput="updateEqBand(4, this.value)" class="w-full"><p class="text-[10px] text-slate-400 mt-2">14kHz</p></div>
+        <div><input type="range" min="-12" max="12" value="0" data-band="0" oninput="updateEqBand(0, this.value)" class="w-full"><p class="text-[10px] text-zinc-400 mt-2">60Hz</p></div>
+        <div><input type="range" min="-12" max="12" value="0" data-band="1" oninput="updateEqBand(1, this.value)" class="w-full"><p class="text-[10px] text-zinc-400 mt-2">230Hz</p></div>
+        <div><input type="range" min="-12" max="12" value="0" data-band="2" oninput="updateEqBand(2, this.value)" class="w-full"><p class="text-[10px] text-zinc-400 mt-2">910Hz</p></div>
+        <div><input type="range" min="-12" max="12" value="0" data-band="3" oninput="updateEqBand(3, this.value)" class="w-full"><p class="text-[10px] text-zinc-400 mt-2">4kHz</p></div>
+        <div><input type="range" min="-12" max="12" value="0" data-band="4" oninput="updateEqBand(4, this.value)" class="w-full"><p class="text-[10px] text-zinc-400 mt-2">14kHz</p></div>
       </div>
     </div>
   </div>
 
-  <div id="sleepModal" class="hidden fixed inset-0 z-[70] bg-black/70 flex items-end justify-center p-4">
-    <div class="liquid-glass w-full max-w-md rounded-3xl p-5 space-y-4">
+  <div id="sleepModal" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-end justify-center p-4">
+    <div class="card-surface w-full max-w-md rounded-2xl p-5 space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-base font-bold text-white">Pemasa Tidur</h3>
-          <p id="sleepStatusLabel" class="text-xs text-indigo-300">Tidak aktif</p>
+          <h3 class="text-base font-bold text-white">Sleep Timer</h3>
+          <p id="sleepStatusLabel" class="text-xs text-[#1ed760]">Nonaktif</p>
         </div>
-        <button onclick="closeModal('sleepModal')" class="spring-btn w-8 h-8 rounded-xl bg-white/10 text-white text-sm font-bold">✕</button>
+        <button onclick="closeModal('sleepModal')" class="pill-btn w-8 h-8 rounded-full bg-white/10 text-white text-xs font-bold">✕</button>
       </div>
       <div class="grid grid-cols-3 gap-2">
-        <button onclick="setSleepTimer(15)" class="spring-btn py-2.5 rounded-2xl bg-white/10 text-xs font-bold text-white">15 Minit</button>
-        <button onclick="setSleepTimer(30)" class="spring-btn py-2.5 rounded-2xl bg-white/10 text-xs font-bold text-white">30 Minit</button>
-        <button onclick="setSleepTimer(45)" class="spring-btn py-2.5 rounded-2xl bg-white/10 text-xs font-bold text-white">45 Minit</button>
-        <button onclick="setSleepTimer(60)" class="spring-btn py-2.5 rounded-2xl bg-white/10 text-xs font-bold text-white">60 Minit</button>
-        <button onclick="setSleepTimer(0)" class="spring-btn col-span-2 py-2.5 rounded-2xl bg-rose-500/25 border border-rose-400/30 text-xs font-bold text-rose-200">Matikan Pemasa</button>
+        <button onclick="setSleepTimer(15)" class="pill-btn py-2.5 rounded-xl bg-white/10 text-xs font-bold text-white">15 Menit</button>
+        <button onclick="setSleepTimer(30)" class="pill-btn py-2.5 rounded-xl bg-white/10 text-xs font-bold text-white">30 Menit</button>
+        <button onclick="setSleepTimer(45)" class="pill-btn py-2.5 rounded-xl bg-white/10 text-xs font-bold text-white">45 Menit</button>
+        <button onclick="setSleepTimer(60)" class="pill-btn py-2.5 rounded-xl bg-white/10 text-xs font-bold text-white">60 Menit</button>
+        <button onclick="setSleepTimer(0)" class="pill-btn col-span-2 py-2.5 rounded-xl bg-rose-500/20 text-xs font-bold text-rose-200">Matikan</button>
       </div>
     </div>
   </div>
 
-  <div id="playlistModal" class="hidden fixed inset-0 z-[70] bg-black/70 flex items-center justify-center p-4">
-    <div class="liquid-glass w-full max-w-sm rounded-3xl p-5 space-y-4">
-      <h3 class="text-base font-bold text-white">Cipta Playlist Peribadi</h3>
-      <input id="newPlaylistName" type="text" placeholder="Contoh: Layan Malam, Santai..." class="w-full bg-black/40 border border-white/15 rounded-2xl px-4 py-3 text-sm text-white focus:outline-none" />
+  <div id="playlistModal" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-center justify-center p-4">
+    <div class="card-surface w-full max-w-sm rounded-2xl p-5 space-y-4">
+      <h3 class="text-base font-bold text-white">Playlist Baru</h3>
+      <input id="newPlaylistName" type="text" placeholder="Nama playlist..." class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
       <div class="flex gap-2">
-        <button onclick="closeModal('playlistModal')" class="spring-btn flex-1 py-2.5 rounded-xl bg-white/10 text-xs font-bold text-slate-300">Batal</button>
-        <button onclick="createPlaylist()" class="spring-btn flex-1 py-2.5 rounded-xl bg-white text-slate-950 text-xs font-bold">Simpan</button>
+        <button onclick="closeModal('playlistModal')" class="pill-btn flex-1 py-2.5 rounded-full bg-white/10 text-xs font-bold text-zinc-300">Batal</button>
+        <button onclick="createPlaylist()" class="pill-btn flex-1 py-2.5 rounded-full bg-[#1ed760] text-zinc-950 text-xs font-extrabold">Buat</button>
       </div>
     </div>
   </div>
 
-  <div id="addToPlaylistModal" class="hidden fixed inset-0 z-[70] bg-black/70 flex items-end justify-center p-4">
-    <div class="liquid-glass w-full max-w-md rounded-3xl p-5 space-y-3">
+  <div id="addToPlaylistModal" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-end justify-center p-4">
+    <div class="card-surface w-full max-w-md rounded-2xl p-5 space-y-3">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-white">Masukkan ke Playlist</h3>
-        <button onclick="closeModal('addToPlaylistModal')" class="spring-btn w-8 h-8 rounded-xl bg-white/10 text-white text-sm font-bold">✕</button>
+        <h3 class="text-base font-bold text-white">Tambah ke Playlist</h3>
+        <button onclick="closeModal('addToPlaylistModal')" class="pill-btn w-8 h-8 rounded-full bg-white/10 text-white text-xs font-bold">✕</button>
       </div>
       <div id="selectPlaylistList" class="space-y-2 max-h-60 overflow-y-auto no-scrollbar"></div>
     </div>
@@ -508,7 +478,7 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
-    const META_KEY = 'lyra_meta_v2';
+    const META_KEY = 'lyra_meta_v3';
     const DB_NAME = 'lyra_offline_db';
     const STORE_NAME = 'audio_blobs';
     const TABS = ['home', 'search', 'library'];
@@ -528,9 +498,9 @@
 
     const DEFAULT_COVER = "data:image/svg+xml;utf8," + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="50%" stop-color="#db2777"/><stop offset="100%" stop-color="#0891b2"/></linearGradient></defs>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1ed760"/><stop offset="55%" stop-color="#059669"/><stop offset="100%" stop-color="#18181b"/></linearGradient></defs>
         <rect width="400" height="400" fill="url(#g)"/>
-        <circle cx="200" cy="200" r="95" fill="rgba(255,255,255,0.14)"/>
+        <circle cx="200" cy="200" r="90" fill="rgba(0,0,0,0.25)"/>
         <path d="M180 245V145l75-15v100" fill="none" stroke="white" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="162" cy="245" r="22" fill="white"/><circle cx="237" cy="230" r="22" fill="white"/>
       </svg>
@@ -546,26 +516,19 @@
     let eqFilters = [];
     const EQ_FREQS = [60, 230, 910, 4000, 14000];
 
-    // Geser jari mengikuti layar (horizontal swipe antar tab tanpa teleport)
+    // Touch swipe mengikuti jari
     let gesture = { startX: 0, startY: 0, dx: 0, tracking: false, lockedHorizontal: false };
 
     mainScroll.addEventListener('touchstart', (e) => {
       if (e.touches.length !== 1) return;
       if (document.getElementById('nowPlayingSheet').classList.contains('open')) return;
-      gesture = {
-        startX: e.touches[0].clientX,
-        startY: e.touches[0].clientY,
-        dx: 0,
-        tracking: true,
-        lockedHorizontal: false
-      };
+      gesture = { startX: e.touches[0].clientX, startY: e.touches[0].clientY, dx: 0, tracking: true, lockedHorizontal: false };
     }, { passive: true });
 
     mainScroll.addEventListener('touchmove', (e) => {
       if (!gesture.tracking || e.touches.length !== 1) return;
       const moveX = e.touches[0].clientX - gesture.startX;
       const moveY = e.touches[0].clientY - gesture.startY;
-
       if (!gesture.lockedHorizontal) {
         if (Math.abs(moveX) > 14 && Math.abs(moveX) > Math.abs(moveY) * 1.35) {
           gesture.lockedHorizontal = true;
@@ -575,11 +538,10 @@
           return;
         }
       }
-
       if (gesture.lockedHorizontal) {
-        gesture.dx = Math.max(-110, Math.min(110, moveX * 0.55));
+        gesture.dx = Math.max(-105, Math.min(105, moveX * 0.55));
         swipeStage.style.transform = `translate3d(${gesture.dx}px, 0, 0)`;
-        swipeStage.style.opacity = `${Math.max(0.75, 1 - Math.abs(gesture.dx) / 280)}`;
+        swipeStage.style.opacity = `${Math.max(0.76, 1 - Math.abs(gesture.dx) / 280)}`;
       }
     }, { passive: true });
 
@@ -587,21 +549,14 @@
       if (!gesture.tracking) return;
       const wasHorizontal = gesture.lockedHorizontal;
       const dx = gesture.dx;
-      gesture.tracking = false;
-      gesture.lockedHorizontal = false;
-      gesture.dx = 0;
-
+      gesture = { startX: 0, startY: 0, dx: 0, tracking: false, lockedHorizontal: false };
       swipeStage.classList.remove('dragging');
       swipeStage.style.transform = 'translate3d(0, 0, 0)';
       swipeStage.style.opacity = '1';
-
       if (!wasHorizontal) return;
       const curIdx = TABS.indexOf(state.activeTab);
-      if (dx < -45 && curIdx < TABS.length - 1) {
-        switchTab(TABS[curIdx + 1]);
-      } else if (dx > 45 && curIdx > 0) {
-        switchTab(TABS[curIdx - 1]);
-      }
+      if (dx < -45 && curIdx < TABS.length - 1) switchTab(TABS[curIdx + 1]);
+      else if (dx > 45 && curIdx > 0) switchTab(TABS[curIdx - 1]);
     }
 
     mainScroll.addEventListener('touchend', finishSwipeGesture, { passive: true });
@@ -669,16 +624,13 @@
         if (slider) slider.value = v;
         updateEqBand(i, v);
       });
-      showToast(`Preset EQ: ${type.toUpperCase()}`);
+      showToast(`EQ: ${type.toUpperCase()}`);
     }
 
     function saveMeta() {
       try {
         const cleanTracks = state.tracks.map(({ url, ...rest }) => rest);
-        localStorage.setItem(META_KEY, JSON.stringify({
-          tracks: cleanTracks,
-          playlists: state.playlists
-        }));
+        localStorage.setItem(META_KEY, JSON.stringify({ tracks: cleanTracks, playlists: state.playlists }));
       } catch (e) {}
     }
 
@@ -686,7 +638,7 @@
       await openOfflineDB();
       let savedMeta = { tracks: [], playlists: [] };
       try {
-        const raw = localStorage.getItem(META_KEY);
+        const raw = localStorage.getItem(META_KEY) || localStorage.getItem('lyra_meta_v2');
         if (raw) savedMeta = JSON.parse(raw);
       } catch (e) {}
 
@@ -698,9 +650,7 @@
       for (const t of (savedMeta.tracks || [])) {
         if (t.source === 'offline') {
           const blob = blobMap.get(t.id);
-          if (blob) {
-            restoredTracks.push({ ...t, url: URL.createObjectURL(blob), cover: DEFAULT_COVER });
-          }
+          if (blob) restoredTracks.push({ ...t, url: URL.createObjectURL(blob), cover: DEFAULT_COVER });
         } else {
           restoredTracks.push(t);
         }
@@ -709,40 +659,40 @@
 
       const offCount = state.tracks.filter(t => t.source === 'offline').length;
       document.getElementById('offlineSyncStatus').textContent = offCount > 0
-        ? `${offCount} lagu automatik dimuatkan dari storan tersimpan`
-        : 'Tekan "+ Tambah Lagu" untuk memilih fail dari HP';
+        ? `${offCount} lagu siap dari penyimpanan HP`
+        : 'Tekan "+ File" untuk memuat lagu dari HP';
     }
 
     function showToast(msg, tone = 'info') {
       const box = document.getElementById('toastContainer');
       const el = document.createElement('div');
-      const borderCol = tone === 'warn' ? 'border-amber-400/50 text-amber-200' : 'border-white/20 text-white';
-      el.className = `liquid-glass px-4 py-2 rounded-2xl text-xs font-semibold border ${borderCol}`;
+      const borderCol = tone === 'warn' ? 'border-amber-400/40 text-amber-200' : 'border-white/15 text-white';
+      el.className = `glass-bar px-4 py-2 rounded-full text-xs font-semibold border ${borderCol}`;
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => el.remove(), 2200);
+      setTimeout(() => el.remove(), 2000);
     }
 
     function switchSourceMode(mode) {
       if (mode === 'online' && !navigator.onLine) {
-        showToast('Tiada sambungan data — kekal di Offline (HP)', 'warn');
+        showToast('Tidak ada koneksi — tetap di Offline (HP)', 'warn');
         return;
       }
       state.sourceMode = mode;
-      const offBtn = document.getElementById('modeOfflineBtn');
-      const onBtn = document.getElementById('modeOnlineBtn');
+      const offChip = document.getElementById('chip-offline');
+      const onChip = document.getElementById('chip-online');
       if (mode === 'offline') {
-        offBtn.className = 'spring-btn py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 bg-white text-slate-950';
-        onBtn.className = 'spring-btn py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 text-slate-300 hover:text-white';
+        offChip.className = 'pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1ed760] text-zinc-950 shrink-0';
+        onChip.className = 'pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0';
         document.getElementById('offlineBar').classList.remove('hidden');
         document.getElementById('onlineBar').classList.add('hidden');
-        document.getElementById('homeListTitle').textContent = 'Lagu Offline (HP)';
+        document.getElementById('homeListTitle').textContent = 'Koleksi Offline (HP)';
       } else {
-        onBtn.className = 'spring-btn py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 bg-white text-slate-950';
-        offBtn.className = 'spring-btn py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 text-slate-300 hover:text-white';
+        onChip.className = 'pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1ed760] text-zinc-950 shrink-0';
+        offChip.className = 'pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0';
         document.getElementById('onlineBar').classList.remove('hidden');
         document.getElementById('offlineBar').classList.add('hidden');
-        document.getElementById('homeListTitle').textContent = 'Lagu Online (YouTube)';
+        document.getElementById('homeListTitle').textContent = 'Koleksi YouTube';
       }
       renderHomeList();
     }
@@ -754,8 +704,7 @@
     document.getElementById('offlineFileInput').addEventListener('change', (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-      let added = 0;
-      let dup = 0;
+      let added = 0, dup = 0;
 
       files.forEach(file => {
         const cleanTitle = file.name.replace(/\.[^/.]+$/, '').trim();
@@ -768,15 +717,8 @@
         const id = 'off_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
         saveBlobToDB(id, file);
         state.tracks.unshift({
-          id,
-          title: cleanTitle,
-          artist: 'Storan Peranti',
-          source: 'offline',
-          url: URL.createObjectURL(file),
-          fileSig: sig,
-          cover: DEFAULT_COVER,
-          liked: false,
-          lyrics: ''
+          id, title: cleanTitle, artist: 'Penyimpanan HP', source: 'offline',
+          url: URL.createObjectURL(file), fileSig: sig, cover: DEFAULT_COVER, liked: false, lyrics: ''
         });
         added++;
       });
@@ -784,11 +726,10 @@
       e.target.value = '';
       saveMeta();
       const offCount = state.tracks.filter(t => t.source === 'offline').length;
-      document.getElementById('offlineSyncStatus').textContent = `${offCount} lagu automatik dimuatkan dari storan tersimpan`;
+      document.getElementById('offlineSyncStatus').textContent = `${offCount} lagu siap dari penyimpanan HP`;
       renderHomeList();
-
-      if (added > 0) showToast(`${added} lagu ditambah & disimpan automatik`);
-      else if (dup > 0) showToast('Lagu tersebut sudah ada dalam senarai', 'warn');
+      if (added > 0) showToast(`${added} lagu ditambahkan`);
+      else if (dup > 0) showToast('Lagu sudah ada', 'warn');
     });
 
     function extractYouTubeId(url) {
@@ -799,17 +740,13 @@
     async function addYoutubeTrack() {
       const input = document.getElementById('ytUrlInput');
       const ytId = extractYouTubeId(input.value.trim());
-      if (!ytId) { showToast('Pautan YouTube tidak sah', 'warn'); return; }
-      if (state.tracks.some(t => t.ytId === ytId)) {
-        showToast('Lagu YouTube ini sudah wujud', 'warn');
-        input.value = '';
-        return;
-      }
+      if (!ytId) { showToast('Link YouTube tidak valid', 'warn'); return; }
+      if (state.tracks.some(t => t.ytId === ytId)) { showToast('Lagu sudah tersimpan', 'warn'); input.value = ''; return; }
 
       const btn = document.getElementById('addYtBtn');
       btn.textContent = '...';
-      let title = `YouTube Audio (${ytId})`;
-      let artist = 'YouTube Music';
+      let title = `YouTube (${ytId})`;
+      let artist = 'YouTube';
       const cover = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
 
       try {
@@ -820,10 +757,10 @@
 
       state.tracks.unshift({ id: 'yt_' + ytId, title, artist, source: 'online', ytId, cover, liked: false, lyrics: '' });
       input.value = '';
-      btn.textContent = 'Tambah';
+      btn.textContent = 'Simpan';
       saveMeta();
       renderHomeList();
-      showToast(`Ditambah: ${title}`);
+      showToast(`Ditambahkan: ${title}`);
     }
 
     function onYouTubeIframeAPIReady() {
@@ -836,7 +773,7 @@
             if (e.data === YT.PlayerState.ENDED) nextTrack();
             if (e.data === YT.PlayerState.PLAYING) { state.isPlaying = true; updatePlayIcons(); }
           },
-          onError: () => handleAutoOfflineFallback('Strim YouTube terganggu — beralih ke lagu HP')
+          onError: () => handleAutoOfflineFallback('Stream YouTube bermasalah — pindah ke HP')
         }
       });
     }
@@ -844,11 +781,11 @@
     function updateNetworkUI() {
       const el = document.getElementById('networkStatusText');
       if (navigator.onLine) {
-        el.className = 'text-[11px] text-emerald-400 flex items-center gap-1.5 font-medium';
-        el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Dalam Talian • Sedia';
+        el.className = 'text-[11px] text-emerald-400 font-medium';
+        el.textContent = '● Online • Siap diputar';
       } else {
-        el.className = 'text-[11px] text-amber-400 flex items-center gap-1.5 font-medium';
-        el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> Mod Offline • Storan HP';
+        el.className = 'text-[11px] text-amber-400 font-medium';
+        el.textContent = '● Offline • Penyimpanan HP';
       }
     }
 
@@ -856,33 +793,22 @@
       updateNetworkUI();
       if (state.sourceMode === 'online') switchSourceMode('offline');
       const offIdx = state.tracks.findIndex(t => t.source === 'offline');
-      if (offIdx !== -1) {
-        showToast(reason || 'Data mati — beralih automatik ke lagu HP', 'warn');
-        playTrackByIndex(offIdx);
-      } else {
-        showToast('Data mati — pilih lagu dari storan HP', 'warn');
-      }
+      if (offIdx !== -1) { showToast(reason || 'Pindah otomatis ke lagu HP', 'warn'); playTrackByIndex(offIdx); }
+      else showToast('Tidak ada koneksi — pilih lagu HP', 'warn');
     }
 
     window.addEventListener('offline', () => {
       const cur = state.tracks[state.currentIndex];
-      if ((cur && cur.source === 'online') || state.sourceMode === 'online') {
-        handleAutoOfflineFallback('Data dimatikan — bertukar automatik ke lagu HP');
-      } else updateNetworkUI();
+      if ((cur && cur.source === 'online') || state.sourceMode === 'online') handleAutoOfflineFallback('Koneksi terputus — pindah ke HP');
+      else updateNetworkUI();
     });
 
-    window.addEventListener('online', () => {
-      updateNetworkUI();
-      showToast('Sambungan internet aktif semula');
-    });
+    window.addEventListener('online', () => { updateNetworkUI(); showToast('Koneksi aktif kembali'); });
 
     function playTrackByIndex(idx) {
       const track = state.tracks[idx];
       if (!track) return;
-      if (track.source === 'online' && !navigator.onLine) {
-        handleAutoOfflineFallback('Tiada data — bertukar ke lagu HP');
-        return;
-      }
+      if (track.source === 'online' && !navigator.onLine) { handleAutoOfflineFallback('Tidak ada koneksi'); return; }
 
       const prevIdx = state.currentIndex;
       state.currentIndex = idx;
@@ -904,16 +830,15 @@
     }
 
     function updateActiveRowHighlight(prevIdx, nextIdx) {
-      const nodes = document.querySelectorAll('#homeTrackList [data-track-idx]');
-      nodes.forEach(node => {
+      document.querySelectorAll('#homeTrackList [data-track-idx]').forEach(node => {
         const idx = Number(node.getAttribute('data-track-idx'));
         const isAct = idx === nextIdx;
         if (idx === prevIdx || idx === nextIdx) {
-          node.classList.toggle('border-indigo-400/60', isAct);
-          node.classList.toggle('bg-white/10', isAct);
+          node.classList.toggle('border-[#1ed760]/50', isAct);
+          node.classList.toggle('bg-white/[0.06]', isAct);
           const titleEl = node.querySelector('[data-track-title]');
           if (titleEl) {
-            titleEl.classList.toggle('text-indigo-300', isAct);
+            titleEl.classList.toggle('text-[#1ed760]', isAct);
             titleEl.classList.toggle('text-white', !isAct);
           }
         }
@@ -921,20 +846,15 @@
     }
 
     function togglePlayPause() {
-      if (state.currentIndex === -1) {
-        if (state.tracks.length) playTrackByIndex(0);
-        return;
-      }
+      if (state.currentIndex === -1) { if (state.tracks.length) playTrackByIndex(0); return; }
       const track = state.tracks[state.currentIndex];
       if (state.isPlaying) {
         if (track.source === 'offline') audio.pause();
         else if (ytReady && ytPlayer) ytPlayer.pauseVideo();
         state.isPlaying = false;
       } else {
-        if (track.source === 'offline') {
-          if (audioCtx?.state === 'suspended') audioCtx.resume();
-          audio.play();
-        } else if (ytReady && ytPlayer) ytPlayer.playVideo();
+        if (track.source === 'offline') { if (audioCtx?.state === 'suspended') audioCtx.resume(); audio.play(); }
+        else if (ytReady && ytPlayer) ytPlayer.playVideo();
         state.isPlaying = true;
       }
       updatePlayIcons();
@@ -954,24 +874,24 @@
 
     function shufflePlayCurrentMode() {
       const pool = state.tracks.filter(t => t.source === state.sourceMode);
-      if (!pool.length) { showToast('Tiada lagu untuk dimainkan'); return; }
+      if (!pool.length) { showToast('Belum ada lagu', 'warn'); return; }
       const chosen = pool[Math.floor(Math.random() * pool.length)];
       const realIdx = state.tracks.findIndex(t => t.id === chosen.id);
       state.shuffle = true;
-      document.getElementById('shuffleBtn').classList.add('text-indigo-400');
+      document.getElementById('shuffleBtn').classList.add('text-[#1ed760]');
       playTrackByIndex(realIdx);
     }
 
     function toggleShuffle() {
       state.shuffle = !state.shuffle;
-      document.getElementById('shuffleBtn').classList.toggle('text-indigo-400', state.shuffle);
-      showToast(state.shuffle ? 'Main Acak: Aktif' : 'Main Acak: Mati');
+      document.getElementById('shuffleBtn').classList.toggle('text-[#1ed760]', state.shuffle);
+      showToast(state.shuffle ? 'Shuffle aktif' : 'Shuffle mati');
     }
 
     function toggleRepeat() {
       state.repeat = !state.repeat;
-      document.getElementById('repeatBtn').classList.toggle('text-indigo-400', state.repeat);
-      showToast(state.repeat ? 'Ulang Trek: Aktif' : 'Ulang Trek: Mati');
+      document.getElementById('repeatBtn').classList.toggle('text-[#1ed760]', state.repeat);
+      showToast(state.repeat ? 'Repeat aktif' : 'Repeat mati');
     }
 
     audio.addEventListener('ended', nextTrack);
@@ -987,7 +907,7 @@
 
       document.getElementById('npTitle').textContent = track.title;
       document.getElementById('npArtist').textContent = track.artist;
-      document.getElementById('npSourceBadge').textContent = track.source === 'offline' ? 'Storan Offline HP' : 'Strim Online YouTube';
+      document.getElementById('npSourceBadge').textContent = track.source === 'offline' ? 'Penyimpanan HP' : 'YouTube';
       document.getElementById('npCoverImg').src = track.cover;
 
       updateLikeIcons(track.liked);
@@ -1003,8 +923,8 @@
     }
 
     function updateLikeIcons(liked) {
-      const col = liked ? '#f43f5e' : 'none';
-      const stroke = liked ? '#f43f5e' : 'currentColor';
+      const col = liked ? '#1ed760' : 'none';
+      const stroke = liked ? '#1ed760' : 'currentColor';
       ['miniLikeBtn', 'npLikeBtn'].forEach(id => {
         const svg = document.getElementById(id).querySelector('svg');
         svg.setAttribute('fill', col);
@@ -1019,7 +939,7 @@
       updateLikeIcons(track.liked);
       saveMeta();
       renderLibrary();
-      showToast(track.liked ? 'Ditambah ke Lagu Disukai' : 'Dibuang dari Lagu Disukai');
+      showToast(track.liked ? 'Ditambah ke Lagu Disukai' : 'Dihapus dari Lagu Disukai');
     }
 
     function formatTime(sec) {
@@ -1043,13 +963,6 @@
         document.getElementById('currentTimeLabel').textContent = formatTime(cur);
         document.getElementById('durationTimeLabel').textContent = formatTime(dur);
       }
-
-      const npOpen = document.getElementById('nowPlayingSheet').classList.contains('open');
-      if (npOpen && state.isPlaying) {
-        document.querySelectorAll('#spectrumBars .eq-bar').forEach(bar => {
-          bar.style.height = (4 + Math.random() * 14) + 'px';
-        });
-      }
     }, 500);
 
     function onSeekInput(val) {
@@ -1059,33 +972,49 @@
       else if (ytReady && ytPlayer?.getDuration) ytPlayer.seekTo((val / 100) * ytPlayer.getDuration(), true);
     }
 
+    function renderQuickMixGrid() {
+      const quickGrid = document.getElementById('quickMixGrid');
+      const items = state.tracks.slice(0, 4);
+      if (!items.length) { quickGrid.innerHTML = ''; return; }
+      quickGrid.innerHTML = items.map(t => {
+        const idx = state.tracks.findIndex(x => x.id === t.id);
+        return `
+          <div onclick="playTrackByIndex(${idx})" class="card-surface rounded-lg overflow-hidden flex items-center gap-2.5 pr-2 cursor-pointer">
+            <img src="${t.cover}" loading="lazy" class="w-12 h-12 object-cover bg-zinc-800 shrink-0" />
+            <p class="text-xs font-bold text-white line-clamp-2 leading-snug">${t.title}</p>
+          </div>`;
+      }).join('');
+    }
+
     function renderHomeList() {
+      renderQuickMixGrid();
       const list = state.tracks.filter(t => t.source === state.sourceMode);
       const container = document.getElementById('homeTrackList');
-      document.getElementById('homeTrackCount').textContent = `${list.length} lagu`;
+      document.getElementById('homeTrackCount').textContent = `${list.length} trek`;
 
       if (!list.length) {
         container.innerHTML = `
-          <div class="liquid-glass rounded-3xl p-7 text-center space-y-1.5">
-            <p class="text-sm font-bold text-white">Tiada lagu dalam mod ini</p>
-            <p class="text-xs text-slate-400">${state.sourceMode === 'offline' ? 'Tekan "+ Tambah Lagu" untuk memuatkan fail audio dari HP.' : 'Masukkan pautan YouTube di atas untuk menambah lagu.'}</p>
+          <div class="card-surface rounded-xl p-6 text-center space-y-1">
+            <p class="text-sm font-bold text-white">Belum ada trek di sini</p>
+            <p class="text-xs text-zinc-400">${state.sourceMode === 'offline' ? 'Tekan "+ File" untuk memilih lagu dari HP.' : 'Masukkan link YouTube di atas.'}</p>
           </div>`;
         return;
       }
 
-      container.innerHTML = list.map(track => {
+      container.innerHTML = list.map((track, pos) => {
         const realIdx = state.tracks.findIndex(t => t.id === track.id);
         const active = realIdx === state.currentIndex;
         return `
-          <div data-track-idx="${realIdx}" onclick="playTrackByIndex(${realIdx})" class="spring-btn liquid-glass p-2.5 rounded-2xl flex items-center justify-between gap-3 cursor-pointer ${active ? 'border-indigo-400/60 bg-white/10' : ''}">
+          <div data-track-idx="${realIdx}" onclick="playTrackByIndex(${realIdx})" class="card-surface p-2.5 rounded-xl flex items-center justify-between gap-3 cursor-pointer ${active ? 'border-[#1ed760]/50 bg-white/[0.06]' : ''}">
             <div class="flex items-center gap-3 min-w-0">
-              <img src="${track.cover}" loading="lazy" class="w-11 h-11 rounded-xl object-cover bg-white/10 shrink-0" />
+              <span class="w-4 text-[11px] font-bold text-zinc-500 text-center shrink-0">${pos + 1}</span>
+              <img src="${track.cover}" loading="lazy" class="w-11 h-11 rounded-md object-cover bg-zinc-800 shrink-0" />
               <div class="min-w-0">
-                <p data-track-title class="text-xs font-bold truncate ${active ? 'text-indigo-300' : 'text-white'}">${track.title}</p>
-                <p class="text-[11px] text-slate-400 truncate">${track.artist}</p>
+                <p data-track-title class="text-xs font-bold truncate ${active ? 'text-[#1ed760]' : 'text-white'}">${track.title}</p>
+                <p class="text-[11px] text-zinc-400 truncate">${track.artist}</p>
               </div>
             </div>
-            <span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-white/5 text-slate-300 shrink-0">${track.source === 'offline' ? 'HP' : 'YT'}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/5 text-zinc-300 shrink-0">${track.source === 'offline' ? 'HP' : 'YT'}</span>
           </div>`;
       }).join('');
     }
@@ -1097,32 +1026,52 @@
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const nav = document.getElementById(`nav-${t}`);
         nav.className = t === tab
-          ? 'spring-btn py-2 rounded-2xl flex flex-col items-center gap-1 text-white bg-white/10'
-          : 'spring-btn py-2 rounded-2xl flex flex-col items-center gap-1 text-slate-400';
+          ? 'pill-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-white'
+          : 'pill-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-zinc-400';
       });
       if (tab === 'library') renderLibrary();
+    }
+
+    function quickSearchPreset(mode) {
+      const box = document.getElementById('searchResultsContainer');
+      const filtered = state.tracks.filter(t => t.source === mode);
+      if (!filtered.length) {
+        box.innerHTML = `<div class="card-surface rounded-xl p-6 text-center"><p class="text-xs text-zinc-400">Belum ada lagu untuk kategori ini.</p></div>`;
+        return;
+      }
+      box.innerHTML = filtered.map(t => {
+        const idx = state.tracks.findIndex(x => x.id === t.id);
+        return `
+          <div onclick="playTrackByIndex(${idx})" class="card-surface p-2.5 rounded-xl flex items-center gap-3 cursor-pointer">
+            <img src="${t.cover}" loading="lazy" class="w-10 h-10 rounded-md object-cover" />
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${t.title}</p>
+              <p class="text-[11px] text-zinc-400 truncate">${t.artist}</p>
+            </div>
+          </div>`;
+      }).join('');
     }
 
     function renderSearchResults() {
       const q = document.getElementById('searchInput').value.toLowerCase().trim();
       const box = document.getElementById('searchResultsContainer');
       if (!q) {
-        box.innerHTML = `<div class="liquid-glass rounded-3xl p-7 text-center"><p class="text-xs text-slate-400">Masukkan kata kunci di atas untuk mencari lagu Offline atau YouTube.</p></div>`;
+        box.innerHTML = `<div class="card-surface rounded-xl p-6 text-center"><p class="text-xs text-zinc-400">Ketik judul lagu atau pilih kategori di atas untuk mencari.</p></div>`;
         return;
       }
       const matches = state.tracks.filter(t => t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q));
       if (!matches.length) {
-        box.innerHTML = `<div class="liquid-glass rounded-3xl p-7 text-center"><p class="text-xs text-slate-400">Tiada lagu sepadan dengan "${q}".</p></div>`;
+        box.innerHTML = `<div class="card-surface rounded-xl p-6 text-center"><p class="text-xs text-zinc-400">Tidak ditemukan hasil untuk "${q}".</p></div>`;
         return;
       }
       box.innerHTML = matches.map(t => {
         const idx = state.tracks.findIndex(x => x.id === t.id);
         return `
-          <div onclick="playTrackByIndex(${idx})" class="spring-btn liquid-glass p-2.5 rounded-2xl flex items-center gap-3 cursor-pointer">
-            <img src="${t.cover}" loading="lazy" class="w-10 h-10 rounded-xl object-cover" />
+          <div onclick="playTrackByIndex(${idx})" class="card-surface p-2.5 rounded-xl flex items-center gap-3 cursor-pointer">
+            <img src="${t.cover}" loading="lazy" class="w-10 h-10 rounded-md object-cover" />
             <div class="min-w-0">
               <p class="text-xs font-bold text-white truncate">${t.title}</p>
-              <p class="text-[11px] text-slate-400 truncate">${t.artist} • ${t.source.toUpperCase()}</p>
+              <p class="text-[11px] text-zinc-400 truncate">${t.artist} • ${t.source.toUpperCase()}</p>
             </div>
           </div>`;
       }).join('');
@@ -1130,18 +1079,18 @@
 
     function toggleLikedFilterView() {
       state.showLikedInLibrary = !state.showLikedInLibrary;
-      document.getElementById('likedBadgeState').textContent = state.showLikedInLibrary ? 'Tutup' : 'Lihat';
+      document.getElementById('likedBadgeState').textContent = state.showLikedInLibrary ? 'Tutup' : 'Buka';
       const box = document.getElementById('libraryLikedTracks');
       box.classList.toggle('hidden', !state.showLikedInLibrary);
       if (state.showLikedInLibrary) {
         const liked = state.tracks.filter(t => t.liked);
         box.innerHTML = liked.length ? liked.map(t => {
           const idx = state.tracks.findIndex(x => x.id === t.id);
-          return `<div onclick="playTrackByIndex(${idx})" class="spring-btn liquid-glass p-2.5 rounded-2xl flex items-center gap-3 cursor-pointer">
-            <img src="${t.cover}" loading="lazy" class="w-10 h-10 rounded-xl object-cover" />
-            <div class="min-w-0"><p class="text-xs font-bold text-white truncate">${t.title}</p><p class="text-[11px] text-slate-400 truncate">${t.artist}</p></div>
+          return `<div onclick="playTrackByIndex(${idx})" class="card-surface p-2.5 rounded-xl flex items-center gap-3 cursor-pointer">
+            <img src="${t.cover}" loading="lazy" class="w-10 h-10 rounded-md object-cover" />
+            <div class="min-w-0"><p class="text-xs font-bold text-white truncate">${t.title}</p><p class="text-[11px] text-zinc-400 truncate">${t.artist}</p></div>
           </div>`;
-        }).join('') : `<p class="text-xs text-slate-400 py-2">Belum ada lagu disukai.</p>`;
+        }).join('') : `<p class="text-xs text-zinc-400 py-2">Belum ada lagu disukai.</p>`;
       }
     }
 
@@ -1158,15 +1107,15 @@
       saveMeta();
       closeModal('playlistModal');
       renderLibrary();
-      showToast(`Playlist "${name}" dicipta`);
+      showToast(`Playlist "${name}" dibuat`);
     }
 
     function openAddToPlaylistModal() {
-      if (!state.playlists.length) { showToast('Cipta playlist dahulu di tab Pustaka', 'warn'); return; }
+      if (!state.playlists.length) { showToast('Buat playlist dulu di tab Pustaka', 'warn'); return; }
       const list = document.getElementById('selectPlaylistList');
       list.innerHTML = state.playlists.map(pl => `
-        <button onclick="addTrackToPlaylist('${pl.id}')" class="spring-btn w-full p-3 rounded-2xl bg-white/10 text-left text-xs font-bold text-white flex justify-between">
-          <span>${pl.name}</span><span class="text-slate-400">${pl.trackIds.length} lagu</span>
+        <button onclick="addTrackToPlaylist('${pl.id}')" class="pill-btn w-full p-3 rounded-xl bg-white/10 text-left text-xs font-bold text-white flex justify-between">
+          <span>${pl.name}</span><span class="text-zinc-400">${pl.trackIds.length} trek</span>
         </button>`).join('');
       document.getElementById('addToPlaylistModal').classList.remove('hidden');
     }
@@ -1177,23 +1126,26 @@
       if (track && pl && !pl.trackIds.includes(track.id)) {
         pl.trackIds.push(track.id);
         saveMeta();
-        showToast(`Dimasukkan ke ${pl.name}`);
+        showToast(`Ditambah ke ${pl.name}`);
       }
       closeModal('addToPlaylistModal');
     }
 
     function renderLibrary() {
       const likedCount = state.tracks.filter(t => t.liked).length;
-      document.getElementById('libraryLikedCount').textContent = `${likedCount} lagu`;
+      document.getElementById('libraryLikedCount').textContent = `${likedCount} trek`;
 
       const plBox = document.getElementById('playlistsContainer');
       plBox.innerHTML = state.playlists.length
         ? state.playlists.map(pl => `
-          <div class="liquid-glass p-3.5 rounded-2xl">
-            <p class="text-xs font-bold text-white truncate">${pl.name}</p>
-            <p class="text-[11px] text-slate-400 mt-0.5">${pl.trackIds.length} lagu</p>
+          <div class="card-surface p-3 rounded-xl flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-white truncate">${pl.name}</p>
+              <p class="text-[11px] text-zinc-400 mt-0.5">${pl.trackIds.length} trek</p>
+            </div>
+            <span class="text-xs text-zinc-500">›</span>
           </div>`).join('')
-        : `<p class="col-span-2 text-xs text-slate-400">Belum ada playlist peribadi.</p>`;
+        : `<p class="text-xs text-zinc-400">Belum ada playlist.</p>`;
     }
 
     function openNowPlaying() { document.getElementById('nowPlayingSheet').classList.add('open'); }
@@ -1204,8 +1156,8 @@
         document.getElementById(`npView${v.charAt(0).toUpperCase() + v.slice(1)}`).classList.toggle('hidden', v !== view);
         const tab = document.getElementById(`npTab${v.charAt(0).toUpperCase() + v.slice(1)}`);
         tab.className = v === view
-          ? 'spring-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-950'
-          : 'spring-btn px-3.5 py-1.5 rounded-full text-xs font-bold liquid-glass text-slate-200';
+          ? 'pill-btn px-3.5 py-1 rounded-full text-xs font-bold bg-white text-zinc-950'
+          : 'pill-btn px-3.5 py-1 rounded-full text-xs font-bold bg-white/10 text-zinc-200';
       });
       if (view === 'queue') renderQueue();
     }
@@ -1214,7 +1166,7 @@
       const track = state.tracks[state.currentIndex];
       const box = document.getElementById('lyricsDisplayArea');
       if (!track?.lyrics) {
-        box.innerHTML = `<p class="text-xs text-slate-400 pt-10">Belum ada lirik untuk lagu ini.<br>Tekan "Edit" untuk menambah lirik.</p>`;
+        box.innerHTML = `<p class="text-xs text-zinc-400 pt-10">Belum ada lirik.<br>Tekan "Edit" untuk menambahkan.</p>`;
         return;
       }
       box.innerHTML = track.lyrics.split('\n').filter(Boolean).map(line =>
@@ -1239,33 +1191,33 @@
       saveMeta();
       toggleLyricsEdit();
       renderLyrics();
-      showToast('Lirik disimpan');
+      showToast('Lirik tersimpan');
     }
 
     function renderQueue() {
       const box = document.getElementById('queueListContainer');
       box.innerHTML = state.tracks.map((t, idx) => `
-        <div onclick="playTrackByIndex(${idx})" class="spring-btn p-2.5 rounded-xl bg-white/5 flex items-center justify-between gap-2 cursor-pointer ${idx === state.currentIndex ? 'border border-indigo-400/50' : ''}">
+        <div onclick="playTrackByIndex(${idx})" class="pill-btn p-2.5 rounded-xl bg-white/5 flex items-center justify-between gap-2 cursor-pointer ${idx === state.currentIndex ? 'border border-[#1ed760]/50' : ''}">
           <span class="text-xs font-semibold text-white truncate">${t.title}</span>
-          <span class="text-[10px] text-slate-400">${t.source.toUpperCase()}</span>
+          <span class="text-[10px] text-zinc-400">${t.source.toUpperCase()}</span>
         </div>`).join('');
     }
 
     function setSleepTimer(mins) {
       if (sleepTimeout) clearTimeout(sleepTimeout);
       if (mins === 0) {
-        document.getElementById('sleepStatusLabel').textContent = 'Tidak aktif';
-        showToast('Pemasa tidur dimatikan');
+        document.getElementById('sleepStatusLabel').textContent = 'Nonaktif';
+        showToast('Sleep timer dimatikan');
         closeModal('sleepModal');
         return;
       }
-      document.getElementById('sleepStatusLabel').textContent = `Berhenti dalam ${mins} minit`;
+      document.getElementById('sleepStatusLabel').textContent = `Berhenti dlm ${mins} mnt`;
       sleepTimeout = setTimeout(() => {
         if (state.isPlaying) togglePlayPause();
-        document.getElementById('sleepStatusLabel').textContent = 'Tidak aktif';
-        showToast('Pemasa tidur tamat — muzik dijeda');
+        document.getElementById('sleepStatusLabel').textContent = 'Nonaktif';
+        showToast('Sleep timer selesai — pemutaran dijeda');
       }, mins * 60 * 1000);
-      showToast(`Pemasa tidur: ${mins} minit`);
+      showToast(`Sleep timer: ${mins} menit`);
       closeModal('sleepModal');
     }
 
