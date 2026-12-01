@@ -122,194 +122,11 @@
       overflow-x: hidden;
     }
 
-    /* Dynamic Island Top Capsule */
-    .di-wrap {
-      position: sticky;
-      top: 8px;
-      z-index: 35;
-      display: flex;
-      justify-content: center;
-      padding: 0 18px;
-      pointer-events: none;
-    }
-
-    .dynamic-island {
-      pointer-events: auto;
-      width: 168px;
-      height: 36px;
-      border-radius: 999px;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background:
-        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.22), transparent 60%),
-        rgba(8, 11, 20, 0.92);
-      backdrop-filter: var(--blur-main);
-      -webkit-backdrop-filter: var(--blur-main);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-top-color: rgba(255, 255, 255, 0.42);
-      color: #f8fafc;
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.28),
-        0 10px 26px rgba(0, 0, 0, 0.34);
-      cursor: pointer;
-      transition:
-        width 0.44s cubic-bezier(0.22, 1.28, 0.36, 1),
-        height 0.44s cubic-bezier(0.22, 1.28, 0.36, 1),
-        transform 0.44s cubic-bezier(0.22, 1.28, 0.36, 1),
-        border-radius 0.44s cubic-bezier(0.22, 1.28, 0.36, 1),
-        box-shadow 0.35s ease;
-      overflow: hidden;
-    }
-
-    .dynamic-island.docked-up {
-      width: min(360px, calc(100vw - 36px));
-      height: 52px;
-      border-radius: 26px;
-      padding: 0 12px 0 14px;
-      transform: translateY(2px) scale(1.01);
-      box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.36),
-        0 14px 32px var(--accent-glow);
-    }
-
-    .di-pulse-ring {
-      animation: diAscendPulse 0.52s cubic-bezier(0.22, 1.28, 0.36, 1);
-    }
-
-    @keyframes diAscendPulse {
-      0% { transform: translateY(16px) scale(0.92); }
-      55% { transform: translateY(-3px) scale(1.03); }
-      100% { transform: translateY(2px) scale(1.01); }
-    }
-
-    .di-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .di-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-      flex-shrink: 0;
-    }
-
-    .di-bars {
-      display: none;
-      align-items: flex-end;
-      gap: 2px;
-      height: 14px;
-      flex-shrink: 0;
-    }
-
-    .dynamic-island.docked-up .di-bars {
-      display: inline-flex;
-    }
-
-    .dynamic-island.docked-up .di-dot {
-      display: none;
-    }
-
-    .di-bars i {
-      width: 3px;
-      border-radius: 2px;
-      background: var(--accent-2);
-      animation: eqPulse 0.8s infinite ease-in-out;
-    }
-
-    .di-bars i:nth-child(1) { height: 55%; animation-delay: 0s; }
-    .di-bars i:nth-child(2) { height: 100%; animation-delay: 0.18s; }
-    .di-bars i:nth-child(3) { height: 45%; animation-delay: 0.36s; }
-
-    .di-label {
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      letter-spacing: 0.2px;
-    }
-
-    .di-actions {
-      display: none;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .dynamic-island.docked-up .di-actions {
-      display: flex;
-    }
-
-    .di-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    /* Flying Ghost Capsule for Upward Animation */
-    .fly-up-ghost {
-      position: fixed;
-      left: 50%;
-      bottom: 18px;
-      width: min(460px, calc(100vw - 32px));
-      height: 64px;
-      border-radius: 26px;
-      z-index: 65;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 0 16px;
-      background:
-        radial-gradient(circle at 15% 15%, var(--shine-corner), transparent 55%),
-        linear-gradient(135deg, var(--accent-soft), rgba(10, 15, 28, 0.94));
-      backdrop-filter: var(--blur-main);
-      -webkit-backdrop-filter: var(--blur-main);
-      border: 1px solid var(--shine-top);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 16px 36px var(--accent-glow);
-      transform: translateX(-50%) translateY(0) scale(1);
-      opacity: 1;
-      transition:
-        transform 0.46s cubic-bezier(0.22, 1.18, 0.36, 1),
-        width 0.46s cubic-bezier(0.22, 1.18, 0.36, 1),
-        height 0.46s cubic-bezier(0.22, 1.18, 0.36, 1),
-        opacity 0.38s ease;
-    }
-
-    .fly-up-ghost.to-island {
-      transform: translateX(-50%) translateY(calc(-100dvh + 108px)) scale(0.76);
-      width: min(360px, calc(100vw - 36px));
-      height: 52px;
-      opacity: 0.15;
-    }
-
-    /* Header */
     .top-header {
       position: sticky;
       top: 0;
       z-index: 20;
-      padding: 12px 18px 8px;
+      padding: 16px 18px 8px;
       background: linear-gradient(180deg, var(--glass-surface), rgba(255, 255, 255, 0.02));
       backdrop-filter: var(--blur-main);
       -webkit-backdrop-filter: var(--blur-main);
@@ -809,12 +626,11 @@
       box-shadow: inset 1px 1px 1px var(--shine-corner);
     }
 
-    /* Liquid Glass Mini Player */
     .mini-player-dock {
       position: fixed;
       left: 50%;
       bottom: 12px;
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%);
       width: calc(100% - 24px);
       max-width: 496px;
       z-index: 30;
@@ -832,15 +648,6 @@
       box-shadow:
         inset 1px 1px 1px var(--shine-corner),
         0 14px 34px rgba(0, 0, 0, 0.2);
-      transition:
-        transform 0.42s cubic-bezier(0.22, 1.24, 0.36, 1),
-        opacity 0.34s ease;
-    }
-
-    .mini-player-dock.ascend-hidden {
-      transform: translateX(-50%) translateY(-42px) scale(0.92);
-      opacity: 0;
-      pointer-events: none;
     }
 
     .mini-top {
@@ -1236,27 +1043,11 @@
     <input id="scanFilesInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.wma" multiple style="display:none;" />
     <input id="scanFolderInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.wma" multiple webkitdirectory directory style="display:none;" />
 
-    <!-- Dynamic Island Top -->
-    <div class="di-wrap">
-      <div class="dynamic-island" id="dynamicIsland" title="Ketuk untuk buka Player atau tukar mod">
-        <div class="di-left">
-          <span class="di-dot"></span>
-          <span class="di-bars"><i></i><i></i><i></i></span>
-          <span class="di-label" id="diLabel">Lyra Island</span>
-        </div>
-        <div class="di-actions">
-          <button class="di-btn" id="diPlayBtn" type="button" aria-label="Main atau Jeda">❚❚</button>
-          <button class="di-btn" id="diNextBtn" type="button" aria-label="Lagu Seterusnya">⏭</button>
-          <button class="di-btn" id="diDockBtn" type="button" aria-label="Turunkan">⌄</button>
-        </div>
-      </div>
-    </div>
-
     <header class="top-header">
       <div class="header-row">
         <div>
           <h1 class="brand-title" id="screenHeading">All songs</h1>
-          <div class="brand-sub" id="screenSub">Lyra · Dynamic Island &amp; Liquid Glass</div>
+          <div class="brand-sub" id="screenSub">Lyra · Liquid Glass &amp; Auto Scan</div>
         </div>
         <div class="header-actions">
           <button class="icon-btn" id="searchToggleBtn" type="button" aria-label="Cari">🔍</button>
@@ -1286,7 +1077,6 @@
       </button>
 
       <div class="strip-tools">
-        <button class="tool-btn" id="dockToIslandBtn" type="button" title="Naik ke Dynamic Island">⇡</button>
         <button class="tool-btn" id="sortCycleBtn" type="button" title="Susunan">⇅</button>
         <button class="tool-btn" id="quickScanBtn" type="button" title="Auto Scan">⟳</button>
       </div>
@@ -1306,7 +1096,6 @@
           </div>
         </div>
         <div class="mini-controls">
-          <button class="mini-next-btn" id="miniAscendBtn" type="button" title="Naik ke Dynamic Island">⇡</button>
           <button class="mini-play-btn" id="miniPlayBtn" type="button" aria-label="Main atau Jeda">▶</button>
           <button class="mini-next-btn" id="miniNextBtn" type="button" aria-label="Lagu Seterusnya">⏭</button>
           <button class="mini-list-btn" id="miniFavBtn" type="button" aria-label="Kegemaran">♡</button>
@@ -1414,7 +1203,7 @@
   </div>
 
   <script>
-    const PREF_KEY = "lyra_pref_v5";
+    const PREF_KEY = "lyra_pref_v6";
     const IDB_NAME = "LyraAudioStoreV1";
     const IDB_STORE = "tracks";
     const TAB_ORDER = ["songs", "singers", "albums", "folders", "favourites"];
@@ -1428,8 +1217,7 @@
       themeMode: "light",
       liquid: "high",
       favourites: [],
-      currentId: null,
-      islandDocked: false
+      currentId: null
     };
 
     let pref = loadPref();
@@ -1452,45 +1240,6 @@
       try {
         localStorage.setItem(PREF_KEY, JSON.stringify(pref));
       } catch {}
-    }
-
-    /* Upward Flight Animation to Dynamic Island */
-    const dynamicIsland = document.getElementById("dynamicIsland");
-    const miniPlayer = document.getElementById("miniPlayer");
-
-    function animateAscendToIsland(forceDock = true) {
-      const cur = tracks.find((t) => t.id === pref.currentId);
-      const ghost = document.createElement("div");
-      ghost.className = "fly-up-ghost";
-      ghost.innerHTML = `<span>♪</span><span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(cur ? cur.title : "Lyra Island")}</span>`;
-      document.body.appendChild(ghost);
-
-      if (forceDock) {
-        pref.islandDocked = true;
-        savePref();
-        miniPlayer.classList.add("ascend-hidden");
-      }
-
-      requestAnimationFrame(() => {
-        ghost.classList.add("to-island");
-      });
-
-      setTimeout(() => {
-        ghost.remove();
-        if (pref.islandDocked) {
-          dynamicIsland.classList.add("docked-up");
-          dynamicIsland.classList.remove("di-pulse-ring");
-          void dynamicIsland.offsetWidth;
-          dynamicIsland.classList.add("di-pulse-ring");
-        }
-      }, 420);
-    }
-
-    function undockFromIsland() {
-      pref.islandDocked = false;
-      savePref();
-      dynamicIsland.classList.remove("docked-up", "di-pulse-ring");
-      miniPlayer.classList.remove("ascend-hidden");
     }
 
     function openAudioDb() {
@@ -1749,7 +1498,7 @@
       headingEl.textContent = activeGroupFilter ? activeGroupFilter.value : "All songs";
       subEl.textContent = activeGroupFilter
         ? `Tapisan ${activeGroupFilter.type} · Ketuk untuk kembali`
-        : "Lyra · Dynamic Island & Liquid Glass";
+        : "Lyra · Liquid Glass & Auto Scan";
 
       if (activeGroupFilter) {
         subEl.style.cursor = "pointer";
@@ -1845,7 +1594,6 @@
         el.addEventListener("click", () => {
           const id = el.closest("[data-track-id]").dataset.trackId;
           playTrackById(id, list);
-          animateAscendToIsland(true);
         });
       });
 
@@ -2012,17 +1760,6 @@
       const isPlaying = !audio.paused && Boolean(cur);
       const isFav = cur ? pref.favourites.includes(cur.id) : false;
 
-      document.getElementById("diLabel").textContent = cur ? cur.title : "Lyra Island";
-      document.getElementById("diPlayBtn").textContent = isPlaying ? "❚❚" : "▶";
-
-      if (pref.islandDocked) {
-        dynamicIsland.classList.add("docked-up");
-        miniPlayer.classList.add("ascend-hidden");
-      } else {
-        dynamicIsland.classList.remove("docked-up");
-        miniPlayer.classList.remove("ascend-hidden");
-      }
-
       document.getElementById("miniTitle").textContent = cur ? cur.title : "Tiada lagu dipilih";
       document.getElementById("miniArtist").textContent = cur
         ? `${cur.artist} · ${cur.folder}`
@@ -2072,46 +1809,6 @@
         return;
       }
       playTrackById(list[0].id, list);
-      animateAscendToIsland(true);
-    });
-
-    document.getElementById("dockToIslandBtn").addEventListener("click", () => {
-      if (pref.islandDocked) {
-        undockFromIsland();
-        showToast("Mini player dikembalikan");
-      } else {
-        animateAscendToIsland(true);
-        showToast("Naik ke Dynamic Island");
-      }
-    });
-
-    document.getElementById("miniAscendBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      animateAscendToIsland(true);
-    });
-
-    dynamicIsland.addEventListener("click", () => {
-      if (!pref.islandDocked) {
-        animateAscendToIsland(true);
-      } else {
-        syncPlayerUI();
-        playerSheet.classList.add("open");
-      }
-    });
-
-    document.getElementById("diPlayBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      togglePlayPause();
-    });
-
-    document.getElementById("diNextBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      playNext(1);
-    });
-
-    document.getElementById("diDockBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      undockFromIsland();
     });
 
     document.getElementById("sortCycleBtn").addEventListener("click", () => {
