@@ -471,7 +471,6 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
-    // Isi client_id Jamendo jika ingin mengaktifkan cadangan Jamendo (opsional)
     const JAMENDO_CLIENT_ID = '';
 
     const META_KEY = 'lyra_meta_v4';
@@ -661,12 +660,13 @@
 
     function showToast(msg, tone = 'info') {
       const box = document.getElementById('toastContainer');
+      box.innerHTML = '';
       const el = document.createElement('div');
       const borderCol = tone === 'warn' ? 'border-amber-400/40 text-amber-200' : 'border-white/15 text-white';
       el.className = `glass-bar px-4 py-2 rounded-full text-xs font-semibold border ${borderCol}`;
       el.textContent = msg;
       box.appendChild(el);
-      setTimeout(() => el.remove(), 2000);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, 2300);
     }
 
     function switchSourceMode(mode) {
@@ -759,16 +759,19 @@
       const json = await res.json();
       const items = Array.isArray(json?.data) ? json.data : [];
 
-      return items.slice(0, 15).map(item => ({
-        id: `aud_${item.id}`,
-        title: item.title || 'Tanpa Judul',
-        artist: item.user?.name || 'Audius Artist',
-        source: 'online',
-        streamUrl: `${host}/v1/tracks/${item.id}/stream?app_name=LYRA_STUDIO`,
-        cover: item.artwork?.['480x480'] || item.artwork?.['150x150'] || DEFAULT_COVER,
-        liked: false,
-        lyrics: ''
-      }));
+      return items
+        .filter(item => item && item.id && item.is_streamable !== false)
+        .slice(0, 15)
+        .map(item => ({
+          id: `aud_${item.id}`,
+          title: item.title || 'Tanpa Judul',
+          artist: item.user?.name || 'Audius Artist',
+          source: 'online',
+          streamUrl: `${host}/v1/tracks/${item.id}/stream?app_name=LYRA_STUDIO`,
+          cover: item.artwork?.['480x480'] || item.artwork?.['150x150'] || DEFAULT_COVER,
+          liked: false,
+          lyrics: ''
+        }));
     }
 
     async function searchJamendoTracks(query) {
@@ -934,6 +937,30 @@
       showToast('Koneksi aktif kembali');
     });
 
+    // Satu pintu penanganan error audio + retry otomatis ke host utama Audius
+    audio.addEventListener('error', () => {
+      const track = state.currentTrack;
+      if (!track) return;
+
+      if (track.source === 'online') {
+        if (track.id.startsWith('aud_') && !track._retriedMainHost) {
+          track._retriedMainHost = true;
+          const rawId = track.id.replace('aud_', '');
+          track.streamUrl = `https://discoveryprovider.audius.co/v1/tracks/${rawId}/stream?app_name=LYRA_STUDIO`;
+          audio.src = track.streamUrl;
+          audio.play().catch(() => {});
+          return;
+        }
+        state.isPlaying = false;
+        updatePlayIcons();
+        showToast('Trek ini tidak bisa distrim, coba lagu lain', 'warn');
+      } else {
+        state.isPlaying = false;
+        updatePlayIcons();
+        showToast('File audio lokal gagal diputar', 'warn');
+      }
+    });
+
     function playTrackByIndex(idx) {
       const track = state.tracks[idx];
       if (!track) return;
@@ -943,18 +970,20 @@
       }
 
       const prevId = state.currentTrack?.id;
+      track._retriedMainHost = false;
       state.currentTrack = track;
       state.isPlaying = true;
 
       const targetSrc = track.source === 'offline' ? track.url : track.streamUrl;
-      initAudioEq();
-      if (audioCtx?.state === 'suspended') audioCtx.resume();
+      if (track.source === 'offline') {
+        initAudioEq();
+        if (audioCtx?.state === 'suspended') audioCtx.resume();
+      }
+
       if (targetSrc && audio.src !== targetSrc) {
         audio.src = targetSrc;
       }
-      audio.play().catch(() => {
-        if (track.source === 'online') showToast('Stream gagal dimuat, coba trek lain', 'warn');
-      });
+      audio.play().catch(() => {});
 
       updatePlayerUI();
       updateActiveRowHighlight(prevId, track.id);
@@ -985,7 +1014,9 @@
         audio.pause();
         state.isPlaying = false;
       } else {
-        if (audioCtx?.state === 'suspended') audioCtx.resume();
+        if (state.currentTrack.source === 'offline' && audioCtx?.state === 'suspended') {
+          audioCtx.resume();
+        }
         audio.play().catch(() => {});
         state.isPlaying = true;
       }
