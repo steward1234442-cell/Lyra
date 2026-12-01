@@ -1808,6 +1808,8 @@
       document.getElementById("fullPlayBtn").textContent = isPlaying ? "❚❚" : "▶";
       document.getElementById("fullFavBtn").textContent = isFav ? "♥ Kegemaran" : "♡ Kegemaran";
       document.getElementById("shuffleToggleBtn").textContent = `Rawak: ${pref.shuffle ? "Aktif" : "Tutup"}`;
+
+      syncMediaSession();
     }
 
     function fmtSec(sec) {
@@ -1982,6 +1984,33 @@
       syncPlayerUI();
       showToast("Senarai dikosongkan");
     });
+
+    function syncMediaSession() {
+      if (!("mediaSession" in navigator)) return;
+      const cur = tracks.find((t) => t.id === pref.currentId);
+      if (!cur) return;
+
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: cur.title || "Lyra",
+        artist: cur.artist || "Unknown artist",
+        album: cur.album || "Lyra"
+      });
+
+      navigator.mediaSession.playbackState = !audio.paused ? "playing" : "paused";
+
+      navigator.mediaSession.setActionHandler("play", () => {
+        audio.play().catch(() => {});
+      });
+      navigator.mediaSession.setActionHandler("pause", () => {
+        audio.pause();
+      });
+      navigator.mediaSession.setActionHandler("previoustrack", () => {
+        playNext(-1);
+      });
+      navigator.mediaSession.setActionHandler("nexttrack", () => {
+        playNext(1);
+      });
+    }
 
     async function bootLyra() {
       applyVisualSettings();
