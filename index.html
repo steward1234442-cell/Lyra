@@ -18,7 +18,6 @@
       --surface-2: #1e1e24;
       --surface-hover: #27272f;
       --accent: #1ed760;
-      --accent-soft: rgba(30, 215, 96, 0.16);
       --border-subtle: rgba(255, 255, 255, 0.08);
     }
 
@@ -62,9 +61,9 @@
     }
 
     .glass-bar {
-      background: rgba(18, 18, 22, 0.88);
-      backdrop-filter: blur(16px) saturate(150%);
-      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      background: rgba(18, 18, 22, 0.9);
+      backdrop-filter: blur(14px) saturate(145%);
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
@@ -129,14 +128,11 @@
 
   <audio id="audioEngine" preload="metadata"></audio>
   <input type="file" id="offlineFileInput" accept="audio/*,.mp3,.flac,.wav,.ogg,.m4a" multiple class="hidden" />
-  <div id="ytPlayerWrapper" class="fixed -top-[400px] left-0 w-[200px] h-[120px] opacity-0 pointer-events-none">
-    <div id="ytPlayer"></div>
-  </div>
 
   <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md"></div>
 
   <div class="relative z-10 flex flex-col h-full max-w-lg mx-auto">
-    <!-- Top Header ala App Streaming -->
+    <!-- Top Header -->
     <header class="px-4 pt-4 pb-2 flex items-center justify-between shrink-0">
       <div class="flex items-center gap-2.5">
         <div class="w-9 h-9 rounded-full bg-[#1ed760] text-zinc-950 flex items-center justify-center font-black shadow-sm">
@@ -145,7 +141,7 @@
           </svg>
         </div>
         <div>
-          <h1 id="greetingTitle" class="text-lg font-extrabold tracking-tight text-white leading-tight">Lyra Studio</h1>
+          <h1 class="text-lg font-extrabold tracking-tight text-white leading-tight">Lyra Studio</h1>
           <p id="networkStatusText" class="text-[11px] text-emerald-400 font-medium">● Online • Siap diputar</p>
         </div>
       </div>
@@ -170,13 +166,13 @@
         Offline (HP)
       </button>
       <button id="chip-online" onclick="switchSourceMode('online')" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0">
-        YouTube
+        Online
+      </button>
+      <button onclick="switchTab('search')" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0">
+        Cari Lagu
       </button>
       <button onclick="shufflePlayCurrentMode()" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0">
         Acak Cepat
-      </button>
-      <button onclick="switchTab('library')" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0">
-        Playlist
       </button>
     </div>
 
@@ -186,10 +182,8 @@
 
         <!-- TAB 1: UTAMA -->
         <section id="view-home" class="space-y-4">
-          <!-- Quick Grid ala Spotify Home -->
           <div id="quickMixGrid" class="grid grid-cols-2 gap-2"></div>
 
-          <!-- Source Action Box -->
           <div id="offlineBar" class="card-surface rounded-xl p-3 flex items-center justify-between gap-3">
             <div class="min-w-0">
               <p class="text-xs font-bold text-white">Penyimpanan Lokal HP</p>
@@ -200,17 +194,16 @@
             </button>
           </div>
 
-          <div id="onlineBar" class="hidden card-surface rounded-xl p-3 space-y-2">
-            <p class="text-xs font-bold text-white">Tambah Link YouTube</p>
-            <div class="flex gap-2">
-              <input id="ytUrlInput" type="url" placeholder="Tempel URL YouTube..." class="flex-1 bg-zinc-900 border border-white/10 rounded-lg px-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#1ed760]" />
-              <button onclick="addYoutubeTrack()" id="addYtBtn" class="pill-btn px-4 py-2 rounded-lg bg-[#1ed760] text-zinc-950 text-xs font-extrabold shrink-0">
-                Simpan
-              </button>
+          <div id="onlineBar" class="hidden card-surface rounded-xl p-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white">Katalog Online (Audius + Jamendo)</p>
+              <p class="text-[11px] text-zinc-400 truncate">Cari judul/artis di tab Cari lalu klik untuk putar</p>
             </div>
+            <button onclick="switchTab('search')" class="pill-btn px-3 py-1.5 rounded-full bg-[#1ed760] text-zinc-950 text-xs font-extrabold shrink-0">
+              Cari
+            </button>
           </div>
 
-          <!-- Track List -->
           <div>
             <div class="flex items-center justify-between mb-2.5">
               <h2 id="homeListTitle" class="text-base font-extrabold text-white">Koleksi Offline (HP)</h2>
@@ -220,27 +213,28 @@
           </div>
         </section>
 
-        <!-- TAB 2: CARI -->
+        <!-- TAB 2: CARI (LOKAL + ONLINE LANGSUNG) -->
         <section id="view-search" class="hidden space-y-4">
-          <div class="bg-white text-zinc-950 rounded-xl px-3.5 py-2.5 flex items-center gap-2.5 shadow-sm">
+          <form onsubmit="handleSearchSubmit(event)" class="bg-white text-zinc-950 rounded-xl px-3.5 py-2 flex items-center gap-2 shadow-sm">
             <svg class="w-4 h-4 text-zinc-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
-            <input id="searchInput" type="text" oninput="renderSearchResults()" placeholder="Cari lagu, artis, atau sumber..." class="w-full bg-transparent text-sm font-semibold text-zinc-950 placeholder-zinc-600 focus:outline-none" />
+            <input id="searchInput" type="text" oninput="onSearchInputChange()" placeholder="Cari lagu atau artis online..." class="w-full bg-transparent text-sm font-semibold text-zinc-950 placeholder-zinc-600 focus:outline-none" />
+            <button type="submit" class="pill-btn px-3 py-1 rounded-lg bg-zinc-950 text-white text-xs font-bold shrink-0">
+              Cari
+            </button>
+          </form>
+
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="runOnlineSearch('lofi')" class="pill-btn px-3 py-1 rounded-full bg-zinc-800 text-zinc-200 text-xs font-semibold shrink-0">Lofi</button>
+            <button onclick="runOnlineSearch('chill')" class="pill-btn px-3 py-1 rounded-full bg-zinc-800 text-zinc-200 text-xs font-semibold shrink-0">Chill</button>
+            <button onclick="runOnlineSearch('acoustic')" class="pill-btn px-3 py-1 rounded-full bg-zinc-800 text-zinc-200 text-xs font-semibold shrink-0">Acoustic</button>
+            <button onclick="runOnlineSearch('electronic')" class="pill-btn px-3 py-1 rounded-full bg-zinc-800 text-zinc-200 text-xs font-semibold shrink-0">Electronic</button>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="quickSearchPreset('offline')" class="pill-btn rounded-xl p-3.5 text-left bg-gradient-to-br from-emerald-600 to-emerald-900 border border-white/10">
-              <p class="text-xs font-extrabold text-white">Lagu Offline</p>
-              <p class="text-[11px] text-emerald-100/80 mt-0.5">File lokal di HP</p>
-            </button>
-            <button onclick="quickSearchPreset('online')" class="pill-btn rounded-xl p-3.5 text-left bg-gradient-to-br from-zinc-700 to-zinc-900 border border-white/10">
-              <p class="text-xs font-extrabold text-white">YouTube</p>
-              <p class="text-[11px] text-zinc-300/80 mt-0.5">Trek tersimpan online</p>
-            </button>
-          </div>
+          <div id="searchStatusBar" class="text-[11px] text-zinc-400 px-0.5"></div>
 
           <div id="searchResultsContainer" class="space-y-1.5">
             <div class="card-surface rounded-xl p-6 text-center">
-              <p class="text-xs text-zinc-400">Ketik judul lagu atau pilih kategori di atas untuk mencari.</p>
+              <p class="text-xs text-zinc-400">Ketik judul lagu atau artis lalu tekan Cari untuk mencari secara online.</p>
             </div>
           </div>
         </section>
@@ -472,13 +466,15 @@
     </div>
   </div>
 
-  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
-    const META_KEY = 'lyra_meta_v3';
+    // Isi client_id Jamendo jika ingin mengaktifkan cadangan Jamendo (opsional)
+    const JAMENDO_CLIENT_ID = '';
+
+    const META_KEY = 'lyra_meta_v4';
     const DB_NAME = 'lyra_offline_db';
     const STORE_NAME = 'audio_blobs';
     const TABS = ['home', 'search', 'library'];
@@ -488,8 +484,9 @@
       sourceMode: 'offline',
       activeTab: 'home',
       tracks: [],
+      searchResults: [],
       playlists: [],
-      currentIndex: -1,
+      currentTrack: null,
       isPlaying: false,
       shuffle: false,
       repeat: false,
@@ -509,14 +506,13 @@
     const audio = document.getElementById('audioEngine');
     const swipeStage = document.getElementById('swipeStage');
     const mainScroll = document.getElementById('mainScroll');
-    let ytPlayer = null;
-    let ytReady = false;
     let sleepTimeout = null;
     let audioCtx = null;
     let eqFilters = [];
     const EQ_FREQS = [60, 230, 910, 4000, 14000];
+    let searchDebounceTimer = null;
 
-    // Touch swipe mengikuti jari
+    // Swipe mengikuti gerakan jari antar tab
     let gesture = { startX: 0, startY: 0, dx: 0, tracking: false, lockedHorizontal: false };
 
     mainScroll.addEventListener('touchstart', (e) => {
@@ -638,7 +634,7 @@
       await openOfflineDB();
       let savedMeta = { tracks: [], playlists: [] };
       try {
-        const raw = localStorage.getItem(META_KEY) || localStorage.getItem('lyra_meta_v2');
+        const raw = localStorage.getItem(META_KEY) || localStorage.getItem('lyra_meta_v3') || localStorage.getItem('lyra_meta_v2');
         if (raw) savedMeta = JSON.parse(raw);
       } catch (e) {}
 
@@ -692,7 +688,7 @@
         offChip.className = 'pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0';
         document.getElementById('onlineBar').classList.remove('hidden');
         document.getElementById('offlineBar').classList.add('hidden');
-        document.getElementById('homeListTitle').textContent = 'Koleksi YouTube';
+        document.getElementById('homeListTitle').textContent = 'Riwayat & Trek Online';
       }
       renderHomeList();
     }
@@ -732,50 +728,174 @@
       else if (dup > 0) showToast('Lagu sudah ada', 'warn');
     });
 
-    function extractYouTubeId(url) {
-      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-      return match ? match[1] : null;
+    // Pencarian Online: Audius utama -> Jamendo cadangan
+    async function fetchWithTimeout(url, timeoutMs = 3500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
-    async function addYoutubeTrack() {
-      const input = document.getElementById('ytUrlInput');
-      const ytId = extractYouTubeId(input.value.trim());
-      if (!ytId) { showToast('Link YouTube tidak valid', 'warn'); return; }
-      if (state.tracks.some(t => t.ytId === ytId)) { showToast('Lagu sudah tersimpan', 'warn'); input.value = ''; return; }
+    async function getAudiusHost() {
+      try {
+        const res = await fetchWithTimeout('https://api.audius.co', 2500);
+        const data = await res.json();
+        const nodes = data?.data || [];
+        if (nodes.length > 0) {
+          return nodes[Math.floor(Math.random() * Math.min(nodes.length, 4))];
+        }
+      } catch (e) {}
+      return 'https://discoveryprovider.audius.co';
+    }
 
-      const btn = document.getElementById('addYtBtn');
-      btn.textContent = '...';
-      let title = `YouTube (${ytId})`;
-      let artist = 'YouTube';
-      const cover = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+    async function searchAudiusTracks(query) {
+      const host = await getAudiusHost();
+      const url = `${host}/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=LYRA_STUDIO`;
+      const res = await fetchWithTimeout(url, 3800);
+      if (!res.ok) throw new Error('Audius gagal');
+      const json = await res.json();
+      const items = Array.isArray(json?.data) ? json.data : [];
+
+      return items.slice(0, 15).map(item => ({
+        id: `aud_${item.id}`,
+        title: item.title || 'Tanpa Judul',
+        artist: item.user?.name || 'Audius Artist',
+        source: 'online',
+        streamUrl: `${host}/v1/tracks/${item.id}/stream?app_name=LYRA_STUDIO`,
+        cover: item.artwork?.['480x480'] || item.artwork?.['150x150'] || DEFAULT_COVER,
+        liked: false,
+        lyrics: ''
+      }));
+    }
+
+    async function searchJamendoTracks(query) {
+      if (!JAMENDO_CLIENT_ID) return [];
+      const url =
+        `https://api.jamendo.com/v3.0/tracks/?client_id=${encodeURIComponent(JAMENDO_CLIENT_ID)}` +
+        `&format=json&limit=15&search=${encodeURIComponent(query)}&audioformat=mp32`;
+      const res = await fetchWithTimeout(url, 3800);
+      if (!res.ok) throw new Error('Jamendo gagal');
+      const data = await res.json();
+      const items = Array.isArray(data?.results) ? data.results : [];
+
+      return items
+        .filter(item => item.audio || item.audiodownload)
+        .map(item => ({
+          id: `jam_${item.id}`,
+          title: item.name || 'Tanpa Judul',
+          artist: item.artist_name || 'Jamendo Artist',
+          source: 'online',
+          streamUrl: item.audio || item.audiodownload,
+          cover: item.album_image || item.image || DEFAULT_COVER,
+          liked: false,
+          lyrics: ''
+        }));
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      const q = document.getElementById('searchInput').value.trim();
+      runOnlineSearch(q);
+    }
+
+    function onSearchInputChange() {
+      const q = document.getElementById('searchInput').value.trim();
+      clearTimeout(searchDebounceTimer);
+      if (!q) {
+        state.searchResults = [];
+        document.getElementById('searchStatusBar').textContent = '';
+        renderSearchResults();
+        return;
+      }
+      searchDebounceTimer = setTimeout(() => runOnlineSearch(q), 450);
+    }
+
+    async function runOnlineSearch(query) {
+      const cleanQ = (query || '').trim();
+      document.getElementById('searchInput').value = cleanQ;
+      const statusEl = document.getElementById('searchStatusBar');
+      const box = document.getElementById('searchResultsContainer');
+
+      if (!cleanQ) {
+        state.searchResults = [];
+        statusEl.textContent = '';
+        renderSearchResults();
+        return;
+      }
+
+      if (!navigator.onLine) {
+        statusEl.textContent = 'Sedang offline — menampilkan hasil dari koleksi tersimpan.';
+        state.searchResults = state.tracks.filter(
+          t => t.title.toLowerCase().includes(cleanQ.toLowerCase()) || t.artist.toLowerCase().includes(cleanQ.toLowerCase())
+        );
+        renderSearchResults();
+        return;
+      }
+
+      statusEl.textContent = `Mencari "${cleanQ}"...`;
+      box.innerHTML = `<div class="card-surface rounded-xl p-6 text-center"><p class="text-xs text-zinc-400">Memuat hasil musik online...</p></div>`;
 
       try {
-        const res = await fetch(`https://noembed.com/embed?url=https://www.youtube.com/watch?v=${ytId}`);
-        const data = await res.json();
-        if (data?.title) { title = data.title; artist = data.author_name || 'YouTube'; }
+        const audiusRes = await searchAudiusTracks(cleanQ);
+        if (audiusRes.length > 0) {
+          state.searchResults = audiusRes;
+          statusEl.textContent = `${audiusRes.length} hasil dari Audius`;
+          renderSearchResults();
+          return;
+        }
       } catch (e) {}
 
-      state.tracks.unshift({ id: 'yt_' + ytId, title, artist, source: 'online', ytId, cover, liked: false, lyrics: '' });
-      input.value = '';
-      btn.textContent = 'Simpan';
-      saveMeta();
-      renderHomeList();
-      showToast(`Ditambahkan: ${title}`);
+      if (JAMENDO_CLIENT_ID) {
+        try {
+          const jamRes = await searchJamendoTracks(cleanQ);
+          if (jamRes.length > 0) {
+            state.searchResults = jamRes;
+            statusEl.textContent = `${jamRes.length} hasil dari Jamendo (cadangan)`;
+            renderSearchResults();
+            return;
+          }
+        } catch (e) {}
+      }
+
+      state.searchResults = [];
+      statusEl.textContent = 'Tidak ada hasil ditemukan';
+      renderSearchResults();
     }
 
-    function onYouTubeIframeAPIReady() {
-      ytPlayer = new YT.Player('ytPlayer', {
-        height: '120', width: '200',
-        playerVars: { autoplay: 0, controls: 0, playsinline: 1 },
-        events: {
-          onReady: () => { ytReady = true; },
-          onStateChange: (e) => {
-            if (e.data === YT.PlayerState.ENDED) nextTrack();
-            if (e.data === YT.PlayerState.PLAYING) { state.isPlaying = true; updatePlayIcons(); }
-          },
-          onError: () => handleAutoOfflineFallback('Stream YouTube bermasalah — pindah ke HP')
-        }
-      });
+    function renderSearchResults() {
+      const box = document.getElementById('searchResultsContainer');
+      if (!state.searchResults.length) {
+        box.innerHTML = `<div class="card-surface rounded-xl p-6 text-center"><p class="text-xs text-zinc-400">Belum ada hasil pencarian untuk ditampilkan.</p></div>`;
+        return;
+      }
+
+      box.innerHTML = state.searchResults.map((track, idx) => `
+        <div onclick="playSearchResult(${idx})" class="card-surface p-2.5 rounded-xl flex items-center justify-between gap-3 cursor-pointer">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${track.cover}" loading="lazy" class="w-11 h-11 rounded-md object-cover bg-zinc-800 shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${track.title}</p>
+              <p class="text-[11px] text-zinc-400 truncate">${track.artist}</p>
+            </div>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#1ed760]/15 text-[#1ed760] shrink-0">Putar</span>
+        </div>`).join('');
+    }
+
+    function playSearchResult(idx) {
+      const picked = state.searchResults[idx];
+      if (!picked) return;
+      let existingIdx = state.tracks.findIndex(t => t.id === picked.id);
+      if (existingIdx === -1) {
+        state.tracks.unshift({ ...picked });
+        existingIdx = 0;
+        saveMeta();
+        renderHomeList();
+      }
+      playTrackByIndex(existingIdx);
     }
 
     function updateNetworkUI() {
@@ -793,47 +913,58 @@
       updateNetworkUI();
       if (state.sourceMode === 'online') switchSourceMode('offline');
       const offIdx = state.tracks.findIndex(t => t.source === 'offline');
-      if (offIdx !== -1) { showToast(reason || 'Pindah otomatis ke lagu HP', 'warn'); playTrackByIndex(offIdx); }
-      else showToast('Tidak ada koneksi — pilih lagu HP', 'warn');
+      if (offIdx !== -1) {
+        showToast(reason || 'Pindah otomatis ke lagu HP', 'warn');
+        playTrackByIndex(offIdx);
+      } else {
+        showToast('Tidak ada koneksi — pilih lagu HP', 'warn');
+      }
     }
 
     window.addEventListener('offline', () => {
-      const cur = state.tracks[state.currentIndex];
-      if ((cur && cur.source === 'online') || state.sourceMode === 'online') handleAutoOfflineFallback('Koneksi terputus — pindah ke HP');
-      else updateNetworkUI();
+      if (state.currentTrack?.source === 'online' || state.sourceMode === 'online') {
+        handleAutoOfflineFallback('Koneksi terputus — pindah ke HP');
+      } else {
+        updateNetworkUI();
+      }
     });
 
-    window.addEventListener('online', () => { updateNetworkUI(); showToast('Koneksi aktif kembali'); });
+    window.addEventListener('online', () => {
+      updateNetworkUI();
+      showToast('Koneksi aktif kembali');
+    });
 
     function playTrackByIndex(idx) {
       const track = state.tracks[idx];
       if (!track) return;
-      if (track.source === 'online' && !navigator.onLine) { handleAutoOfflineFallback('Tidak ada koneksi'); return; }
-
-      const prevIdx = state.currentIndex;
-      state.currentIndex = idx;
-      state.isPlaying = true;
-
-      if (track.source === 'offline') {
-        if (ytReady && ytPlayer?.stopVideo) { try { ytPlayer.stopVideo(); } catch (e) {} }
-        initAudioEq();
-        if (audioCtx?.state === 'suspended') audioCtx.resume();
-        if (audio.src !== track.url) audio.src = track.url;
-        audio.play().catch(() => {});
-      } else if (ytReady && ytPlayer?.loadVideoById) {
-        audio.pause();
-        ytPlayer.loadVideoById(track.ytId);
+      if (track.source === 'online' && !navigator.onLine) {
+        handleAutoOfflineFallback('Tidak ada koneksi');
+        return;
       }
 
+      const prevId = state.currentTrack?.id;
+      state.currentTrack = track;
+      state.isPlaying = true;
+
+      const targetSrc = track.source === 'offline' ? track.url : track.streamUrl;
+      initAudioEq();
+      if (audioCtx?.state === 'suspended') audioCtx.resume();
+      if (targetSrc && audio.src !== targetSrc) {
+        audio.src = targetSrc;
+      }
+      audio.play().catch(() => {
+        if (track.source === 'online') showToast('Stream gagal dimuat, coba trek lain', 'warn');
+      });
+
       updatePlayerUI();
-      updateActiveRowHighlight(prevIdx, idx);
+      updateActiveRowHighlight(prevId, track.id);
     }
 
-    function updateActiveRowHighlight(prevIdx, nextIdx) {
-      document.querySelectorAll('#homeTrackList [data-track-idx]').forEach(node => {
-        const idx = Number(node.getAttribute('data-track-idx'));
-        const isAct = idx === nextIdx;
-        if (idx === prevIdx || idx === nextIdx) {
+    function updateActiveRowHighlight(prevId, nextId) {
+      document.querySelectorAll('#homeTrackList [data-track-id]').forEach(node => {
+        const id = node.getAttribute('data-track-id');
+        const isAct = id === nextId;
+        if (id === prevId || id === nextId) {
           node.classList.toggle('border-[#1ed760]/50', isAct);
           node.classList.toggle('bg-white/[0.06]', isAct);
           const titleEl = node.querySelector('[data-track-title]');
@@ -846,15 +977,16 @@
     }
 
     function togglePlayPause() {
-      if (state.currentIndex === -1) { if (state.tracks.length) playTrackByIndex(0); return; }
-      const track = state.tracks[state.currentIndex];
+      if (!state.currentTrack) {
+        if (state.tracks.length) playTrackByIndex(0);
+        return;
+      }
       if (state.isPlaying) {
-        if (track.source === 'offline') audio.pause();
-        else if (ytReady && ytPlayer) ytPlayer.pauseVideo();
+        audio.pause();
         state.isPlaying = false;
       } else {
-        if (track.source === 'offline') { if (audioCtx?.state === 'suspended') audioCtx.resume(); audio.play(); }
-        else if (ytReady && ytPlayer) ytPlayer.playVideo();
+        if (audioCtx?.state === 'suspended') audioCtx.resume();
+        audio.play().catch(() => {});
         state.isPlaying = true;
       }
       updatePlayIcons();
@@ -862,19 +994,28 @@
 
     function nextTrack() {
       if (!state.tracks.length) return;
-      if (state.repeat) { playTrackByIndex(state.currentIndex); return; }
-      if (state.shuffle) { playTrackByIndex(Math.floor(Math.random() * state.tracks.length)); return; }
-      playTrackByIndex((state.currentIndex + 1) % state.tracks.length);
+      if (state.repeat && state.currentTrack) {
+        const idx = state.tracks.findIndex(t => t.id === state.currentTrack.id);
+        playTrackByIndex(idx !== -1 ? idx : 0);
+        return;
+      }
+      const curIdx = state.currentTrack ? state.tracks.findIndex(t => t.id === state.currentTrack.id) : -1;
+      if (state.shuffle) {
+        playTrackByIndex(Math.floor(Math.random() * state.tracks.length));
+        return;
+      }
+      playTrackByIndex((curIdx + 1) % state.tracks.length);
     }
 
     function prevTrack() {
       if (!state.tracks.length) return;
-      playTrackByIndex((state.currentIndex - 1 + state.tracks.length) % state.tracks.length);
+      const curIdx = state.currentTrack ? state.tracks.findIndex(t => t.id === state.currentTrack.id) : 0;
+      playTrackByIndex((curIdx - 1 + state.tracks.length) % state.tracks.length);
     }
 
     function shufflePlayCurrentMode() {
       const pool = state.tracks.filter(t => t.source === state.sourceMode);
-      if (!pool.length) { showToast('Belum ada lagu', 'warn'); return; }
+      if (!pool.length) { showToast('Belum ada lagu di mode ini', 'warn'); return; }
       const chosen = pool[Math.floor(Math.random() * pool.length)];
       const realIdx = state.tracks.findIndex(t => t.id === chosen.id);
       state.shuffle = true;
@@ -897,17 +1038,17 @@
     audio.addEventListener('ended', nextTrack);
 
     function updatePlayerUI() {
-      const track = state.tracks[state.currentIndex];
+      const track = state.currentTrack;
       if (!track) return;
       document.getElementById('miniPlayer').classList.remove('hidden');
       document.getElementById('miniTitle').textContent = track.title;
       document.getElementById('miniArtist').textContent = track.artist;
-      document.getElementById('miniSourceTag').textContent = track.source === 'offline' ? 'HP' : 'YT';
+      document.getElementById('miniSourceTag').textContent = track.source === 'offline' ? 'HP' : 'ON';
       document.getElementById('miniCover').src = track.cover;
 
       document.getElementById('npTitle').textContent = track.title;
       document.getElementById('npArtist').textContent = track.artist;
-      document.getElementById('npSourceBadge').textContent = track.source === 'offline' ? 'Penyimpanan HP' : 'YouTube';
+      document.getElementById('npSourceBadge').textContent = track.source === 'offline' ? 'Penyimpanan HP' : 'Streaming Online';
       document.getElementById('npCoverImg').src = track.cover;
 
       updateLikeIcons(track.liked);
@@ -933,9 +1074,11 @@
     }
 
     function toggleLikeCurrent() {
-      const track = state.tracks[state.currentIndex];
+      const track = state.currentTrack;
       if (!track) return;
       track.liked = !track.liked;
+      const inList = state.tracks.find(t => t.id === track.id);
+      if (inList) inList.liked = track.liked;
       updateLikeIcons(track.liked);
       saveMeta();
       renderLibrary();
@@ -950,12 +1093,9 @@
     }
 
     setInterval(() => {
-      const track = state.tracks[state.currentIndex];
-      if (!track) return;
-      let cur = 0, dur = 0;
-      if (track.source === 'offline') { cur = audio.currentTime || 0; dur = audio.duration || 0; }
-      else if (ytReady && ytPlayer?.getCurrentTime) { cur = ytPlayer.getCurrentTime() || 0; dur = ytPlayer.getDuration() || 0; }
-
+      if (!state.currentTrack) return;
+      const cur = audio.currentTime || 0;
+      const dur = audio.duration || 0;
       if (dur > 0) {
         const pct = Math.min(100, (cur / dur) * 100);
         document.getElementById('seekSlider').value = pct;
@@ -966,24 +1106,20 @@
     }, 500);
 
     function onSeekInput(val) {
-      const track = state.tracks[state.currentIndex];
-      if (!track) return;
-      if (track.source === 'offline' && audio.duration) audio.currentTime = (val / 100) * audio.duration;
-      else if (ytReady && ytPlayer?.getDuration) ytPlayer.seekTo((val / 100) * ytPlayer.getDuration(), true);
+      if (audio.duration) {
+        audio.currentTime = (val / 100) * audio.duration;
+      }
     }
 
     function renderQuickMixGrid() {
       const quickGrid = document.getElementById('quickMixGrid');
       const items = state.tracks.slice(0, 4);
       if (!items.length) { quickGrid.innerHTML = ''; return; }
-      quickGrid.innerHTML = items.map(t => {
-        const idx = state.tracks.findIndex(x => x.id === t.id);
-        return `
-          <div onclick="playTrackByIndex(${idx})" class="card-surface rounded-lg overflow-hidden flex items-center gap-2.5 pr-2 cursor-pointer">
-            <img src="${t.cover}" loading="lazy" class="w-12 h-12 object-cover bg-zinc-800 shrink-0" />
-            <p class="text-xs font-bold text-white line-clamp-2 leading-snug">${t.title}</p>
-          </div>`;
-      }).join('');
+      quickGrid.innerHTML = items.map((t, idx) => `
+        <div onclick="playTrackByIndex(${idx})" class="card-surface rounded-lg overflow-hidden flex items-center gap-2.5 pr-2 cursor-pointer">
+          <img src="${t.cover}" loading="lazy" class="w-12 h-12 object-cover bg-zinc-800 shrink-0" />
+          <p class="text-xs font-bold text-white line-clamp-2 leading-snug">${t.title}</p>
+        </div>`).join('');
     }
 
     function renderHomeList() {
@@ -996,16 +1132,16 @@
         container.innerHTML = `
           <div class="card-surface rounded-xl p-6 text-center space-y-1">
             <p class="text-sm font-bold text-white">Belum ada trek di sini</p>
-            <p class="text-xs text-zinc-400">${state.sourceMode === 'offline' ? 'Tekan "+ File" untuk memilih lagu dari HP.' : 'Masukkan link YouTube di atas.'}</p>
+            <p class="text-xs text-zinc-400">${state.sourceMode === 'offline' ? 'Tekan "+ File" untuk memilih lagu dari HP.' : 'Buka tab Cari untuk mencari dan memutar lagu online.'}</p>
           </div>`;
         return;
       }
 
       container.innerHTML = list.map((track, pos) => {
         const realIdx = state.tracks.findIndex(t => t.id === track.id);
-        const active = realIdx === state.currentIndex;
+        const active = state.currentTrack?.id === track.id;
         return `
-          <div data-track-idx="${realIdx}" onclick="playTrackByIndex(${realIdx})" class="card-surface p-2.5 rounded-xl flex items-center justify-between gap-3 cursor-pointer ${active ? 'border-[#1ed760]/50 bg-white/[0.06]' : ''}">
+          <div data-track-id="${track.id}" onclick="playTrackByIndex(${realIdx})" class="card-surface p-2.5 rounded-xl flex items-center justify-between gap-3 cursor-pointer ${active ? 'border-[#1ed760]/50 bg-white/[0.06]' : ''}">
             <div class="flex items-center gap-3 min-w-0">
               <span class="w-4 text-[11px] font-bold text-zinc-500 text-center shrink-0">${pos + 1}</span>
               <img src="${track.cover}" loading="lazy" class="w-11 h-11 rounded-md object-cover bg-zinc-800 shrink-0" />
@@ -1014,7 +1150,7 @@
                 <p class="text-[11px] text-zinc-400 truncate">${track.artist}</p>
               </div>
             </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/5 text-zinc-300 shrink-0">${track.source === 'offline' ? 'HP' : 'YT'}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/5 text-zinc-300 shrink-0">${track.source === 'offline' ? 'HP' : 'ON'}</span>
           </div>`;
       }).join('');
     }
@@ -1030,51 +1166,6 @@
           : 'pill-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-zinc-400';
       });
       if (tab === 'library') renderLibrary();
-    }
-
-    function quickSearchPreset(mode) {
-      const box = document.getElementById('searchResultsContainer');
-      const filtered = state.tracks.filter(t => t.source === mode);
-      if (!filtered.length) {
-        box.innerHTML = `<div class="card-surface rounded-xl p-6 text-center"><p class="text-xs text-zinc-400">Belum ada lagu untuk kategori ini.</p></div>`;
-        return;
-      }
-      box.innerHTML = filtered.map(t => {
-        const idx = state.tracks.findIndex(x => x.id === t.id);
-        return `
-          <div onclick="playTrackByIndex(${idx})" class="card-surface p-2.5 rounded-xl flex items-center gap-3 cursor-pointer">
-            <img src="${t.cover}" loading="lazy" class="w-10 h-10 rounded-md object-cover" />
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-white truncate">${t.title}</p>
-              <p class="text-[11px] text-zinc-400 truncate">${t.artist}</p>
-            </div>
-          </div>`;
-      }).join('');
-    }
-
-    function renderSearchResults() {
-      const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      const box = document.getElementById('searchResultsContainer');
-      if (!q) {
-        box.innerHTML = `<div class="card-surface rounded-xl p-6 text-center"><p class="text-xs text-zinc-400">Ketik judul lagu atau pilih kategori di atas untuk mencari.</p></div>`;
-        return;
-      }
-      const matches = state.tracks.filter(t => t.title.toLowerCase().includes(q) || t.artist.toLowerCase().includes(q));
-      if (!matches.length) {
-        box.innerHTML = `<div class="card-surface rounded-xl p-6 text-center"><p class="text-xs text-zinc-400">Tidak ditemukan hasil untuk "${q}".</p></div>`;
-        return;
-      }
-      box.innerHTML = matches.map(t => {
-        const idx = state.tracks.findIndex(x => x.id === t.id);
-        return `
-          <div onclick="playTrackByIndex(${idx})" class="card-surface p-2.5 rounded-xl flex items-center gap-3 cursor-pointer">
-            <img src="${t.cover}" loading="lazy" class="w-10 h-10 rounded-md object-cover" />
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-white truncate">${t.title}</p>
-              <p class="text-[11px] text-zinc-400 truncate">${t.artist} • ${t.source.toUpperCase()}</p>
-            </div>
-          </div>`;
-      }).join('');
     }
 
     function toggleLikedFilterView() {
@@ -1121,7 +1212,7 @@
     }
 
     function addTrackToPlaylist(plId) {
-      const track = state.tracks[state.currentIndex];
+      const track = state.currentTrack;
       const pl = state.playlists.find(p => p.id === plId);
       if (track && pl && !pl.trackIds.includes(track.id)) {
         pl.trackIds.push(track.id);
@@ -1163,7 +1254,7 @@
     }
 
     function renderLyrics() {
-      const track = state.tracks[state.currentIndex];
+      const track = state.currentTrack;
       const box = document.getElementById('lyricsDisplayArea');
       if (!track?.lyrics) {
         box.innerHTML = `<p class="text-xs text-zinc-400 pt-10">Belum ada lirik.<br>Tekan "Edit" untuk menambahkan.</p>`;
@@ -1177,7 +1268,7 @@
     function toggleLyricsEdit() {
       const disp = document.getElementById('lyricsDisplayArea');
       const edit = document.getElementById('lyricsEditorArea');
-      const track = state.tracks[state.currentIndex];
+      const track = state.currentTrack;
       if (!track) return;
       const open = !edit.classList.contains('hidden');
       if (open) { edit.classList.add('hidden'); disp.classList.remove('hidden'); }
@@ -1185,9 +1276,11 @@
     }
 
     function saveTrackLyrics() {
-      const track = state.tracks[state.currentIndex];
+      const track = state.currentTrack;
       if (!track) return;
       track.lyrics = document.getElementById('lyricsTextarea').value;
+      const inList = state.tracks.find(t => t.id === track.id);
+      if (inList) inList.lyrics = track.lyrics;
       saveMeta();
       toggleLyricsEdit();
       renderLyrics();
@@ -1197,9 +1290,9 @@
     function renderQueue() {
       const box = document.getElementById('queueListContainer');
       box.innerHTML = state.tracks.map((t, idx) => `
-        <div onclick="playTrackByIndex(${idx})" class="pill-btn p-2.5 rounded-xl bg-white/5 flex items-center justify-between gap-2 cursor-pointer ${idx === state.currentIndex ? 'border border-[#1ed760]/50' : ''}">
+        <div onclick="playTrackByIndex(${idx})" class="pill-btn p-2.5 rounded-xl bg-white/5 flex items-center justify-between gap-2 cursor-pointer ${state.currentTrack?.id === t.id ? 'border border-[#1ed760]/50' : ''}">
           <span class="text-xs font-semibold text-white truncate">${t.title}</span>
-          <span class="text-[10px] text-zinc-400">${t.source.toUpperCase()}</span>
+          <span class="text-[10px] text-zinc-400">${t.source === 'offline' ? 'HP' : 'ON'}</span>
         </div>`).join('');
     }
 
