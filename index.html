@@ -1,1355 +1,1763 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="ms">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#09090b" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Lyra" />
-  <link rel="manifest" href="manifest.json" />
-  <title>Lyra — Studio Music</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f19" />
+  <title>Lyra</title>
   <style>
     :root {
-      --bg-app: #09090b;
-      --surface-1: #141418;
-      --surface-2: #1e1e24;
-      --surface-hover: #27272f;
-      --accent: #1ed760;
-      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent: #f43f5e;
+      --accent-2: #fb7185;
+      --accent-soft: rgba(244, 63, 94, 0.16);
+      --accent-glow: rgba(244, 63, 94, 0.34);
+
+      --bg-base: #f5f6fa;
+      --bg-orb-1: rgba(244, 63, 94, 0.14);
+      --bg-orb-2: rgba(99, 102, 241, 0.12);
+      --bg-orb-3: rgba(14, 165, 233, 0.10);
+
+      --glass-surface: rgba(255, 255, 255, 0.68);
+      --glass-elevated: rgba(255, 255, 255, 0.84);
+      --glass-chip: rgba(255, 255, 255, 0.56);
+      --glass-sheet: rgba(250, 251, 255, 0.94);
+
+      --border-glass: rgba(15, 23, 42, 0.08);
+      --shine-top: rgba(255, 255, 255, 0.92);
+
+      --text-main: #111827;
+      --text-sub: #6b7280;
+      --text-muted: #9ca3af;
+      --hairline: rgba(17, 24, 39, 0.07);
+
+      --blur-main: blur(22px);
+      --blur-sub: blur(12px);
+      --radius-card: 20px;
+      --radius-pill: 999px;
+      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      --font-num: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    body.theme-glass-dark {
+      --bg-base: #070a12;
+      --bg-orb-1: rgba(244, 63, 94, 0.24);
+      --bg-orb-2: rgba(56, 189, 248, 0.18);
+      --bg-orb-3: rgba(168, 85, 247, 0.16);
+
+      --glass-surface: rgba(16, 22, 36, 0.66);
+      --glass-elevated: rgba(24, 33, 52, 0.78);
+      --glass-chip: rgba(255, 255, 255, 0.07);
+      --glass-sheet: rgba(11, 16, 28, 0.96);
+
+      --border-glass: rgba(255, 255, 255, 0.12);
+      --shine-top: rgba(255, 255, 255, 0.30);
+
+      --text-main: #f8fafc;
+      --text-sub: #94a3b8;
+      --text-muted: #64748b;
+      --hairline: rgba(255, 255, 255, 0.08);
+    }
+
+    body.liquid-high {
+      --blur-main: blur(28px) saturate(165%);
+      --blur-sub: blur(16px) saturate(150%);
+    }
+
+    body.liquid-mid {
+      --blur-main: blur(16px) saturate(130%);
+      --blur-sub: blur(9px) saturate(120%);
+    }
+
+    body.liquid-low {
+      --blur-main: blur(6px) saturate(105%);
+      --blur-sub: blur(4px) saturate(100%);
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg-app);
-      color: #f4f4f5;
-      height: 100%;
-      overflow: hidden;
-      user-select: none;
+      min-height: 100dvh;
+      font-family: var(--font-ui);
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-orb-1), transparent 46%),
+        radial-gradient(circle at 88% 18%, var(--bg-orb-2), transparent 48%),
+        radial-gradient(circle at 55% 88%, var(--bg-orb-3), transparent 52%);
+      background-attachment: fixed;
     }
 
-    .top-glow {
-      position: fixed;
-      top: -120px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 480px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(30, 215, 96, 0.18) 0%, rgba(16, 185, 129, 0.05) 45%, transparent 72%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .card-surface {
-      background: var(--surface-1);
-      border: 1px solid var(--border-subtle);
-      transition: background-color 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
-    }
-
-    .card-surface:active {
-      transform: scale(0.985);
-      background: var(--surface-hover);
-    }
-
-    .glass-bar {
-      background: rgba(18, 18, 22, 0.9);
-      backdrop-filter: blur(14px) saturate(145%);
-      -webkit-backdrop-filter: blur(14px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .pill-btn {
-      transition: background-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
-    }
-
-    .pill-btn:active {
-      transform: scale(0.95);
-    }
-
-    .touch-surface {
-      will-change: transform;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-    }
-
-    .touch-surface.dragging {
-      transition: none;
-    }
-
-    .now-playing-sheet {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: linear-gradient(180deg, #1b2620 0%, #0d0e11 48%, #09090b 100%);
-      transform: translate3d(0, 102%, 0);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    .app-frame {
+      max-width: 520px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      position: relative;
       display: flex;
       flex-direction: column;
-      will-change: transform;
+      padding-bottom: 104px;
     }
 
-    .now-playing-sheet.open {
-      transform: translate3d(0, 0, 0);
+    /* Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 16px 18px 8px;
+      background: linear-gradient(180deg, var(--glass-surface), rgba(255, 255, 255, 0.01));
+      backdrop-filter: var(--blur-main);
+      -webkit-backdrop-filter: var(--blur-main);
     }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 46px;
+    }
 
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      height: 4px;
+    .brand-title {
+      margin: 0;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-glass);
+      border-top-color: var(--shine-top);
+      background: var(--glass-chip);
+      backdrop-filter: var(--blur-sub);
+      -webkit-backdrop-filter: var(--blur-sub);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 var(--shine-top), 0 4px 12px rgba(0, 0, 0, 0.06);
+      transition: transform 0.14s ease, background 0.16s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.93);
+    }
+
+    .search-bar-wrap {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .search-bar-wrap.open {
+      display: block;
+    }
+
+    .glass-input {
+      width: 100%;
+      padding: 11px 15px;
+      border-radius: 16px;
+      border: 1px solid var(--border-glass);
+      border-top-color: var(--shine-top);
+      background: var(--glass-elevated);
+      backdrop-filter: var(--blur-sub);
+      -webkit-backdrop-filter: var(--blur-sub);
+      color: var(--text-main);
+      font-size: 14px;
+      font-family: inherit;
       outline: none;
     }
 
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #ffffff;
+    .glass-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* Category Tabs */
+    .cat-tabs {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 10px 18px 2px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .cat-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 8px 0 12px;
       cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.18s ease;
+    }
+
+    .cat-tab.active {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .cat-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 0;
+      height: 3px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      box-shadow: 0 2px 10px var(--accent-glow);
+    }
+
+    /* Action Strip ("Play all (419)") */
+    .action-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+    }
+
+    .play-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .play-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .play-all-label {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .count-text {
+      font-size: 14px;
+      color: var(--text-sub);
+      font-family: var(--font-num);
+      margin-left: 2px;
+    }
+
+    .strip-tools {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text-sub);
+    }
+
+    .tool-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .tool-btn:active {
+      background: var(--glass-chip);
+      color: var(--accent);
+    }
+
+    /* List Rows */
+    .list-container {
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .song-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .song-row:hover {
+      background: var(--glass-chip);
+      backdrop-filter: var(--blur-sub);
+      -webkit-backdrop-filter: var(--blur-sub);
+    }
+
+    .song-row.playing {
+      background: linear-gradient(135deg, var(--accent-soft), var(--glass-elevated));
+      border-color: var(--border-glass);
+      border-top-color: var(--shine-top);
+      box-shadow: inset 0 1px 0 var(--shine-top), 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .song-main {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 16px;
+      width: 18px;
+      flex-shrink: 0;
+    }
+
+    .eq-bars i {
+      display: block;
+      width: 3.5px;
+      border-radius: 2px;
+      background: var(--accent);
+      animation: eqPulse 0.85s infinite ease-in-out;
+    }
+
+    .eq-bars i:nth-child(1) { height: 60%; animation-delay: 0s; }
+    .eq-bars i:nth-child(2) { height: 100%; animation-delay: 0.2s; }
+    .eq-bars i:nth-child(3) { height: 45%; animation-delay: 0.4s; }
+
+    .song-row:not(.playing) .eq-bars {
+      display: none;
+    }
+
+    @keyframes eqPulse {
+      0%, 100% { height: 30%; }
+      50% { height: 100%; }
+    }
+
+    .song-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .song-title {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.3;
+    }
+
+    .song-row.playing .song-title {
+      color: var(--accent);
+    }
+
+    .song-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .song-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .row-action-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .row-action-btn.fav-on {
+      color: var(--accent);
+    }
+
+    .row-action-btn:active {
+      background: var(--glass-chip);
+    }
+
+    /* Group Rows (Singers, Albums, Folders) */
+    .group-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 18px;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .group-row:hover {
+      background: var(--glass-chip);
+    }
+
+    .group-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--glass-elevated);
+      border: 1px solid var(--border-glass);
+      border-top-color: var(--shine-top);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-sub);
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 var(--shine-top);
+    }
+
+    .group-thumb.round {
+      border-radius: 50%;
+    }
+
+    .group-thumb.accent-art {
+      background: linear-gradient(135deg, var(--accent-soft), var(--glass-elevated));
+      color: var(--accent);
+    }
+
+    .group-name {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .group-sub {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    /* Scan / Empty State Card */
+    .scan-card {
+      margin: 14px 6px;
+      padding: 24px 20px;
+      border-radius: 24px;
+      background: linear-gradient(160deg, var(--glass-elevated), var(--glass-surface));
+      backdrop-filter: var(--blur-main);
+      -webkit-backdrop-filter: var(--blur-main);
+      border: 1px solid var(--border-glass);
+      border-top-color: var(--shine-top);
+      box-shadow: inset 0 1px 0 var(--shine-top), 0 14px 32px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    .btn-primary {
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 12px 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px var(--accent-glow);
+      transition: transform 0.14s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--border-glass);
+      border-top-color: var(--shine-top);
+      border-radius: var(--radius-pill);
+      padding: 11px 16px;
+      background: var(--glass-elevated);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Floating Liquid Glass Mini Player */
+    .mini-player-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 496px;
+      z-index: 30;
+      border-radius: 24px;
+      padding: 10px 14px 12px;
+      background: linear-gradient(155deg, var(--glass-elevated), var(--glass-surface));
+      backdrop-filter: var(--blur-main);
+      -webkit-backdrop-filter: var(--blur-main);
+      border: 1px solid var(--border-glass);
+      border-top-color: var(--shine-top);
+      box-shadow:
+        inset 0 1px 0 var(--shine-top),
+        0 14px 34px rgba(0, 0, 0, 0.18);
+    }
+
+    .mini-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mini-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .mini-cover {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent-soft), var(--glass-chip));
+      border: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .mini-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-artist {
+      font-size: 11px;
+      color: var(--text-sub);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .mini-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-play-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-next-btn, .mini-list-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .mini-progress-track {
+      height: 3px;
+      width: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--hairline);
+      margin-top: 9px;
+      overflow: hidden;
+    }
+
+    .mini-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s linear;
+    }
+
+    /* Dropdown Menu (⋮) */
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+    }
+
+    .menu-backdrop.open {
+      display: block;
+    }
+
+    .dropdown-card {
+      position: fixed;
+      top: 60px;
+      right: 16px;
+      width: 224px;
+      border-radius: 20px;
+      padding: 6px;
+      background: var(--glass-sheet);
+      backdrop-filter: var(--blur-main);
+      -webkit-backdrop-filter: var(--blur-main);
+      border: 1px solid var(--border-glass);
+      border-top-color: var(--shine-top);
+      box-shadow: inset 0 1px 0 var(--shine-top), 0 18px 40px rgba(0, 0, 0, 0.24);
+      z-index: 45;
+      display: none;
+    }
+
+    .dropdown-card.open {
+      display: block;
+    }
+
+    .menu-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      padding: 13px 14px;
+      border-radius: 14px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-item:hover {
+      background: var(--glass-chip);
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: var(--hairline);
+      margin: 2px 10px;
+    }
+
+    /* Full Player & Settings Sheets */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.56);
+      backdrop-filter: var(--blur-sub);
+      -webkit-backdrop-filter: var(--blur-sub);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      padding: 18px 18px 34px;
+      background: var(--glass-sheet);
+      backdrop-filter: var(--blur-main);
+      -webkit-backdrop-filter: var(--blur-main);
+      border-top: 1px solid var(--shine-top);
+      box-shadow: inset 0 1px 0 var(--shine-top), 0 -18px 44px rgba(0, 0, 0, 0.32);
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--text-muted);
+      opacity: 0.45;
+      margin: 0 auto 14px;
+    }
+
+    .disc-art {
+      width: 210px;
+      height: 210px;
+      margin: 12px auto 20px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 30% 25%, var(--shine-top), transparent 55%),
+        linear-gradient(135deg, var(--accent-soft), var(--glass-elevated));
+      border: 1px solid var(--border-glass);
+      border-top-color: var(--shine-top);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      color: var(--accent);
+      box-shadow: inset 0 1px 0 var(--shine-top), 0 20px 44px var(--accent-glow);
+    }
+
+    .seek-slider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .time-pair {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-family: var(--font-num);
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+
+    .player-main-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin: 18px 0;
+    }
+
+    .big-play-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px var(--accent-glow);
+    }
+
+    /* Settings Liquid Controls */
+    .setting-group {
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 14px;
+      background: var(--glass-chip);
+      border: 1px solid var(--border-glass);
+      border-top-color: var(--shine-top);
+    }
+
+    .setting-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .swatch-btn.active {
+      border-color: var(--text-main);
+      transform: scale(1.12);
+    }
+
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .seg-opt {
+      padding: 9px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border-glass);
+      background: var(--glass-elevated);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-opt.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .toast-pill {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-sheet);
+      backdrop-filter: var(--blur-main);
+      -webkit-backdrop-filter: var(--blur-main);
+      border: 1px solid var(--border-glass);
+      border-top-color: var(--shine-top);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 70;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .toast-pill.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
-<body>
-  <div class="top-glow"></div>
+<body class="liquid-high">
+  <div class="app-frame">
+    <!-- Hidden Storage Scanner Inputs -->
+    <input id="scanFilesInput" type="file" accept="audio/*" multiple style="display:none;" />
+    <input id="scanFolderInput" type="file" accept="audio/*" multiple webkitdirectory directory style="display:none;" />
 
-  <audio id="audioEngine" preload="metadata"></audio>
-  <input type="file" id="offlineFileInput" accept="audio/*,.mp3,.flac,.wav,.ogg,.m4a" multiple class="hidden" />
-
-  <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] flex flex-col items-center gap-2 pointer-events-none w-[92%] max-w-md"></div>
-
-  <div class="relative z-10 flex flex-col h-full max-w-lg mx-auto">
-    <!-- Top Header -->
-    <header class="px-4 pt-4 pb-2 flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-full bg-[#1ed760] text-zinc-950 flex items-center justify-center font-black shadow-sm">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
-          </svg>
-        </div>
+    <!-- Header -->
+    <header class="top-header">
+      <div class="header-row">
         <div>
-          <h1 class="text-lg font-extrabold tracking-tight text-white leading-tight">Lyra Studio</h1>
-          <p id="networkStatusText" class="text-[11px] text-emerald-400 font-medium">● Online • Siap diputar</p>
+          <h1 class="brand-title" id="screenHeading">Lyra</h1>
+          <div class="brand-sub" id="screenSub">Lagu tempatan &amp; pemain audio</div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="searchToggleBtn" type="button" aria-label="Cari">🔍</button>
+          <button class="icon-btn" id="menuToggleBtn" type="button" aria-label="Menu">⋮</button>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5">
-        <button onclick="openSleepModal()" class="pill-btn w-9 h-9 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-200" title="Sleep Timer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
-          </svg>
-        </button>
-        <button onclick="openEqModal()" class="pill-btn w-9 h-9 rounded-full bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-200" title="Equalizer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>
-          </svg>
-        </button>
+      <div class="search-bar-wrap" id="searchWrap">
+        <input class="glass-input" id="searchInput" type="search" placeholder="Cari tajuk lagu, artis, album atau folder..." />
       </div>
     </header>
 
-    <!-- Filter Chips Bar -->
-    <div class="px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
-      <button id="chip-offline" onclick="switchSourceMode('offline')" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1ed760] text-zinc-950 shrink-0">
-        Offline (HP)
+    <!-- Tabs -->
+    <nav class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" data-tab="songs" type="button">Songs</button>
+      <button class="cat-tab" data-tab="singers" type="button">Singers</button>
+      <button class="cat-tab" data-tab="albums" type="button">Albums</button>
+      <button class="cat-tab" data-tab="folders" type="button">Folders</button>
+      <button class="cat-tab" data-tab="favourites" type="button">Favourites</button>
+    </nav>
+
+    <!-- Action Bar -->
+    <div class="action-strip">
+      <button class="play-all-btn" id="playAllBtn" type="button">
+        <span class="play-badge">▶</span>
+        <span class="play-all-label">Play all</span>
+        <span class="count-text" id="listCountText">(0)</span>
       </button>
-      <button id="chip-online" onclick="switchSourceMode('online')" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0">
-        Online
-      </button>
-      <button onclick="switchTab('search')" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0">
-        Cari Lagu
-      </button>
-      <button onclick="shufflePlayCurrentMode()" class="pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0">
-        Acak Cepat
-      </button>
+
+      <div class="strip-tools">
+        <button class="tool-btn" id="sortCycleBtn" type="button" title="Susunan">⇅</button>
+        <button class="tool-btn" id="quickScanBtn" type="button" title="Imbas Lagu">⟳</button>
+      </div>
     </div>
 
     <!-- Main Content -->
-    <main id="mainScroll" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-1 pb-44">
-      <div id="swipeStage" class="touch-surface">
+    <main class="list-container" id="mainList"></main>
 
-        <!-- TAB 1: UTAMA -->
-        <section id="view-home" class="space-y-4">
-          <div id="quickMixGrid" class="grid grid-cols-2 gap-2"></div>
-
-          <div id="offlineBar" class="card-surface rounded-xl p-3 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-white">Penyimpanan Lokal HP</p>
-              <p id="offlineSyncStatus" class="text-[11px] text-zinc-400 truncate">Otomatis muncul dari penyimpanan tersimpan</p>
-            </div>
-            <button onclick="triggerOfflinePicker()" class="pill-btn px-3 py-1.5 rounded-full bg-white text-zinc-950 text-xs font-extrabold shrink-0">
-              + File
-            </button>
-          </div>
-
-          <div id="onlineBar" class="hidden card-surface rounded-xl p-3 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-white">Katalog Online (Audius + Jamendo)</p>
-              <p class="text-[11px] text-zinc-400 truncate">Cari judul/artis di tab Cari lalu klik untuk putar</p>
-            </div>
-            <button onclick="switchTab('search')" class="pill-btn px-3 py-1.5 rounded-full bg-[#1ed760] text-zinc-950 text-xs font-extrabold shrink-0">
-              Cari
-            </button>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-2.5">
-              <h2 id="homeListTitle" class="text-base font-extrabold text-white">Koleksi Offline (HP)</h2>
-              <span id="homeTrackCount" class="text-xs font-medium text-zinc-400">0 trek</span>
-            </div>
-            <div id="homeTrackList" class="space-y-1.5"></div>
-          </div>
-        </section>
-
-        <!-- TAB 2: CARI (LOKAL + ONLINE LANGSUNG) -->
-        <section id="view-search" class="hidden space-y-4">
-          <form onsubmit="handleSearchSubmit(event)" class="bg-white text-zinc-950 rounded-xl px-3.5 py-2 flex items-center gap-2 shadow-sm">
-            <svg class="w-4 h-4 text-zinc-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
-            <input id="searchInput" type="text" oninput="onSearchInputChange()" placeholder="Cari lagu atau artis online..." class="w-full bg-transparent text-sm font-semibold text-zinc-950 placeholder-zinc-600 focus:outline-none" />
-            <button type="submit" class="pill-btn px-3 py-1 rounded-lg bg-zinc-950 text-white text-xs font-bold shrink-0">
-              Cari
-            </button>
-          </form>
-
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-            <button onclick="runOnlineSearch('lofi')" class="pill-btn px-3 py-1 rounded-full bg-zinc-800 text-zinc-200 text-xs font-semibold shrink-0">Lofi</button>
-            <button onclick="runOnlineSearch('chill')" class="pill-btn px-3 py-1 rounded-full bg-zinc-800 text-zinc-200 text-xs font-semibold shrink-0">Chill</button>
-            <button onclick="runOnlineSearch('acoustic')" class="pill-btn px-3 py-1 rounded-full bg-zinc-800 text-zinc-200 text-xs font-semibold shrink-0">Acoustic</button>
-            <button onclick="runOnlineSearch('electronic')" class="pill-btn px-3 py-1 rounded-full bg-zinc-800 text-zinc-200 text-xs font-semibold shrink-0">Electronic</button>
-          </div>
-
-          <div id="searchStatusBar" class="text-[11px] text-zinc-400 px-0.5"></div>
-
-          <div id="searchResultsContainer" class="space-y-1.5">
-            <div class="card-surface rounded-xl p-6 text-center">
-              <p class="text-xs text-zinc-400">Ketik judul lagu atau artis lalu tekan Cari untuk mencari secara online.</p>
-            </div>
-          </div>
-        </section>
-
-        <!-- TAB 3: PUSTAKA -->
-        <section id="view-library" class="hidden space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base font-extrabold text-white">Pustaka Kamu</h2>
-            <button onclick="openPlaylistModal()" class="pill-btn px-3 py-1.5 rounded-full bg-zinc-800 border border-white/10 text-xs font-bold text-[#1ed760]">
-              + Playlist
-            </button>
-          </div>
-
-          <button onclick="toggleLikedFilterView()" id="likedFilterCard" class="card-surface w-full p-3 rounded-xl flex items-center justify-between text-left">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shrink-0">
-                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-              </div>
-              <div>
-                <p class="text-sm font-bold text-white">Lagu Disukai</p>
-                <p id="libraryLikedCount" class="text-xs text-zinc-400">0 trek</p>
-              </div>
-            </div>
-            <span id="likedBadgeState" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-200">Buka</span>
-          </button>
-
-          <div id="libraryLikedTracks" class="hidden space-y-1.5"></div>
-
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Playlist</p>
-            <div id="playlistsContainer" class="space-y-2"></div>
-          </div>
-        </section>
-
-      </div>
-    </main>
-
-    <!-- Floating Mini Player + Bottom Nav -->
-    <div class="fixed bottom-0 left-0 right-0 z-40 px-3 pb-3 pt-1.5 max-w-lg mx-auto pointer-events-none">
-      <div id="miniPlayer" onclick="openNowPlaying()" class="hidden pointer-events-auto mb-2 glass-bar rounded-xl overflow-hidden cursor-pointer shadow-xl">
-        <div class="p-2 flex items-center justify-between gap-2.5">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <img id="miniCover" src="" alt="Cover" class="w-10 h-10 rounded-lg object-cover bg-zinc-800 shrink-0" />
-            <div class="min-w-0">
-              <p id="miniTitle" class="text-xs font-bold text-white truncate">Belum ada lagu</p>
-              <div class="flex items-center gap-1.5">
-                <span id="miniSourceTag" class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-[#1ed760]/20 text-[#1ed760]">HP</span>
-                <p id="miniArtist" class="text-[11px] text-zinc-400 truncate">Pilih trek</p>
-              </div>
-            </div>
-          </div>
-          <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
-            <button onclick="toggleLikeCurrent()" id="miniLikeBtn" class="pill-btn w-8 h-8 rounded-full flex items-center justify-center text-zinc-300">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            </button>
-            <button onclick="togglePlayPause()" class="pill-btn w-9 h-9 rounded-full bg-white text-zinc-950 flex items-center justify-center">
-              <svg id="miniPlayIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </button>
+    <!-- Floating Liquid Mini Player -->
+    <div class="mini-player-dock" id="miniPlayer">
+      <div class="mini-top">
+        <div class="mini-left" id="openFullPlayerBtn">
+          <div class="mini-cover" id="miniCover">♪</div>
+          <div style="min-width:0; flex:1;">
+            <div class="mini-title" id="miniTitle">Tiada lagu dipilih</div>
+            <div class="mini-artist" id="miniArtist">Imbas lagu dari storan untuk bermula</div>
           </div>
         </div>
-        <div class="w-full h-[2px] bg-white/10">
-          <div id="miniProgressBar" class="h-full bg-[#1ed760] w-0"></div>
+        <div class="mini-controls">
+          <button class="mini-play-btn" id="miniPlayBtn" type="button" aria-label="Main atau Jeda">▶</button>
+          <button class="mini-next-btn" id="miniNextBtn" type="button" aria-label="Lagu Seterusnya">⏭</button>
+          <button class="mini-list-btn" id="miniFavBtn" type="button" aria-label="Kegemaran">♡</button>
         </div>
       </div>
-
-      <nav class="pointer-events-auto glass-bar rounded-2xl px-2 py-1.5 grid grid-cols-3 gap-1">
-        <button onclick="switchTab('home')" id="nav-home" class="pill-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-          <span class="text-[10px] font-bold">Utama</span>
-        </button>
-        <button onclick="switchTab('search')" id="nav-search" class="pill-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-zinc-400">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
-          <span class="text-[10px] font-semibold">Cari</span>
-        </button>
-        <button onclick="switchTab('library')" id="nav-library" class="pill-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-zinc-400">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-          <span class="text-[10px] font-semibold">Pustaka</span>
-        </button>
-      </nav>
-    </div>
-  </div>
-
-  <!-- FULL NOW PLAYING SHEET -->
-  <div id="nowPlayingSheet" class="now-playing-sheet">
-    <div class="max-w-lg mx-auto w-full h-full flex flex-col px-6 pt-5 pb-7 overflow-y-auto no-scrollbar">
-      <div class="flex items-center justify-between mb-4 shrink-0">
-        <button onclick="closeNowPlaying()" class="pill-btn w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-        </button>
-        <div class="text-center">
-          <p class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Memutar Dari</p>
-          <p id="npSourceBadge" class="text-xs font-bold text-[#1ed760]">Penyimpanan HP</p>
-        </div>
-        <button onclick="openAddToPlaylistModal()" class="pill-btn w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-        </button>
-      </div>
-
-      <div class="flex justify-center gap-2 mb-5 shrink-0">
-        <button onclick="setNpView('cover')" id="npTabCover" class="pill-btn px-3.5 py-1 rounded-full text-xs font-bold bg-white text-zinc-950">Sampul</button>
-        <button onclick="setNpView('lyrics')" id="npTabLyrics" class="pill-btn px-3.5 py-1 rounded-full text-xs font-bold bg-white/10 text-zinc-200">Lirik</button>
-        <button onclick="setNpView('queue')" id="npTabQueue" class="pill-btn px-3.5 py-1 rounded-full text-xs font-bold bg-white/10 text-zinc-200">Antrean</button>
-      </div>
-
-      <div id="npViewCover" class="flex-1 flex flex-col items-center justify-center my-auto">
-        <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-2xl overflow-hidden bg-zinc-900 shadow-2xl border border-white/10">
-          <img id="npCoverImg" src="" alt="Album Art" class="w-full h-full object-cover" />
-        </div>
-      </div>
-
-      <div id="npViewLyrics" class="hidden flex-1 flex flex-col bg-zinc-900/90 border border-white/10 rounded-2xl p-4 overflow-hidden my-2">
-        <div class="flex items-center justify-between mb-2 shrink-0">
-          <span class="text-xs font-bold text-[#1ed760]">Lirik</span>
-          <button onclick="toggleLyricsEdit()" class="pill-btn text-xs font-bold px-2.5 py-1 rounded-full bg-white/10 text-white">Edit</button>
-        </div>
-        <div id="lyricsDisplayArea" class="flex-1 overflow-y-auto no-scrollbar space-y-2.5 py-2 text-center"></div>
-        <div id="lyricsEditorArea" class="hidden flex-1 flex flex-col gap-2">
-          <textarea id="lyricsTextarea" placeholder="Tempel lirik lagu..." class="flex-1 w-full bg-black/40 border border-white/10 rounded-xl p-3 text-xs text-white focus:outline-none resize-none"></textarea>
-          <button onclick="saveTrackLyrics()" class="pill-btn py-2 rounded-full bg-[#1ed760] text-zinc-950 text-xs font-extrabold">Simpan Lirik</button>
-        </div>
-      </div>
-
-      <div id="npViewQueue" class="hidden flex-1 flex flex-col bg-zinc-900/90 border border-white/10 rounded-2xl p-4 overflow-hidden my-2">
-        <p class="text-xs font-bold text-[#1ed760] mb-2 shrink-0">Antrean Lagu</p>
-        <div id="queueListContainer" class="flex-1 overflow-y-auto no-scrollbar space-y-1.5"></div>
-      </div>
-
-      <div class="mt-5 flex items-center justify-between gap-3 shrink-0">
-        <div class="min-w-0">
-          <h2 id="npTitle" class="text-xl font-extrabold text-white truncate">Judul Lagu</h2>
-          <p id="npArtist" class="text-sm text-zinc-400 truncate">Artis</p>
-        </div>
-        <button onclick="toggleLikeCurrent()" id="npLikeBtn" class="pill-btn w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-zinc-200 shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        </button>
-      </div>
-
-      <div class="mt-4 space-y-1.5 shrink-0">
-        <input id="seekSlider" type="range" min="0" max="100" value="0" oninput="onSeekInput(this.value)" class="w-full" />
-        <div class="flex justify-between text-[11px] font-medium text-zinc-400">
-          <span id="currentTimeLabel">0:00</span>
-          <span id="durationTimeLabel">0:00</span>
-        </div>
-      </div>
-
-      <div class="mt-4 flex items-center justify-between shrink-0">
-        <button onclick="toggleShuffle()" id="shuffleBtn" class="pill-btn w-10 h-10 rounded-full flex items-center justify-center text-zinc-400">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-        </button>
-        <button onclick="prevTrack()" class="pill-btn w-11 h-11 rounded-full flex items-center justify-center text-white">
-          <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-        </button>
-        <button onclick="togglePlayPause()" class="pill-btn w-16 h-16 rounded-full bg-[#1ed760] text-zinc-950 flex items-center justify-center shadow-lg">
-          <svg id="npPlayIcon" class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-        </button>
-        <button onclick="nextTrack()" class="pill-btn w-11 h-11 rounded-full flex items-center justify-center text-white">
-          <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-        </button>
-        <button onclick="toggleRepeat()" id="repeatBtn" class="pill-btn w-10 h-10 rounded-full flex items-center justify-center text-zinc-400">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4-4 4"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 13v2a4 4 0 01-4 4H3"/></svg>
-        </button>
+      <div class="mini-progress-track">
+        <div class="mini-progress-fill" id="miniProgress"></div>
       </div>
     </div>
-  </div>
 
-  <!-- MODALS -->
-  <div id="eqModal" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-end justify-center p-4">
-    <div class="card-surface w-full max-w-md rounded-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-base font-bold text-white">Equalizer 5-Band</h3>
-          <p class="text-[11px] text-zinc-400">Audio lokal HP</p>
+    <!-- Dropdown Menu (⋮) -->
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+    <div class="dropdown-card" id="dropdownMenu">
+      <button class="menu-item" id="menuScanFiles" type="button">Scan local songs</button>
+      <div class="menu-divider"></div>
+      <button class="menu-item" id="menuScanFolder" type="button">Scan music folder</button>
+      <div class="menu-divider"></div>
+      <button class="menu-item" id="menuOpenSettings" type="button">Setting</button>
+    </div>
+
+    <!-- Full Player Modal -->
+    <div class="sheet-backdrop" id="playerSheet">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:12px; font-weight:700; color:var(--text-sub);">SEDANG DIMAINKAN</span>
+          <button class="icon-btn" id="closePlayerSheet" type="button">✕</button>
         </div>
-        <button onclick="closeModal('eqModal')" class="pill-btn w-8 h-8 rounded-full bg-white/10 text-white text-xs font-bold">✕</button>
-      </div>
-      <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-        <button onclick="applyEqPreset('flat')" class="pill-btn px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-white shrink-0">Flat</button>
-        <button onclick="applyEqPreset('bass')" class="pill-btn px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-[#1ed760] shrink-0">Bass Boost</button>
-        <button onclick="applyEqPreset('vocal')" class="pill-btn px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-zinc-200 shrink-0">Vocal</button>
-        <button onclick="applyEqPreset('night')" class="pill-btn px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-zinc-200 shrink-0">Night</button>
-      </div>
-      <div class="grid grid-cols-5 gap-3 pt-2 text-center">
-        <div><input type="range" min="-12" max="12" value="0" data-band="0" oninput="updateEqBand(0, this.value)" class="w-full"><p class="text-[10px] text-zinc-400 mt-2">60Hz</p></div>
-        <div><input type="range" min="-12" max="12" value="0" data-band="1" oninput="updateEqBand(1, this.value)" class="w-full"><p class="text-[10px] text-zinc-400 mt-2">230Hz</p></div>
-        <div><input type="range" min="-12" max="12" value="0" data-band="2" oninput="updateEqBand(2, this.value)" class="w-full"><p class="text-[10px] text-zinc-400 mt-2">910Hz</p></div>
-        <div><input type="range" min="-12" max="12" value="0" data-band="3" oninput="updateEqBand(3, this.value)" class="w-full"><p class="text-[10px] text-zinc-400 mt-2">4kHz</p></div>
-        <div><input type="range" min="-12" max="12" value="0" data-band="4" oninput="updateEqBand(4, this.value)" class="w-full"><p class="text-[10px] text-zinc-400 mt-2">14kHz</p></div>
-      </div>
-    </div>
-  </div>
 
-  <div id="sleepModal" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-end justify-center p-4">
-    <div class="card-surface w-full max-w-md rounded-2xl p-5 space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="text-base font-bold text-white">Sleep Timer</h3>
-          <p id="sleepStatusLabel" class="text-xs text-[#1ed760]">Nonaktif</p>
+        <div class="disc-art" id="fullDisc">♪</div>
+
+        <div style="text-align:center; margin-bottom:16px;">
+          <div style="font-size:20px; font-weight:800;" id="fullTitle">Tiada lagu</div>
+          <div style="font-size:13px; color:var(--text-sub); margin-top:4px;" id="fullArtist">Artis tidak diketahui</div>
         </div>
-        <button onclick="closeModal('sleepModal')" class="pill-btn w-8 h-8 rounded-full bg-white/10 text-white text-xs font-bold">✕</button>
-      </div>
-      <div class="grid grid-cols-3 gap-2">
-        <button onclick="setSleepTimer(15)" class="pill-btn py-2.5 rounded-xl bg-white/10 text-xs font-bold text-white">15 Menit</button>
-        <button onclick="setSleepTimer(30)" class="pill-btn py-2.5 rounded-xl bg-white/10 text-xs font-bold text-white">30 Menit</button>
-        <button onclick="setSleepTimer(45)" class="pill-btn py-2.5 rounded-xl bg-white/10 text-xs font-bold text-white">45 Menit</button>
-        <button onclick="setSleepTimer(60)" class="pill-btn py-2.5 rounded-xl bg-white/10 text-xs font-bold text-white">60 Menit</button>
-        <button onclick="setSleepTimer(0)" class="pill-btn col-span-2 py-2.5 rounded-xl bg-rose-500/20 text-xs font-bold text-rose-200">Matikan</button>
-      </div>
-    </div>
-  </div>
 
-  <div id="playlistModal" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-center justify-center p-4">
-    <div class="card-surface w-full max-w-sm rounded-2xl p-5 space-y-4">
-      <h3 class="text-base font-bold text-white">Playlist Baru</h3>
-      <input id="newPlaylistName" type="text" placeholder="Nama playlist..." class="w-full bg-zinc-900 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
-      <div class="flex gap-2">
-        <button onclick="closeModal('playlistModal')" class="pill-btn flex-1 py-2.5 rounded-full bg-white/10 text-xs font-bold text-zinc-300">Batal</button>
-        <button onclick="createPlaylist()" class="pill-btn flex-1 py-2.5 rounded-full bg-[#1ed760] text-zinc-950 text-xs font-extrabold">Buat</button>
-      </div>
-    </div>
-  </div>
+        <input class="seek-slider" id="seekBar" type="range" min="0" max="100" step="0.1" value="0" />
+        <div class="time-pair">
+          <span id="curTimeTxt">00:00</span>
+          <span id="durTimeTxt">00:00</span>
+        </div>
 
-  <div id="addToPlaylistModal" class="hidden fixed inset-0 z-[70] bg-black/75 flex items-end justify-center p-4">
-    <div class="card-surface w-full max-w-md rounded-2xl p-5 space-y-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-white">Tambah ke Playlist</h3>
-        <button onclick="closeModal('addToPlaylistModal')" class="pill-btn w-8 h-8 rounded-full bg-white/10 text-white text-xs font-bold">✕</button>
+        <div class="player-main-controls">
+          <button class="icon-btn" id="prevTrackBtn" type="button" aria-label="Sebelum">⏮</button>
+          <button class="big-play-btn" id="fullPlayBtn" type="button" aria-label="Main">▶</button>
+          <button class="icon-btn" id="nextTrackBtn" type="button" aria-label="Seterusnya">⏭</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <button class="btn-ghost" id="shuffleToggleBtn" type="button">Rawak: Tutup</button>
+          <button class="btn-ghost" id="fullFavBtn" type="button">♡ Kegemaran</button>
+        </div>
       </div>
-      <div id="selectPlaylistList" class="space-y-2 max-h-60 overflow-y-auto no-scrollbar"></div>
     </div>
+
+    <!-- Settings Sheet -->
+    <div class="sheet-backdrop" id="settingsSheet">
+      <div class="sheet-panel">
+        <div class="sheet-handle"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h2 style="margin:0; font-size:19px; font-weight:800;">Setting Lyra</h2>
+          <button class="icon-btn" id="closeSettingsSheet" type="button">✕</button>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label">Warna Aksen</div>
+          <div class="swatch-row" id="accentSwatches">
+            <button class="swatch-btn active" data-color="#f43f5e" data-color2="#fb7185" style="background:#f43f5e;" title="Coral Rose"></button>
+            <button class="swatch-btn" data-color="#0ea5e9" data-color2="#38bdf8" style="background:#0ea5e9;" title="Sky Cyan"></button>
+            <button class="swatch-btn" data-color="#8b5cf6" data-color2="#a78bfa" style="background:#8b5cf6;" title="Iris Violet"></button>
+            <button class="swatch-btn" data-color="#10b981" data-color2="#34d399" style="background:#10b981;" title="Emerald Mint"></button>
+            <button class="swatch-btn" data-color="#f59e0b" data-color2="#fbbf24" style="background:#f59e0b;" title="Amber Gold"></button>
+            <input type="color" id="customAccentPicker" value="#f43f5e" style="width:36px; height:36px; border:none; background:transparent; cursor:pointer;" title="Warna Kustom" />
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label">Mod Permukaan Kaca</div>
+          <div class="seg-row">
+            <button class="seg-opt active" data-theme="light" type="button">Ceruk Kaca</button>
+            <button class="seg-opt" data-theme="dark" type="button">Gelap Kaca</button>
+            <button class="seg-opt" data-theme="auto" type="button">Ikut Jam</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label">Intensiti Liquid Glass</div>
+          <div class="seg-row">
+            <button class="seg-opt" data-liquid="low" type="button">Ringan</button>
+            <button class="seg-opt" data-liquid="mid" type="button">Sederhana</button>
+            <button class="seg-opt active" data-liquid="high" type="button">Tinggi</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-label">Storan Lagu</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-primary" id="settingsScanBtn" type="button">Scan local songs</button>
+            <button class="btn-ghost" id="settingsFolderBtn" type="button">Pilih Folder</button>
+            <button class="btn-ghost" id="clearLibraryBtn" type="button">Kosongkan Senarai</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-pill" id="toastPill"></div>
+    <audio id="audioEngine" preload="metadata"></audio>
   </div>
 
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
+    const STORAGE_KEY = "lyra_player_state_v1";
 
-    const JAMENDO_CLIENT_ID = '';
-
-    const META_KEY = 'lyra_meta_v4';
-    const DB_NAME = 'lyra_offline_db';
-    const STORE_NAME = 'audio_blobs';
-    const TABS = ['home', 'search', 'library'];
-    let db = null;
-
-    let state = {
-      sourceMode: 'offline',
-      activeTab: 'home',
-      tracks: [],
-      searchResults: [],
-      playlists: [],
-      currentTrack: null,
-      isPlaying: false,
+    const defaultState = {
+      tab: "songs",
+      sortAsc: true,
       shuffle: false,
-      repeat: false,
-      showLikedInLibrary: false
+      accent: "#f43f5e",
+      accent2: "#fb7185",
+      themeMode: "light",
+      liquid: "high",
+      favourites: [],
+      currentId: null,
+      tracks: []
     };
 
-    const DEFAULT_COVER = "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
-        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1ed760"/><stop offset="55%" stop-color="#059669"/><stop offset="100%" stop-color="#18181b"/></linearGradient></defs>
-        <rect width="400" height="400" fill="url(#g)"/>
-        <circle cx="200" cy="200" r="90" fill="rgba(0,0,0,0.25)"/>
-        <path d="M180 245V145l75-15v100" fill="none" stroke="white" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="162" cy="245" r="22" fill="white"/><circle cx="237" cy="230" r="22" fill="white"/>
-      </svg>
-    `);
+    let state = loadState();
+    const objectUrls = new Map();
+    const audio = document.getElementById("audioEngine");
 
-    const audio = document.getElementById('audioEngine');
-    const swipeStage = document.getElementById('swipeStage');
-    const mainScroll = document.getElementById('mainScroll');
-    let sleepTimeout = null;
-    let audioCtx = null;
-    let eqFilters = [];
-    const EQ_FREQS = [60, 230, 910, 4000, 14000];
-    let searchDebounceTimer = null;
-
-    // Swipe mengikuti gerakan jari antar tab
-    let gesture = { startX: 0, startY: 0, dx: 0, tracking: false, lockedHorizontal: false };
-
-    mainScroll.addEventListener('touchstart', (e) => {
-      if (e.touches.length !== 1) return;
-      if (document.getElementById('nowPlayingSheet').classList.contains('open')) return;
-      gesture = { startX: e.touches[0].clientX, startY: e.touches[0].clientY, dx: 0, tracking: true, lockedHorizontal: false };
-    }, { passive: true });
-
-    mainScroll.addEventListener('touchmove', (e) => {
-      if (!gesture.tracking || e.touches.length !== 1) return;
-      const moveX = e.touches[0].clientX - gesture.startX;
-      const moveY = e.touches[0].clientY - gesture.startY;
-      if (!gesture.lockedHorizontal) {
-        if (Math.abs(moveX) > 14 && Math.abs(moveX) > Math.abs(moveY) * 1.35) {
-          gesture.lockedHorizontal = true;
-          swipeStage.classList.add('dragging');
-        } else if (Math.abs(moveY) > 14) {
-          gesture.tracking = false;
-          return;
-        }
-      }
-      if (gesture.lockedHorizontal) {
-        gesture.dx = Math.max(-105, Math.min(105, moveX * 0.55));
-        swipeStage.style.transform = `translate3d(${gesture.dx}px, 0, 0)`;
-        swipeStage.style.opacity = `${Math.max(0.76, 1 - Math.abs(gesture.dx) / 280)}`;
-      }
-    }, { passive: true });
-
-    function finishSwipeGesture() {
-      if (!gesture.tracking) return;
-      const wasHorizontal = gesture.lockedHorizontal;
-      const dx = gesture.dx;
-      gesture = { startX: 0, startY: 0, dx: 0, tracking: false, lockedHorizontal: false };
-      swipeStage.classList.remove('dragging');
-      swipeStage.style.transform = 'translate3d(0, 0, 0)';
-      swipeStage.style.opacity = '1';
-      if (!wasHorizontal) return;
-      const curIdx = TABS.indexOf(state.activeTab);
-      if (dx < -45 && curIdx < TABS.length - 1) switchTab(TABS[curIdx + 1]);
-      else if (dx > 45 && curIdx > 0) switchTab(TABS[curIdx - 1]);
-    }
-
-    mainScroll.addEventListener('touchend', finishSwipeGesture, { passive: true });
-    mainScroll.addEventListener('touchcancel', finishSwipeGesture, { passive: true });
-
-    function openOfflineDB() {
-      return new Promise((resolve) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_NAME)) {
-            database.createObjectStore(STORE_NAME, { keyPath: 'id' });
-          }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          tracks: Array.isArray(parsed.tracks)
+            ? parsed.tracks.map((t) => ({ ...t, playable: false }))
+            : []
         };
-        req.onsuccess = (e) => { db = e.target.result; resolve(db); };
-        req.onerror = () => resolve(null);
-      });
-    }
-
-    function saveBlobToDB(id, blob) {
-      if (!db) return;
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).put({ id, blob });
-    }
-
-    function loadAllBlobsFromDB() {
-      return new Promise((resolve) => {
-        if (!db) return resolve([]);
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const req = tx.objectStore(STORE_NAME).getAll();
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => resolve([]);
-      });
-    }
-
-    function initAudioEq() {
-      if (audioCtx) return;
-      try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContext();
-        const source = audioCtx.createMediaElementSource(audio);
-        eqFilters = EQ_FREQS.map((freq, idx) => {
-          const filter = audioCtx.createBiquadFilter();
-          filter.type = idx === 0 ? 'lowshelf' : idx === EQ_FREQS.length - 1 ? 'highshelf' : 'peaking';
-          filter.frequency.value = freq;
-          filter.gain.value = 0;
-          return filter;
-        });
-        source.connect(eqFilters[0]);
-        for (let i = 0; i < eqFilters.length - 1; i++) eqFilters[i].connect(eqFilters[i + 1]);
-        eqFilters[eqFilters.length - 1].connect(audioCtx.destination);
-      } catch (e) {}
-    }
-
-    function updateEqBand(idx, val) {
-      initAudioEq();
-      if (eqFilters[idx]) eqFilters[idx].gain.value = parseFloat(val);
-    }
-
-    function applyEqPreset(type) {
-      const presets = { flat: [0,0,0,0,0], bass: [7,4,0,1,2], vocal: [-2,1,5,4,1], night: [4,2,-1,3,5] };
-      const vals = presets[type] || presets.flat;
-      vals.forEach((v, i) => {
-        const slider = document.querySelector(`input[data-band="${i}"]`);
-        if (slider) slider.value = v;
-        updateEqBand(i, v);
-      });
-      showToast(`EQ: ${type.toUpperCase()}`);
-    }
-
-    function saveMeta() {
-      try {
-        const cleanTracks = state.tracks.map(({ url, ...rest }) => rest);
-        localStorage.setItem(META_KEY, JSON.stringify({ tracks: cleanTracks, playlists: state.playlists }));
-      } catch (e) {}
-    }
-
-    async function initAppData() {
-      await openOfflineDB();
-      let savedMeta = { tracks: [], playlists: [] };
-      try {
-        const raw = localStorage.getItem(META_KEY) || localStorage.getItem('lyra_meta_v3') || localStorage.getItem('lyra_meta_v2');
-        if (raw) savedMeta = JSON.parse(raw);
-      } catch (e) {}
-
-      state.playlists = savedMeta.playlists || [];
-      const savedBlobs = await loadAllBlobsFromDB();
-      const blobMap = new Map(savedBlobs.map(item => [item.id, item.blob]));
-
-      const restoredTracks = [];
-      for (const t of (savedMeta.tracks || [])) {
-        if (t.source === 'offline') {
-          const blob = blobMap.get(t.id);
-          if (blob) restoredTracks.push({ ...t, url: URL.createObjectURL(blob), cover: DEFAULT_COVER });
-        } else {
-          restoredTracks.push(t);
-        }
+      } catch {
+        return structuredClone(defaultState);
       }
-      state.tracks = restoredTracks;
-
-      const offCount = state.tracks.filter(t => t.source === 'offline').length;
-      document.getElementById('offlineSyncStatus').textContent = offCount > 0
-        ? `${offCount} lagu siap dari penyimpanan HP`
-        : 'Tekan "+ File" untuk memuat lagu dari HP';
     }
 
-    function showToast(msg, tone = 'info') {
-      const box = document.getElementById('toastContainer');
-      box.innerHTML = '';
-      const el = document.createElement('div');
-      const borderCol = tone === 'warn' ? 'border-amber-400/40 text-amber-200' : 'border-white/15 text-white';
-      el.className = `glass-bar px-4 py-2 rounded-full text-xs font-semibold border ${borderCol}`;
+    function persistState() {
+      const compact = {
+        ...state,
+        tracks: state.tracks.map(({ url, playable, ...rest }) => rest)
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(compact));
+      } catch {
+        // Abaikan jika had storan penuh
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastPill");
       el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => { if (el.parentNode) el.remove(); }, 2300);
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 1900);
     }
 
-    function switchSourceMode(mode) {
-      if (mode === 'online' && !navigator.onLine) {
-        showToast('Tidak ada koneksi — tetap di Offline (HP)', 'warn');
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function applyVisualSettings() {
+      document.documentElement.style.setProperty("--accent", state.accent);
+      document.documentElement.style.setProperty("--accent-2", state.accent2);
+      document.documentElement.style.setProperty("--accent-glow", hexToRgba(state.accent, 0.34));
+      document.documentElement.style.setProperty("--accent-soft", hexToRgba(state.accent, 0.16));
+
+      let useDark = state.themeMode === "dark";
+      if (state.themeMode === "auto") {
+        const h = new Date().getHours();
+        useDark = h >= 19 || h < 6;
+      }
+
+      document.body.classList.toggle("theme-glass-dark", useDark);
+      document.body.classList.remove("liquid-high", "liquid-mid", "liquid-low");
+      document.body.classList.add(`liquid-${state.liquid || "high"}`);
+
+      document.querySelectorAll("#accentSwatches .swatch-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.color.toLowerCase() === state.accent.toLowerCase());
+      });
+      document.getElementById("customAccentPicker").value = state.accent;
+
+      document.querySelectorAll("[data-theme]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.theme === state.themeMode);
+      });
+      document.querySelectorAll("[data-liquid]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.liquid === state.liquid);
+      });
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace("#", "");
+      if (clean.length !== 6) return `rgba(244, 63, 94, ${alpha})`;
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function parseMetadata(file) {
+      const relPath = file.webkitRelativePath || file.name;
+      const parts = relPath.split("/").filter(Boolean);
+      const folder = parts.length > 1 ? parts[parts.length - 2] : "Internal storage";
+      const baseName = file.name.replace(/\.[^/.]+$/, "").replace(/_/g, " ").trim();
+
+      let artist = "Unknown artist";
+      let title = baseName || "Lagu tanpa tajuk";
+
+      if (baseName.includes(" - ")) {
+        const splitIdx = baseName.indexOf(" - ");
+        const left = baseName.slice(0, splitIdx).trim();
+        const right = baseName.slice(splitIdx + 3).trim();
+        if (left && right) {
+          artist = left;
+          title = right;
+        }
+      }
+
+      return {
+        id: `${file.name}__${file.size}__${file.lastModified}`,
+        title,
+        artist,
+        album: folder || "Album tidak diketahui",
+        folder,
+        fileName: file.name,
+        size: file.size
+      };
+    }
+
+    function ingestFiles(fileList) {
+      const files = [...(fileList || [])].filter(
+        (f) => f.type.startsWith("audio/") || /\.(mp3|m4a|aac|wav|ogg|flac|opus|wma)$/i.test(f.name)
+      );
+
+      if (!files.length) {
+        showToast("Tiada fail audio ditemui");
         return;
       }
-      state.sourceMode = mode;
-      const offChip = document.getElementById('chip-offline');
-      const onChip = document.getElementById('chip-online');
-      if (mode === 'offline') {
-        offChip.className = 'pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1ed760] text-zinc-950 shrink-0';
-        onChip.className = 'pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0';
-        document.getElementById('offlineBar').classList.remove('hidden');
-        document.getElementById('onlineBar').classList.add('hidden');
-        document.getElementById('homeListTitle').textContent = 'Koleksi Offline (HP)';
-      } else {
-        onChip.className = 'pill-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1ed760] text-zinc-950 shrink-0';
-        offChip.className = 'pill-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-800/90 text-zinc-200 border border-white/5 shrink-0';
-        document.getElementById('onlineBar').classList.remove('hidden');
-        document.getElementById('offlineBar').classList.add('hidden');
-        document.getElementById('homeListTitle').textContent = 'Riwayat & Trek Online';
+
+      const existingMap = new Map(state.tracks.map((t) => [t.id, t]));
+      let addedCount = 0;
+      let firstNewId = null;
+
+      for (const file of files) {
+        const meta = parseMetadata(file);
+        const url = URL.createObjectURL(file);
+        objectUrls.set(meta.id, url);
+
+        if (existingMap.has(meta.id)) {
+          const item = existingMap.get(meta.id);
+          item.url = url;
+          item.playable = true;
+          if (!firstNewId) firstNewId = item.id;
+        } else {
+          const entry = { ...meta, url, playable: true };
+          existingMap.set(meta.id, entry);
+          addedCount++;
+          if (!firstNewId) firstNewId = entry.id;
+        }
       }
-      renderHomeList();
+
+      state.tracks = [...existingMap.values()];
+      if (!state.currentId && firstNewId) {
+        state.currentId = firstNewId;
+      }
+
+      persistState();
+      renderView();
+      syncPlayerUI();
+      showToast(`Diimbas: ${files.length} lagu (${addedCount} baharu)`);
     }
 
-    function triggerOfflinePicker() {
-      document.getElementById('offlineFileInput').click();
+    const scanFilesInput = document.getElementById("scanFilesInput");
+    const scanFolderInput = document.getElementById("scanFolderInput");
+
+    function triggerScanFiles() {
+      closeDropdown();
+      scanFilesInput.value = "";
+      scanFilesInput.click();
     }
 
-    document.getElementById('offlineFileInput').addEventListener('change', (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-      let added = 0, dup = 0;
+    function triggerScanFolder() {
+      closeDropdown();
+      scanFolderInput.value = "";
+      scanFolderInput.click();
+    }
 
-      files.forEach(file => {
-        const cleanTitle = file.name.replace(/\.[^/.]+$/, '').trim();
-        const sig = `${file.name.toLowerCase()}::${file.size}`;
-        const exists = state.tracks.some(
-          t => t.source === 'offline' && (t.fileSig === sig || t.title.toLowerCase() === cleanTitle.toLowerCase())
-        );
-        if (exists) { dup++; return; }
+    scanFilesInput.addEventListener("change", (e) => ingestFiles(e.target.files));
+    scanFolderInput.addEventListener("change", (e) => ingestFiles(e.target.files));
+    document.getElementById("quickScanBtn").addEventListener("click", triggerScanFiles);
+    document.getElementById("menuScanFiles").addEventListener("click", triggerScanFiles);
+    document.getElementById("menuScanFolder").addEventListener("click", triggerScanFolder);
+    document.getElementById("settingsScanBtn").addEventListener("click", () => {
+      closeSettings();
+      triggerScanFiles();
+    });
+    document.getElementById("settingsFolderBtn").addEventListener("click", () => {
+      closeSettings();
+      triggerScanFolder();
+    });
 
-        const id = 'off_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
-        saveBlobToDB(id, file);
-        state.tracks.unshift({
-          id, title: cleanTitle, artist: 'Penyimpanan HP', source: 'offline',
-          url: URL.createObjectURL(file), fileSig: sig, cover: DEFAULT_COVER, liked: false, lyrics: ''
+    /* Filter & Sort */
+    let activeGroupFilter = null;
+
+    function getFilteredTracks() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      let list = [...state.tracks];
+
+      if (state.tab === "favourites") {
+        list = list.filter((t) => state.favourites.includes(t.id));
+      }
+
+      if (activeGroupFilter) {
+        list = list.filter((t) => {
+          if (activeGroupFilter.type === "singer") return t.artist === activeGroupFilter.value;
+          if (activeGroupFilter.type === "album") return t.album === activeGroupFilter.value;
+          if (activeGroupFilter.type === "folder") return t.folder === activeGroupFilter.value;
+          return true;
         });
-        added++;
+      }
+
+      if (q) {
+        list = list.filter(
+          (t) =>
+            t.title.toLowerCase().includes(q) ||
+            t.artist.toLowerCase().includes(q) ||
+            t.album.toLowerCase().includes(q) ||
+            t.folder.toLowerCase().includes(q)
+        );
+      }
+
+      list.sort((a, b) => {
+        const cmp = a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
+        return state.sortAsc ? cmp : -cmp;
       });
 
-      e.target.value = '';
-      saveMeta();
-      const offCount = state.tracks.filter(t => t.source === 'offline').length;
-      document.getElementById('offlineSyncStatus').textContent = `${offCount} lagu siap dari penyimpanan HP`;
-      renderHomeList();
-      if (added > 0) showToast(`${added} lagu ditambahkan`);
-      else if (dup > 0) showToast('Lagu sudah ada', 'warn');
-    });
-
-    // Pencarian Online: Audius utama -> Jamendo cadangan
-    async function fetchWithTimeout(url, timeoutMs = 3500) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), timeoutMs);
-      try {
-        return await fetch(url, { signal: controller.signal });
-      } finally {
-        clearTimeout(timer);
-      }
+      return list;
     }
 
-    async function getAudiusHost() {
-      try {
-        const res = await fetchWithTimeout('https://api.audius.co', 2500);
-        const data = await res.json();
-        const nodes = data?.data || [];
-        if (nodes.length > 0) {
-          return nodes[Math.floor(Math.random() * Math.min(nodes.length, 4))];
+    function buildGroups(field) {
+      const map = new Map();
+      for (const t of state.tracks) {
+        const key = t[field] || "Tidak diketahui";
+        if (!map.has(key)) map.set(key, []);
+        map.get(key).push(t);
+      }
+      const entries = [...map.entries()].sort((a, b) => {
+        const cmp = a[0].localeCompare(b[0], undefined, { sensitivity: "base" });
+        return state.sortAsc ? cmp : -cmp;
+      });
+      return entries;
+    }
+
+    function renderView() {
+      const mainList = document.getElementById("mainList");
+      const countEl = document.getElementById("listCountText");
+      const headingEl = document.getElementById("screenHeading");
+      const subEl = document.getElementById("screenSub");
+
+      headingEl.textContent = activeGroupFilter ? activeGroupFilter.value : "All songs";
+      subEl.textContent = activeGroupFilter
+        ? `Ditapis mengikut ${activeGroupFilter.type} · Ketuk untuk kembali`
+        : "Lyra · Pemain audio tempatan";
+
+      if (activeGroupFilter) {
+        subEl.style.cursor = "pointer";
+        subEl.onclick = () => {
+          activeGroupFilter = null;
+          renderView();
+        };
+      } else {
+        subEl.style.cursor = "default";
+        subEl.onclick = null;
+      }
+
+      const showSongsDirectly =
+        state.tab === "songs" || state.tab === "favourites" || Boolean(activeGroupFilter);
+
+      if (!showSongsDirectly) {
+        const field = state.tab === "singers" ? "artist" : state.tab === "albums" ? "album" : "folder";
+        const groups = buildGroups(field);
+        const unitLabel = state.tab === "singers" ? "artis" : state.tab === "albums" ? "album" : "folder";
+        countEl.textContent = `(${groups.length} ${unitLabel})`;
+
+        if (!groups.length) {
+          mainList.innerHTML = renderEmptyScanCard();
+          bindEmptyScanCard();
+          return;
         }
-      } catch (e) {}
-      return 'https://discoveryprovider.audius.co';
-    }
 
-    async function searchAudiusTracks(query) {
-      const host = await getAudiusHost();
-      const url = `${host}/v1/tracks/search?query=${encodeURIComponent(query)}&app_name=LYRA_STUDIO`;
-      const res = await fetchWithTimeout(url, 3800);
-      if (!res.ok) throw new Error('Audius gagal');
-      const json = await res.json();
-      const items = Array.isArray(json?.data) ? json.data : [];
+        const isRound = state.tab === "singers";
+        const iconChar = state.tab === "singers" ? "👤" : state.tab === "albums" ? "♪" : "📁";
 
-      return items
-        .filter(item => item && item.id && item.is_streamable !== false)
-        .slice(0, 15)
-        .map(item => ({
-          id: `aud_${item.id}`,
-          title: item.title || 'Tanpa Judul',
-          artist: item.user?.name || 'Audius Artist',
-          source: 'online',
-          streamUrl: `${host}/v1/tracks/${item.id}/stream?app_name=LYRA_STUDIO`,
-          cover: item.artwork?.['480x480'] || item.artwork?.['150x150'] || DEFAULT_COVER,
-          liked: false,
-          lyrics: ''
-        }));
-    }
+        mainList.innerHTML = groups
+          .map(([name, items]) => {
+            const subDetail =
+              state.tab === "folders"
+                ? `${items.length} lagu · Internal storage/${escapeHtml(name)}`
+                : `${items.length} lagu`;
+            return `
+              <div class="group-row" data-group-val="${escapeHtml(name)}">
+                <div class="group-thumb ${isRound ? "round" : "accent-art"}">${iconChar}</div>
+                <div style="min-width:0; flex:1;">
+                  <div class="group-name">${escapeHtml(name)}</div>
+                  <div class="group-sub">${subDetail}</div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
 
-    async function searchJamendoTracks(query) {
-      if (!JAMENDO_CLIENT_ID) return [];
-      const url =
-        `https://api.jamendo.com/v3.0/tracks/?client_id=${encodeURIComponent(JAMENDO_CLIENT_ID)}` +
-        `&format=json&limit=15&search=${encodeURIComponent(query)}&audioformat=mp32`;
-      const res = await fetchWithTimeout(url, 3800);
-      if (!res.ok) throw new Error('Jamendo gagal');
-      const data = await res.json();
-      const items = Array.isArray(data?.results) ? data.results : [];
-
-      return items
-        .filter(item => item.audio || item.audiodownload)
-        .map(item => ({
-          id: `jam_${item.id}`,
-          title: item.name || 'Tanpa Judul',
-          artist: item.artist_name || 'Jamendo Artist',
-          source: 'online',
-          streamUrl: item.audio || item.audiodownload,
-          cover: item.album_image || item.image || DEFAULT_COVER,
-          liked: false,
-          lyrics: ''
-        }));
-    }
-
-    function handleSearchSubmit(e) {
-      e.preventDefault();
-      const q = document.getElementById('searchInput').value.trim();
-      runOnlineSearch(q);
-    }
-
-    function onSearchInputChange() {
-      const q = document.getElementById('searchInput').value.trim();
-      clearTimeout(searchDebounceTimer);
-      if (!q) {
-        state.searchResults = [];
-        document.getElementById('searchStatusBar').textContent = '';
-        renderSearchResults();
-        return;
-      }
-      searchDebounceTimer = setTimeout(() => runOnlineSearch(q), 450);
-    }
-
-    async function runOnlineSearch(query) {
-      const cleanQ = (query || '').trim();
-      document.getElementById('searchInput').value = cleanQ;
-      const statusEl = document.getElementById('searchStatusBar');
-      const box = document.getElementById('searchResultsContainer');
-
-      if (!cleanQ) {
-        state.searchResults = [];
-        statusEl.textContent = '';
-        renderSearchResults();
+        mainList.querySelectorAll("[data-group-val]").forEach((row) => {
+          row.addEventListener("click", () => {
+            const val = row.dataset.groupVal;
+            const type = state.tab === "singers" ? "singer" : state.tab === "albums" ? "album" : "folder";
+            activeGroupFilter = { type, value: val };
+            renderView();
+          });
+        });
         return;
       }
 
-      if (!navigator.onLine) {
-        statusEl.textContent = 'Sedang offline — menampilkan hasil dari koleksi tersimpan.';
-        state.searchResults = state.tracks.filter(
-          t => t.title.toLowerCase().includes(cleanQ.toLowerCase()) || t.artist.toLowerCase().includes(cleanQ.toLowerCase())
+      const tracks = getFilteredTracks();
+      countEl.textContent = `(${tracks.length})`;
+
+      if (!tracks.length) {
+        mainList.innerHTML = renderEmptyScanCard(
+          state.tab === "favourites"
+            ? "Belum ada lagu dalam Favourites. Tekan ikon hati pada lagu untuk menyimpannya."
+            : "Tekan Scan local songs untuk memilih lagu atau folder muzik daripada storan peranti anda."
         );
-        renderSearchResults();
+        bindEmptyScanCard();
         return;
       }
 
-      statusEl.textContent = `Mencari "${cleanQ}"...`;
-      box.innerHTML = `<div class="card-surface rounded-xl p-6 text-center"><p class="text-xs text-zinc-400">Memuat hasil musik online...</p></div>`;
-
-      try {
-        const audiusRes = await searchAudiusTracks(cleanQ);
-        if (audiusRes.length > 0) {
-          state.searchResults = audiusRes;
-          statusEl.textContent = `${audiusRes.length} hasil dari Audius`;
-          renderSearchResults();
-          return;
-        }
-      } catch (e) {}
-
-      if (JAMENDO_CLIENT_ID) {
-        try {
-          const jamRes = await searchJamendoTracks(cleanQ);
-          if (jamRes.length > 0) {
-            state.searchResults = jamRes;
-            statusEl.textContent = `${jamRes.length} hasil dari Jamendo (cadangan)`;
-            renderSearchResults();
-            return;
-          }
-        } catch (e) {}
-      }
-
-      state.searchResults = [];
-      statusEl.textContent = 'Tidak ada hasil ditemukan';
-      renderSearchResults();
-    }
-
-    function renderSearchResults() {
-      const box = document.getElementById('searchResultsContainer');
-      if (!state.searchResults.length) {
-        box.innerHTML = `<div class="card-surface rounded-xl p-6 text-center"><p class="text-xs text-zinc-400">Belum ada hasil pencarian untuk ditampilkan.</p></div>`;
-        return;
-      }
-
-      box.innerHTML = state.searchResults.map((track, idx) => `
-        <div onclick="playSearchResult(${idx})" class="card-surface p-2.5 rounded-xl flex items-center justify-between gap-3 cursor-pointer">
-          <div class="flex items-center gap-3 min-w-0">
-            <img src="${track.cover}" loading="lazy" class="w-11 h-11 rounded-md object-cover bg-zinc-800 shrink-0" />
-            <div class="min-w-0">
-              <p class="text-xs font-bold text-white truncate">${track.title}</p>
-              <p class="text-[11px] text-zinc-400 truncate">${track.artist}</p>
+      mainList.innerHTML = tracks
+        .map((t) => {
+          const isCurrent = t.id === state.currentId;
+          const isFav = state.favourites.includes(t.id);
+          return `
+            <div class="song-row ${isCurrent ? "playing" : ""}" data-track-id="${escapeHtml(t.id)}">
+              <div class="song-main">
+                <span class="eq-bars"><i></i><i></i><i></i></span>
+                <div class="song-text">
+                  <div class="song-title">${escapeHtml(t.title)}</div>
+                  <div class="song-meta">${escapeHtml(t.artist)} - ${escapeHtml(t.folder)}</div>
+                </div>
+              </div>
+              <div class="song-actions">
+                <button class="row-action-btn ${isFav ? "fav-on" : ""}" data-fav-id="${escapeHtml(t.id)}" type="button" title="Kegemaran">
+                  ${isFav ? "♥" : "+≡"}
+                </button>
+              </div>
             </div>
+          `;
+        })
+        .join("");
+
+      mainList.querySelectorAll(".song-row .song-main").forEach((el) => {
+        el.addEventListener("click", () => {
+          const id = el.closest("[data-track-id]").dataset.trackId;
+          playTrackById(id, tracks);
+        });
+      });
+
+      mainList.querySelectorAll("[data-fav-id]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleFavourite(btn.dataset.favId);
+        });
+      });
+    }
+
+    function renderEmptyScanCard(descText) {
+      return `
+        <div class="scan-card">
+          <div style="font-size:34px; margin-bottom:8px;">♫</div>
+          <div style="font-size:16px; font-weight:800; margin-bottom:6px;">Senarai lagu kosong</div>
+          <div style="font-size:13px; color:var(--text-sub); line-height:1.5; margin-bottom:16px;">
+            ${escapeHtml(descText || "Imbas fail audio daripada storan anda supaya semua lagu muncul di Lyra.")}
           </div>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-[#1ed760]/15 text-[#1ed760] shrink-0">Putar</span>
-        </div>`).join('');
+          <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn-primary" id="emptyScanFilesBtn" type="button">Scan local songs</button>
+            <button class="btn-ghost" id="emptyScanFolderBtn" type="button">Pilih Folder</button>
+          </div>
+        </div>
+      `;
     }
 
-    function playSearchResult(idx) {
-      const picked = state.searchResults[idx];
-      if (!picked) return;
-      let existingIdx = state.tracks.findIndex(t => t.id === picked.id);
-      if (existingIdx === -1) {
-        state.tracks.unshift({ ...picked });
-        existingIdx = 0;
-        saveMeta();
-        renderHomeList();
-      }
-      playTrackByIndex(existingIdx);
+    function bindEmptyScanCard() {
+      document.getElementById("emptyScanFilesBtn")?.addEventListener("click", triggerScanFiles);
+      document.getElementById("emptyScanFolderBtn")?.addEventListener("click", triggerScanFolder);
     }
 
-    function updateNetworkUI() {
-      const el = document.getElementById('networkStatusText');
-      if (navigator.onLine) {
-        el.className = 'text-[11px] text-emerald-400 font-medium';
-        el.textContent = '● Online • Siap diputar';
-      } else {
-        el.className = 'text-[11px] text-amber-400 font-medium';
-        el.textContent = '● Offline • Penyimpanan HP';
-      }
+    /* Playback Engine */
+    let activeQueue = [];
+
+    function getTrackUrl(track) {
+      if (!track) return null;
+      if (objectUrls.has(track.id)) return objectUrls.get(track.id);
+      if (track.url) return track.url;
+      return null;
     }
 
-    function handleAutoOfflineFallback(reason) {
-      updateNetworkUI();
-      if (state.sourceMode === 'online') switchSourceMode('offline');
-      const offIdx = state.tracks.findIndex(t => t.source === 'offline');
-      if (offIdx !== -1) {
-        showToast(reason || 'Pindah otomatis ke lagu HP', 'warn');
-        playTrackByIndex(offIdx);
-      } else {
-        showToast('Tidak ada koneksi — pilih lagu HP', 'warn');
-      }
-    }
+    function playTrackById(id, queueSource = null) {
+      const pool = queueSource && queueSource.length ? queueSource : getFilteredTracks();
+      const target = pool.find((t) => t.id === id) || state.tracks.find((t) => t.id === id);
+      if (!target) return;
 
-    window.addEventListener('offline', () => {
-      if (state.currentTrack?.source === 'online' || state.sourceMode === 'online') {
-        handleAutoOfflineFallback('Koneksi terputus — pindah ke HP');
-      } else {
-        updateNetworkUI();
-      }
-    });
+      activeQueue = pool.length ? pool : state.tracks;
+      state.currentId = target.id;
+      persistState();
 
-    window.addEventListener('online', () => {
-      updateNetworkUI();
-      showToast('Koneksi aktif kembali');
-    });
-
-    // Satu pintu penanganan error audio + retry otomatis ke host utama Audius
-    audio.addEventListener('error', () => {
-      const track = state.currentTrack;
-      if (!track) return;
-
-      if (track.source === 'online') {
-        if (track.id.startsWith('aud_') && !track._retriedMainHost) {
-          track._retriedMainHost = true;
-          const rawId = track.id.replace('aud_', '');
-          track.streamUrl = `https://discoveryprovider.audius.co/v1/tracks/${rawId}/stream?app_name=LYRA_STUDIO`;
-          audio.src = track.streamUrl;
-          audio.play().catch(() => {});
-          return;
-        }
-        state.isPlaying = false;
-        updatePlayIcons();
-        showToast('Trek ini tidak bisa distrim, coba lagu lain', 'warn');
-      } else {
-        state.isPlaying = false;
-        updatePlayIcons();
-        showToast('File audio lokal gagal diputar', 'warn');
-      }
-    });
-
-    function playTrackByIndex(idx) {
-      const track = state.tracks[idx];
-      if (!track) return;
-      if (track.source === 'online' && !navigator.onLine) {
-        handleAutoOfflineFallback('Tidak ada koneksi');
+      const srcUrl = getTrackUrl(target);
+      if (!srcUrl) {
+        syncPlayerUI();
+        renderView();
+        showToast("Fail ini perlu diimbas semula dari storan");
         return;
       }
 
-      const prevId = state.currentTrack?.id;
-      track._retriedMainHost = false;
-      state.currentTrack = track;
-      state.isPlaying = true;
-
-      const targetSrc = track.source === 'offline' ? track.url : track.streamUrl;
-      if (track.source === 'offline') {
-        initAudioEq();
-        if (audioCtx?.state === 'suspended') audioCtx.resume();
-      }
-
-      if (targetSrc && audio.src !== targetSrc) {
-        audio.src = targetSrc;
+      if (audio.src !== srcUrl) {
+        audio.src = srcUrl;
       }
       audio.play().catch(() => {});
-
-      updatePlayerUI();
-      updateActiveRowHighlight(prevId, track.id);
-    }
-
-    function updateActiveRowHighlight(prevId, nextId) {
-      document.querySelectorAll('#homeTrackList [data-track-id]').forEach(node => {
-        const id = node.getAttribute('data-track-id');
-        const isAct = id === nextId;
-        if (id === prevId || id === nextId) {
-          node.classList.toggle('border-[#1ed760]/50', isAct);
-          node.classList.toggle('bg-white/[0.06]', isAct);
-          const titleEl = node.querySelector('[data-track-title]');
-          if (titleEl) {
-            titleEl.classList.toggle('text-[#1ed760]', isAct);
-            titleEl.classList.toggle('text-white', !isAct);
-          }
-        }
-      });
+      syncPlayerUI();
+      renderView();
     }
 
     function togglePlayPause() {
-      if (!state.currentTrack) {
-        if (state.tracks.length) playTrackByIndex(0);
+      if (!state.currentId && state.tracks.length) {
+        playTrackById(state.tracks[0].id, state.tracks);
         return;
       }
-      if (state.isPlaying) {
-        audio.pause();
-        state.isPlaying = false;
-      } else {
-        if (state.currentTrack.source === 'offline' && audioCtx?.state === 'suspended') {
-          audioCtx.resume();
-        }
+      const cur = state.tracks.find((t) => t.id === state.currentId);
+      if (!cur) return;
+
+      const srcUrl = getTrackUrl(cur);
+      if (!srcUrl) {
+        showToast("Tekan Scan local songs untuk memuatkan audio");
+        return;
+      }
+
+      if (!audio.src || audio.src !== srcUrl) {
+        audio.src = srcUrl;
+      }
+
+      if (audio.paused) {
         audio.play().catch(() => {});
-        state.isPlaying = true;
+      } else {
+        audio.pause();
       }
-      updatePlayIcons();
+      syncPlayerUI();
     }
 
-    function nextTrack() {
-      if (!state.tracks.length) return;
-      if (state.repeat && state.currentTrack) {
-        const idx = state.tracks.findIndex(t => t.id === state.currentTrack.id);
-        playTrackByIndex(idx !== -1 ? idx : 0);
-        return;
-      }
-      const curIdx = state.currentTrack ? state.tracks.findIndex(t => t.id === state.currentTrack.id) : -1;
+    function playNext(step = 1) {
+      const pool = activeQueue.length ? activeQueue : getFilteredTracks();
+      if (!pool.length) return;
+
       if (state.shuffle) {
-        playTrackByIndex(Math.floor(Math.random() * state.tracks.length));
+        const randIdx = Math.floor(Math.random() * pool.length);
+        playTrackById(pool[randIdx].id, pool);
         return;
       }
-      playTrackByIndex((curIdx + 1) % state.tracks.length);
+
+      const idx = pool.findIndex((t) => t.id === state.currentId);
+      const nextIdx = idx < 0 ? 0 : (idx + step + pool.length) % pool.length;
+      playTrackById(pool[nextIdx].id, pool);
     }
 
-    function prevTrack() {
-      if (!state.tracks.length) return;
-      const curIdx = state.currentTrack ? state.tracks.findIndex(t => t.id === state.currentTrack.id) : 0;
-      playTrackByIndex((curIdx - 1 + state.tracks.length) % state.tracks.length);
+    function toggleFavourite(id) {
+      if (!id) return;
+      const pos = state.favourites.indexOf(id);
+      if (pos >= 0) {
+        state.favourites.splice(pos, 1);
+        showToast("Dibuang dari Favourites");
+      } else {
+        state.favourites.unshift(id);
+        showToast("Ditambah ke Favourites");
+      }
+      persistState();
+      syncPlayerUI();
+      renderView();
     }
 
-    function shufflePlayCurrentMode() {
-      const pool = state.tracks.filter(t => t.source === state.sourceMode);
-      if (!pool.length) { showToast('Belum ada lagu di mode ini', 'warn'); return; }
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-      const realIdx = state.tracks.findIndex(t => t.id === chosen.id);
-      state.shuffle = true;
-      document.getElementById('shuffleBtn').classList.add('text-[#1ed760]');
-      playTrackByIndex(realIdx);
+    function syncPlayerUI() {
+      const cur = state.tracks.find((t) => t.id === state.currentId);
+      const isPlaying = !audio.paused && Boolean(cur);
+      const isFav = cur ? state.favourites.includes(cur.id) : false;
+
+      document.getElementById("miniTitle").textContent = cur ? cur.title : "Tiada lagu dipilih";
+      document.getElementById("miniArtist").textContent = cur
+        ? `${cur.artist} · ${cur.folder}`
+        : "Imbas lagu dari storan untuk bermula";
+      document.getElementById("miniPlayBtn").textContent = isPlaying ? "❚❚" : "▶";
+      document.getElementById("miniFavBtn").textContent = isFav ? "♥" : "♡";
+
+      document.getElementById("fullTitle").textContent = cur ? cur.title : "Tiada lagu";
+      document.getElementById("fullArtist").textContent = cur
+        ? `${cur.artist} — ${cur.album}`
+        : "Artis tidak diketahui";
+      document.getElementById("fullPlayBtn").textContent = isPlaying ? "❚❚" : "▶";
+      document.getElementById("fullFavBtn").textContent = isFav ? "♥ Kegemaran" : "♡ Kegemaran";
+      document.getElementById("shuffleToggleBtn").textContent = `Rawak: ${state.shuffle ? "Aktif" : "Tutup"}`;
     }
 
-    function toggleShuffle() {
-      state.shuffle = !state.shuffle;
-      document.getElementById('shuffleBtn').classList.toggle('text-[#1ed760]', state.shuffle);
-      showToast(state.shuffle ? 'Shuffle aktif' : 'Shuffle mati');
-    }
-
-    function toggleRepeat() {
-      state.repeat = !state.repeat;
-      document.getElementById('repeatBtn').classList.toggle('text-[#1ed760]', state.repeat);
-      showToast(state.repeat ? 'Repeat aktif' : 'Repeat mati');
-    }
-
-    audio.addEventListener('ended', nextTrack);
-
-    function updatePlayerUI() {
-      const track = state.currentTrack;
-      if (!track) return;
-      document.getElementById('miniPlayer').classList.remove('hidden');
-      document.getElementById('miniTitle').textContent = track.title;
-      document.getElementById('miniArtist').textContent = track.artist;
-      document.getElementById('miniSourceTag').textContent = track.source === 'offline' ? 'HP' : 'ON';
-      document.getElementById('miniCover').src = track.cover;
-
-      document.getElementById('npTitle').textContent = track.title;
-      document.getElementById('npArtist').textContent = track.artist;
-      document.getElementById('npSourceBadge').textContent = track.source === 'offline' ? 'Penyimpanan HP' : 'Streaming Online';
-      document.getElementById('npCoverImg').src = track.cover;
-
-      updateLikeIcons(track.liked);
-      updatePlayIcons();
-      renderLyrics();
-    }
-
-    function updatePlayIcons() {
-      const pauseSvg = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-      const playSvg = '<path d="M8 5v14l11-7z"/>';
-      document.getElementById('miniPlayIcon').innerHTML = state.isPlaying ? pauseSvg : playSvg;
-      document.getElementById('npPlayIcon').innerHTML = state.isPlaying ? pauseSvg : playSvg;
-    }
-
-    function updateLikeIcons(liked) {
-      const col = liked ? '#1ed760' : 'none';
-      const stroke = liked ? '#1ed760' : 'currentColor';
-      ['miniLikeBtn', 'npLikeBtn'].forEach(id => {
-        const svg = document.getElementById(id).querySelector('svg');
-        svg.setAttribute('fill', col);
-        svg.setAttribute('stroke', stroke);
-      });
-    }
-
-    function toggleLikeCurrent() {
-      const track = state.currentTrack;
-      if (!track) return;
-      track.liked = !track.liked;
-      const inList = state.tracks.find(t => t.id === track.id);
-      if (inList) inList.liked = track.liked;
-      updateLikeIcons(track.liked);
-      saveMeta();
-      renderLibrary();
-      showToast(track.liked ? 'Ditambah ke Lagu Disukai' : 'Dihapus dari Lagu Disukai');
-    }
-
-    function formatTime(sec) {
-      if (!sec || isNaN(sec)) return '0:00';
+    function fmtSec(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "00:00";
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
-      return `${m}:${s < 10 ? '0' : ''}${s}`;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
-    setInterval(() => {
-      if (!state.currentTrack) return;
-      const cur = audio.currentTime || 0;
+    audio.addEventListener("timeupdate", () => {
       const dur = audio.duration || 0;
-      if (dur > 0) {
-        const pct = Math.min(100, (cur / dur) * 100);
-        document.getElementById('seekSlider').value = pct;
-        document.getElementById('miniProgressBar').style.width = pct + '%';
-        document.getElementById('currentTimeLabel').textContent = formatTime(cur);
-        document.getElementById('durationTimeLabel').textContent = formatTime(dur);
-      }
-    }, 500);
+      const cur = audio.currentTime || 0;
+      const pct = dur > 0 ? (cur / dur) * 100 : 0;
+      document.getElementById("miniProgress").style.width = `${pct}%`;
+      document.getElementById("seekBar").value = pct;
+      document.getElementById("curTimeTxt").textContent = fmtSec(cur);
+      document.getElementById("durTimeTxt").textContent = fmtSec(dur);
+    });
 
-    function onSeekInput(val) {
-      if (audio.duration) {
-        audio.currentTime = (val / 100) * audio.duration;
-      }
-    }
+    audio.addEventListener("play", syncPlayerUI);
+    audio.addEventListener("pause", syncPlayerUI);
+    audio.addEventListener("ended", () => playNext(1));
 
-    function renderQuickMixGrid() {
-      const quickGrid = document.getElementById('quickMixGrid');
-      const items = state.tracks.slice(0, 4);
-      if (!items.length) { quickGrid.innerHTML = ''; return; }
-      quickGrid.innerHTML = items.map((t, idx) => `
-        <div onclick="playTrackByIndex(${idx})" class="card-surface rounded-lg overflow-hidden flex items-center gap-2.5 pr-2 cursor-pointer">
-          <img src="${t.cover}" loading="lazy" class="w-12 h-12 object-cover bg-zinc-800 shrink-0" />
-          <p class="text-xs font-bold text-white line-clamp-2 leading-snug">${t.title}</p>
-        </div>`).join('');
-    }
+    document.getElementById("seekBar").addEventListener("input", (e) => {
+      if (!audio.duration) return;
+      audio.currentTime = (Number(e.target.value) / 100) * audio.duration;
+    });
 
-    function renderHomeList() {
-      renderQuickMixGrid();
-      const list = state.tracks.filter(t => t.source === state.sourceMode);
-      const container = document.getElementById('homeTrackList');
-      document.getElementById('homeTrackCount').textContent = `${list.length} trek`;
-
+    document.getElementById("playAllBtn").addEventListener("click", () => {
+      const list = getFilteredTracks();
       if (!list.length) {
-        container.innerHTML = `
-          <div class="card-surface rounded-xl p-6 text-center space-y-1">
-            <p class="text-sm font-bold text-white">Belum ada trek di sini</p>
-            <p class="text-xs text-zinc-400">${state.sourceMode === 'offline' ? 'Tekan "+ File" untuk memilih lagu dari HP.' : 'Buka tab Cari untuk mencari dan memutar lagu online.'}</p>
-          </div>`;
+        triggerScanFiles();
         return;
       }
+      playTrackById(list[0].id, list);
+    });
 
-      container.innerHTML = list.map((track, pos) => {
-        const realIdx = state.tracks.findIndex(t => t.id === track.id);
-        const active = state.currentTrack?.id === track.id;
-        return `
-          <div data-track-id="${track.id}" onclick="playTrackByIndex(${realIdx})" class="card-surface p-2.5 rounded-xl flex items-center justify-between gap-3 cursor-pointer ${active ? 'border-[#1ed760]/50 bg-white/[0.06]' : ''}">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-4 text-[11px] font-bold text-zinc-500 text-center shrink-0">${pos + 1}</span>
-              <img src="${track.cover}" loading="lazy" class="w-11 h-11 rounded-md object-cover bg-zinc-800 shrink-0" />
-              <div class="min-w-0">
-                <p data-track-title class="text-xs font-bold truncate ${active ? 'text-[#1ed760]' : 'text-white'}">${track.title}</p>
-                <p class="text-[11px] text-zinc-400 truncate">${track.artist}</p>
-              </div>
-            </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-white/5 text-zinc-300 shrink-0">${track.source === 'offline' ? 'HP' : 'ON'}</span>
-          </div>`;
-      }).join('');
-    }
+    document.getElementById("sortCycleBtn").addEventListener("click", () => {
+      state.sortAsc = !state.sortAsc;
+      persistState();
+      renderView();
+      showToast(state.sortAsc ? "Susunan A → Z" : "Susunan Z → A");
+    });
 
-    function switchTab(tab) {
-      state.activeTab = tab;
-      mainScroll.scrollTop = 0;
-      TABS.forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-        const nav = document.getElementById(`nav-${t}`);
-        nav.className = t === tab
-          ? 'pill-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-white'
-          : 'pill-btn py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-zinc-400';
+    document.getElementById("miniPlayBtn").addEventListener("click", togglePlayPause);
+    document.getElementById("miniNextBtn").addEventListener("click", () => playNext(1));
+    document.getElementById("miniFavBtn").addEventListener("click", () => toggleFavourite(state.currentId));
+
+    document.getElementById("fullPlayBtn").addEventListener("click", togglePlayPause);
+    document.getElementById("nextTrackBtn").addEventListener("click", () => playNext(1));
+    document.getElementById("prevTrackBtn").addEventListener("click", () => playNext(-1));
+    document.getElementById("fullFavBtn").addEventListener("click", () => toggleFavourite(state.currentId));
+    document.getElementById("shuffleToggleBtn").addEventListener("click", () => {
+      state.shuffle = !state.shuffle;
+      persistState();
+      syncPlayerUI();
+      showToast(state.shuffle ? "Main rawak aktif" : "Main rawak ditutup");
+    });
+
+    /* Tabs & Search */
+    document.querySelectorAll("#catTabs .cat-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        state.tab = tab.dataset.tab;
+        activeGroupFilter = null;
+        persistState();
+        document.querySelectorAll("#catTabs .cat-tab").forEach((t) => {
+          t.classList.toggle("active", t === tab);
+        });
+        renderView();
       });
-      if (tab === 'library') renderLibrary();
-    }
+    });
 
-    function toggleLikedFilterView() {
-      state.showLikedInLibrary = !state.showLikedInLibrary;
-      document.getElementById('likedBadgeState').textContent = state.showLikedInLibrary ? 'Tutup' : 'Buka';
-      const box = document.getElementById('libraryLikedTracks');
-      box.classList.toggle('hidden', !state.showLikedInLibrary);
-      if (state.showLikedInLibrary) {
-        const liked = state.tracks.filter(t => t.liked);
-        box.innerHTML = liked.length ? liked.map(t => {
-          const idx = state.tracks.findIndex(x => x.id === t.id);
-          return `<div onclick="playTrackByIndex(${idx})" class="card-surface p-2.5 rounded-xl flex items-center gap-3 cursor-pointer">
-            <img src="${t.cover}" loading="lazy" class="w-10 h-10 rounded-md object-cover" />
-            <div class="min-w-0"><p class="text-xs font-bold text-white truncate">${t.title}</p><p class="text-[11px] text-zinc-400 truncate">${t.artist}</p></div>
-          </div>`;
-        }).join('') : `<p class="text-xs text-zinc-400 py-2">Belum ada lagu disukai.</p>`;
+    document.getElementById("searchToggleBtn").addEventListener("click", () => {
+      const wrap = document.getElementById("searchWrap");
+      wrap.classList.toggle("open");
+      if (wrap.classList.contains("open")) {
+        document.getElementById("searchInput").focus();
+      } else {
+        document.getElementById("searchInput").value = "";
+        renderView();
       }
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderView);
+
+    /* Dropdown Menu & Modals */
+    const dropdown = document.getElementById("dropdownMenu");
+    const menuBackdrop = document.getElementById("menuBackdrop");
+
+    function openDropdown() {
+      dropdown.classList.add("open");
+      menuBackdrop.classList.add("open");
     }
 
-    function openPlaylistModal() { document.getElementById('playlistModal').classList.remove('hidden'); }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-    function openEqModal() { document.getElementById('eqModal').classList.remove('hidden'); }
-    function openSleepModal() { document.getElementById('sleepModal').classList.remove('hidden'); }
-
-    function createPlaylist() {
-      const name = document.getElementById('newPlaylistName').value.trim();
-      if (!name) return;
-      state.playlists.push({ id: 'pl_' + Date.now(), name, trackIds: [] });
-      document.getElementById('newPlaylistName').value = '';
-      saveMeta();
-      closeModal('playlistModal');
-      renderLibrary();
-      showToast(`Playlist "${name}" dibuat`);
+    function closeDropdown() {
+      dropdown.classList.remove("open");
+      menuBackdrop.classList.remove("open");
     }
 
-    function openAddToPlaylistModal() {
-      if (!state.playlists.length) { showToast('Buat playlist dulu di tab Pustaka', 'warn'); return; }
-      const list = document.getElementById('selectPlaylistList');
-      list.innerHTML = state.playlists.map(pl => `
-        <button onclick="addTrackToPlaylist('${pl.id}')" class="pill-btn w-full p-3 rounded-xl bg-white/10 text-left text-xs font-bold text-white flex justify-between">
-          <span>${pl.name}</span><span class="text-zinc-400">${pl.trackIds.length} trek</span>
-        </button>`).join('');
-      document.getElementById('addToPlaylistModal').classList.remove('hidden');
+    document.getElementById("menuToggleBtn").addEventListener("click", openDropdown);
+    menuBackdrop.addEventListener("click", closeDropdown);
+
+    const playerSheet = document.getElementById("playerSheet");
+    document.getElementById("openFullPlayerBtn").addEventListener("click", () => {
+      syncPlayerUI();
+      playerSheet.classList.add("open");
+    });
+    document.getElementById("closePlayerSheet").addEventListener("click", () => {
+      playerSheet.classList.remove("open");
+    });
+    playerSheet.addEventListener("click", (e) => {
+      if (e.target === playerSheet) playerSheet.classList.remove("open");
+    });
+
+    const settingsSheet = document.getElementById("settingsSheet");
+    function openSettings() {
+      closeDropdown();
+      applyVisualSettings();
+      settingsSheet.classList.add("open");
+    }
+    function closeSettings() {
+      settingsSheet.classList.remove("open");
     }
 
-    function addTrackToPlaylist(plId) {
-      const track = state.currentTrack;
-      const pl = state.playlists.find(p => p.id === plId);
-      if (track && pl && !pl.trackIds.includes(track.id)) {
-        pl.trackIds.push(track.id);
-        saveMeta();
-        showToast(`Ditambah ke ${pl.name}`);
-      }
-      closeModal('addToPlaylistModal');
-    }
+    document.getElementById("menuOpenSettings").addEventListener("click", openSettings);
+    document.getElementById("closeSettingsSheet").addEventListener("click", closeSettings);
+    settingsSheet.addEventListener("click", (e) => {
+      if (e.target === settingsSheet) closeSettings();
+    });
 
-    function renderLibrary() {
-      const likedCount = state.tracks.filter(t => t.liked).length;
-      document.getElementById('libraryLikedCount').textContent = `${likedCount} trek`;
-
-      const plBox = document.getElementById('playlistsContainer');
-      plBox.innerHTML = state.playlists.length
-        ? state.playlists.map(pl => `
-          <div class="card-surface p-3 rounded-xl flex items-center justify-between">
-            <div>
-              <p class="text-xs font-bold text-white truncate">${pl.name}</p>
-              <p class="text-[11px] text-zinc-400 mt-0.5">${pl.trackIds.length} trek</p>
-            </div>
-            <span class="text-xs text-zinc-500">›</span>
-          </div>`).join('')
-        : `<p class="text-xs text-zinc-400">Belum ada playlist.</p>`;
-    }
-
-    function openNowPlaying() { document.getElementById('nowPlayingSheet').classList.add('open'); }
-    function closeNowPlaying() { document.getElementById('nowPlayingSheet').classList.remove('open'); }
-
-    function setNpView(view) {
-      ['cover', 'lyrics', 'queue'].forEach(v => {
-        document.getElementById(`npView${v.charAt(0).toUpperCase() + v.slice(1)}`).classList.toggle('hidden', v !== view);
-        const tab = document.getElementById(`npTab${v.charAt(0).toUpperCase() + v.slice(1)}`);
-        tab.className = v === view
-          ? 'pill-btn px-3.5 py-1 rounded-full text-xs font-bold bg-white text-zinc-950'
-          : 'pill-btn px-3.5 py-1 rounded-full text-xs font-bold bg-white/10 text-zinc-200';
+    document.querySelectorAll("#accentSwatches .swatch-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.accent = btn.dataset.color;
+        state.accent2 = btn.dataset.color2;
+        persistState();
+        applyVisualSettings();
       });
-      if (view === 'queue') renderQueue();
-    }
+    });
 
-    function renderLyrics() {
-      const track = state.currentTrack;
-      const box = document.getElementById('lyricsDisplayArea');
-      if (!track?.lyrics) {
-        box.innerHTML = `<p class="text-xs text-zinc-400 pt-10">Belum ada lirik.<br>Tekan "Edit" untuk menambahkan.</p>`;
-        return;
-      }
-      box.innerHTML = track.lyrics.split('\n').filter(Boolean).map(line =>
-        `<p class="text-sm font-semibold text-white/90 leading-relaxed">${line}</p>`
-      ).join('');
-    }
+    document.getElementById("customAccentPicker").addEventListener("input", (e) => {
+      state.accent = e.target.value;
+      state.accent2 = e.target.value;
+      persistState();
+      applyVisualSettings();
+    });
 
-    function toggleLyricsEdit() {
-      const disp = document.getElementById('lyricsDisplayArea');
-      const edit = document.getElementById('lyricsEditorArea');
-      const track = state.currentTrack;
-      if (!track) return;
-      const open = !edit.classList.contains('hidden');
-      if (open) { edit.classList.add('hidden'); disp.classList.remove('hidden'); }
-      else { document.getElementById('lyricsTextarea').value = track.lyrics || ''; disp.classList.add('hidden'); edit.classList.remove('hidden'); }
-    }
+    document.querySelectorAll("[data-theme]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.themeMode = btn.dataset.theme;
+        persistState();
+        applyVisualSettings();
+      });
+    });
 
-    function saveTrackLyrics() {
-      const track = state.currentTrack;
-      if (!track) return;
-      track.lyrics = document.getElementById('lyricsTextarea').value;
-      const inList = state.tracks.find(t => t.id === track.id);
-      if (inList) inList.lyrics = track.lyrics;
-      saveMeta();
-      toggleLyricsEdit();
-      renderLyrics();
-      showToast('Lirik tersimpan');
-    }
+    document.querySelectorAll("[data-liquid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.liquid = btn.dataset.liquid;
+        persistState();
+        applyVisualSettings();
+      });
+    });
 
-    function renderQueue() {
-      const box = document.getElementById('queueListContainer');
-      box.innerHTML = state.tracks.map((t, idx) => `
-        <div onclick="playTrackByIndex(${idx})" class="pill-btn p-2.5 rounded-xl bg-white/5 flex items-center justify-between gap-2 cursor-pointer ${state.currentTrack?.id === t.id ? 'border border-[#1ed760]/50' : ''}">
-          <span class="text-xs font-semibold text-white truncate">${t.title}</span>
-          <span class="text-[10px] text-zinc-400">${t.source === 'offline' ? 'HP' : 'ON'}</span>
-        </div>`).join('');
-    }
+    document.getElementById("clearLibraryBtn").addEventListener("click", () => {
+      audio.pause();
+      audio.src = "";
+      state.tracks = [];
+      state.currentId = null;
+      state.favourites = [];
+      activeGroupFilter = null;
+      persistState();
+      closeSettings();
+      renderView();
+      syncPlayerUI();
+      showToast("Senarai lagu dikosongkan");
+    });
 
-    function setSleepTimer(mins) {
-      if (sleepTimeout) clearTimeout(sleepTimeout);
-      if (mins === 0) {
-        document.getElementById('sleepStatusLabel').textContent = 'Nonaktif';
-        showToast('Sleep timer dimatikan');
-        closeModal('sleepModal');
-        return;
-      }
-      document.getElementById('sleepStatusLabel').textContent = `Berhenti dlm ${mins} mnt`;
-      sleepTimeout = setTimeout(() => {
-        if (state.isPlaying) togglePlayPause();
-        document.getElementById('sleepStatusLabel').textContent = 'Nonaktif';
-        showToast('Sleep timer selesai — pemutaran dijeda');
-      }, mins * 60 * 1000);
-      showToast(`Sleep timer: ${mins} menit`);
-      closeModal('sleepModal');
-    }
-
-    (async () => {
-      updateNetworkUI();
-      await initAppData();
-      renderHomeList();
-    })();
+    /* Boot */
+    applyVisualSettings();
+    document.querySelectorAll("#catTabs .cat-tab").forEach((t) => {
+      t.classList.toggle("active", t.dataset.tab === state.tab);
+    });
+    renderView();
+    syncPlayerUI();
   </script>
 </body>
 </html>
