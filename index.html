@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0b0f19" />
+  <meta name="theme-color" content="#070a12" />
   <title>Lyra</title>
   <style>
     :root {
@@ -20,7 +20,7 @@
       --glass-surface: rgba(255, 255, 255, 0.68);
       --glass-elevated: rgba(255, 255, 255, 0.84);
       --glass-chip: rgba(255, 255, 255, 0.56);
-      --glass-sheet: rgba(250, 251, 255, 0.94);
+      --glass-sheet: rgba(250, 251, 255, 0.96);
 
       --border-glass: rgba(15, 23, 42, 0.08);
       --shine-top: rgba(255, 255, 255, 0.92);
@@ -32,7 +32,6 @@
 
       --blur-main: blur(22px);
       --blur-sub: blur(12px);
-      --radius-card: 20px;
       --radius-pill: 999px;
       --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       --font-num: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -44,10 +43,10 @@
       --bg-orb-2: rgba(56, 189, 248, 0.18);
       --bg-orb-3: rgba(168, 85, 247, 0.16);
 
-      --glass-surface: rgba(16, 22, 36, 0.66);
-      --glass-elevated: rgba(24, 33, 52, 0.78);
+      --glass-surface: rgba(16, 22, 36, 0.68);
+      --glass-elevated: rgba(24, 33, 52, 0.80);
       --glass-chip: rgba(255, 255, 255, 0.07);
-      --glass-sheet: rgba(11, 16, 28, 0.96);
+      --glass-sheet: rgba(11, 16, 28, 0.97);
 
       --border-glass: rgba(255, 255, 255, 0.12);
       --shine-top: rgba(255, 255, 255, 0.30);
@@ -99,10 +98,9 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      padding-bottom: 104px;
+      padding-bottom: 108px;
     }
 
-    /* Top Header */
     .top-header {
       position: sticky;
       top: 0;
@@ -157,7 +155,7 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: inset 0 1px 0 var(--shine-top), 0 4px 12px rgba(0, 0, 0, 0.06);
-      transition: transform 0.14s ease, background 0.16s ease;
+      transition: transform 0.14s ease;
     }
 
     .icon-btn:active {
@@ -193,7 +191,6 @@
       box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    /* Category Tabs */
     .cat-tabs {
       display: flex;
       align-items: center;
@@ -238,7 +235,6 @@
       box-shadow: 0 2px 10px var(--accent-glow);
     }
 
-    /* Action Strip ("Play all (419)") */
     .action-strip {
       display: flex;
       align-items: center;
@@ -285,7 +281,7 @@
     .strip-tools {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       color: var(--text-sub);
     }
 
@@ -307,7 +303,6 @@
       color: var(--accent);
     }
 
-    /* List Rows */
     .list-container {
       padding: 0 12px;
       display: flex;
@@ -429,11 +424,6 @@
       color: var(--accent);
     }
 
-    .row-action-btn:active {
-      background: var(--glass-chip);
-    }
-
-    /* Group Rows (Singers, Albums, Folders) */
     .group-row {
       display: flex;
       align-items: center;
@@ -489,18 +479,11 @@
       margin-top: 2px;
     }
 
-    /* Scan / Empty State Card */
-    .scan-card {
-      margin: 14px 6px;
-      padding: 24px 20px;
-      border-radius: 24px;
-      background: linear-gradient(160deg, var(--glass-elevated), var(--glass-surface));
-      backdrop-filter: var(--blur-main);
-      -webkit-backdrop-filter: var(--blur-main);
-      border: 1px solid var(--border-glass);
-      border-top-color: var(--shine-top);
-      box-shadow: inset 0 1px 0 var(--shine-top), 0 14px 32px rgba(0, 0, 0, 0.08);
+    .scan-bar-subtle {
+      padding: 18px 12px;
       text-align: center;
+      font-size: 13px;
+      color: var(--text-sub);
     }
 
     .btn-primary {
@@ -532,7 +515,6 @@
       cursor: pointer;
     }
 
-    /* Floating Liquid Glass Mini Player */
     .mini-player-dock {
       position: fixed;
       left: 50%;
@@ -652,7 +634,6 @@
       transition: width 0.25s linear;
     }
 
-    /* Dropdown Menu (⋮) */
     .menu-backdrop {
       position: fixed;
       inset: 0;
@@ -711,7 +692,6 @@
       margin: 2px 10px;
     }
 
-    /* Full Player & Settings Sheets */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
@@ -806,7 +786,6 @@
       box-shadow: 0 10px 26px var(--accent-glow);
     }
 
-    /* Settings Liquid Controls */
     .setting-group {
       border-radius: 20px;
       padding: 14px;
@@ -899,16 +878,14 @@
 </head>
 <body class="liquid-high">
   <div class="app-frame">
-    <!-- Hidden Storage Scanner Inputs -->
-    <input id="scanFilesInput" type="file" accept="audio/*" multiple style="display:none;" />
-    <input id="scanFolderInput" type="file" accept="audio/*" multiple webkitdirectory directory style="display:none;" />
+    <input id="scanFilesInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.wma" multiple style="display:none;" />
+    <input id="scanFolderInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.wma" multiple webkitdirectory directory style="display:none;" />
 
-    <!-- Header -->
     <header class="top-header">
       <div class="header-row">
         <div>
-          <h1 class="brand-title" id="screenHeading">Lyra</h1>
-          <div class="brand-sub" id="screenSub">Lagu tempatan &amp; pemain audio</div>
+          <h1 class="brand-title" id="screenHeading">All songs</h1>
+          <div class="brand-sub" id="screenSub">Lyra · Auto Scan &amp; Liquid Glass</div>
         </div>
         <div class="header-actions">
           <button class="icon-btn" id="searchToggleBtn" type="button" aria-label="Cari">🔍</button>
@@ -921,7 +898,6 @@
       </div>
     </header>
 
-    <!-- Tabs -->
     <nav class="cat-tabs" id="catTabs">
       <button class="cat-tab active" data-tab="songs" type="button">Songs</button>
       <button class="cat-tab" data-tab="singers" type="button">Singers</button>
@@ -930,7 +906,6 @@
       <button class="cat-tab" data-tab="favourites" type="button">Favourites</button>
     </nav>
 
-    <!-- Action Bar -->
     <div class="action-strip">
       <button class="play-all-btn" id="playAllBtn" type="button">
         <span class="play-badge">▶</span>
@@ -940,21 +915,19 @@
 
       <div class="strip-tools">
         <button class="tool-btn" id="sortCycleBtn" type="button" title="Susunan">⇅</button>
-        <button class="tool-btn" id="quickScanBtn" type="button" title="Imbas Lagu">⟳</button>
+        <button class="tool-btn" id="quickScanBtn" type="button" title="Auto Scan">⟳</button>
       </div>
     </div>
 
-    <!-- Main Content -->
     <main class="list-container" id="mainList"></main>
 
-    <!-- Floating Liquid Mini Player -->
     <div class="mini-player-dock" id="miniPlayer">
       <div class="mini-top">
         <div class="mini-left" id="openFullPlayerBtn">
           <div class="mini-cover" id="miniCover">♪</div>
           <div style="min-width:0; flex:1;">
             <div class="mini-title" id="miniTitle">Tiada lagu dipilih</div>
-            <div class="mini-artist" id="miniArtist">Imbas lagu dari storan untuk bermula</div>
+            <div class="mini-artist" id="miniArtist">Menunggu hasil auto scan...</div>
           </div>
         </div>
         <div class="mini-controls">
@@ -968,7 +941,6 @@
       </div>
     </div>
 
-    <!-- Dropdown Menu (⋮) -->
     <div class="menu-backdrop" id="menuBackdrop"></div>
     <div class="dropdown-card" id="dropdownMenu">
       <button class="menu-item" id="menuScanFiles" type="button">Scan local songs</button>
@@ -978,7 +950,6 @@
       <button class="menu-item" id="menuOpenSettings" type="button">Setting</button>
     </div>
 
-    <!-- Full Player Modal -->
     <div class="sheet-backdrop" id="playerSheet">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -1013,7 +984,6 @@
       </div>
     </div>
 
-    <!-- Settings Sheet -->
     <div class="sheet-backdrop" id="settingsSheet">
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
@@ -1053,11 +1023,11 @@
         </div>
 
         <div class="setting-group">
-          <div class="setting-label">Storan Lagu</div>
+          <div class="setting-label">Imbasan &amp; Storan</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn-primary" id="settingsScanBtn" type="button">Scan local songs</button>
             <button class="btn-ghost" id="settingsFolderBtn" type="button">Pilih Folder</button>
-            <button class="btn-ghost" id="clearLibraryBtn" type="button">Kosongkan Senarai</button>
+            <button class="btn-ghost" id="clearLibraryBtn" type="button">Kosongkan</button>
           </div>
         </div>
       </div>
@@ -1068,9 +1038,11 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "lyra_player_state_v1";
+    const PREF_KEY = "lyra_pref_v3";
+    const IDB_NAME = "LyraAudioStoreV1";
+    const IDB_STORE = "tracks";
 
-    const defaultState = {
+    const defaultPref = {
       tab: "songs",
       sortAsc: true,
       shuffle: false,
@@ -1079,41 +1051,84 @@
       themeMode: "light",
       liquid: "high",
       favourites: [],
-      currentId: null,
-      tracks: []
+      currentId: null
     };
 
-    let state = loadState();
-    const objectUrls = new Map();
+    let pref = loadPref();
+    let tracks = [];
+    const blobCache = new Map();
     const audio = document.getElementById("audioEngine");
+    let activeGroupFilter = null;
+    let activeQueue = [];
 
-    function loadState() {
+    function loadPref() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        const parsed = JSON.parse(raw);
-        return {
-          ...structuredClone(defaultState),
-          ...parsed,
-          tracks: Array.isArray(parsed.tracks)
-            ? parsed.tracks.map((t) => ({ ...t, playable: false }))
-            : []
-        };
+        const raw = localStorage.getItem(PREF_KEY);
+        return raw ? { ...structuredClone(defaultPref), ...JSON.parse(raw) } : structuredClone(defaultPref);
       } catch {
-        return structuredClone(defaultState);
+        return structuredClone(defaultPref);
       }
     }
 
-    function persistState() {
-      const compact = {
-        ...state,
-        tracks: state.tracks.map(({ url, playable, ...rest }) => rest)
-      };
+    function savePref() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(compact));
+        localStorage.setItem(PREF_KEY, JSON.stringify(pref));
+      } catch {}
+    }
+
+    function openAudioDb() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+          resolve(null);
+          return;
+        }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveTracksToDb(items) {
+      try {
+        const db = await openAudioDb();
+        if (!db) return;
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        const store = tx.objectStore(IDB_STORE);
+        for (const item of items) {
+          store.put(item);
+        }
+      } catch {}
+    }
+
+    async function loadTracksFromDb() {
+      try {
+        const db = await openAudioDb();
+        if (!db) return [];
+        return await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const store = tx.objectStore(IDB_STORE);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+          req.onerror = () => resolve([]);
+        });
       } catch {
-        // Abaikan jika had storan penuh
+        return [];
       }
+    }
+
+    async function clearTracksInDb() {
+      try {
+        const db = await openAudioDb();
+        if (!db) return;
+        const tx = db.transaction(IDB_STORE, "readwrite");
+        tx.objectStore(IDB_STORE).clear();
+      } catch {}
     }
 
     function showToast(msg) {
@@ -1132,35 +1147,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    function applyVisualSettings() {
-      document.documentElement.style.setProperty("--accent", state.accent);
-      document.documentElement.style.setProperty("--accent-2", state.accent2);
-      document.documentElement.style.setProperty("--accent-glow", hexToRgba(state.accent, 0.34));
-      document.documentElement.style.setProperty("--accent-soft", hexToRgba(state.accent, 0.16));
-
-      let useDark = state.themeMode === "dark";
-      if (state.themeMode === "auto") {
-        const h = new Date().getHours();
-        useDark = h >= 19 || h < 6;
-      }
-
-      document.body.classList.toggle("theme-glass-dark", useDark);
-      document.body.classList.remove("liquid-high", "liquid-mid", "liquid-low");
-      document.body.classList.add(`liquid-${state.liquid || "high"}`);
-
-      document.querySelectorAll("#accentSwatches .swatch-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.color.toLowerCase() === state.accent.toLowerCase());
-      });
-      document.getElementById("customAccentPicker").value = state.accent;
-
-      document.querySelectorAll("[data-theme]").forEach((b) => {
-        b.classList.toggle("active", b.dataset.theme === state.themeMode);
-      });
-      document.querySelectorAll("[data-liquid]").forEach((b) => {
-        b.classList.toggle("active", b.dataset.liquid === state.liquid);
-      });
-    }
-
     function hexToRgba(hex, alpha) {
       const clean = hex.replace("#", "");
       if (clean.length !== 6) return `rgba(244, 63, 94, ${alpha})`;
@@ -1170,19 +1156,47 @@
       return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
-    function parseMetadata(file) {
+    function applyVisualSettings() {
+      document.documentElement.style.setProperty("--accent", pref.accent);
+      document.documentElement.style.setProperty("--accent-2", pref.accent2);
+      document.documentElement.style.setProperty("--accent-glow", hexToRgba(pref.accent, 0.34));
+      document.documentElement.style.setProperty("--accent-soft", hexToRgba(pref.accent, 0.16));
+
+      let useDark = pref.themeMode === "dark";
+      if (pref.themeMode === "auto") {
+        const h = new Date().getHours();
+        useDark = h >= 19 || h < 6;
+      }
+
+      document.body.classList.toggle("theme-glass-dark", useDark);
+      document.body.classList.remove("liquid-high", "liquid-mid", "liquid-low");
+      document.body.classList.add(`liquid-${pref.liquid || "high"}`);
+
+      document.querySelectorAll("#accentSwatches .swatch-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.color.toLowerCase() === pref.accent.toLowerCase());
+      });
+      document.getElementById("customAccentPicker").value = pref.accent;
+
+      document.querySelectorAll("[data-theme]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.theme === pref.themeMode);
+      });
+      document.querySelectorAll("[data-liquid]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.liquid === pref.liquid);
+      });
+    }
+
+    function parseFileMeta(file) {
       const relPath = file.webkitRelativePath || file.name;
       const parts = relPath.split("/").filter(Boolean);
-      const folder = parts.length > 1 ? parts[parts.length - 2] : "Internal storage";
-      const baseName = file.name.replace(/\.[^/.]+$/, "").replace(/_/g, " ").trim();
+      const folder = parts.length > 1 ? parts[parts.length - 2] : "Music";
+      const base = file.name.replace(/\.[^/.]+$/, "").replace(/_/g, " ").trim();
 
       let artist = "Unknown artist";
-      let title = baseName || "Lagu tanpa tajuk";
-
-      if (baseName.includes(" - ")) {
-        const splitIdx = baseName.indexOf(" - ");
-        const left = baseName.slice(0, splitIdx).trim();
-        const right = baseName.slice(splitIdx + 3).trim();
+      let title = base || "Lagu tanpa tajuk";
+      if (base.includes(" - ")) {
+        const idx = base.indexOf(" - ");
+        const left = base.slice(0, idx).trim();
+        const right = base.slice(idx + 3).trim();
         if (left && right) {
           artist = left;
           title = right;
@@ -1190,97 +1204,86 @@
       }
 
       return {
-        id: `${file.name}__${file.size}__${file.lastModified}`,
+        id: `${file.name}__${file.size}`,
         title,
         artist,
         album: folder || "Album tidak diketahui",
         folder,
-        fileName: file.name,
-        size: file.size
+        blob: file
       };
     }
 
-    function ingestFiles(fileList) {
-      const files = [...(fileList || [])].filter(
+    function hydrateTrackUrl(track) {
+      if (!track || !track.blob) return null;
+      if (!blobCache.has(track.id)) {
+        blobCache.set(track.id, URL.createObjectURL(track.blob));
+      }
+      return blobCache.get(track.id);
+    }
+
+    async function ingestFiles(fileList) {
+      const chosen = [...(fileList || [])].filter(
         (f) => f.type.startsWith("audio/") || /\.(mp3|m4a|aac|wav|ogg|flac|opus|wma)$/i.test(f.name)
       );
+      if (!chosen.length) return;
 
-      if (!files.length) {
-        showToast("Tiada fail audio ditemui");
-        return;
-      }
+      const map = new Map(tracks.map((t) => [t.id, t]));
+      const toStore = [];
+      let firstId = null;
 
-      const existingMap = new Map(state.tracks.map((t) => [t.id, t]));
-      let addedCount = 0;
-      let firstNewId = null;
-
-      for (const file of files) {
-        const meta = parseMetadata(file);
-        const url = URL.createObjectURL(file);
-        objectUrls.set(meta.id, url);
-
-        if (existingMap.has(meta.id)) {
-          const item = existingMap.get(meta.id);
-          item.url = url;
-          item.playable = true;
-          if (!firstNewId) firstNewId = item.id;
-        } else {
-          const entry = { ...meta, url, playable: true };
-          existingMap.set(meta.id, entry);
-          addedCount++;
-          if (!firstNewId) firstNewId = entry.id;
+      for (const file of chosen) {
+        const parsed = parseFileMeta(file);
+        if (blobCache.has(parsed.id)) {
+          try { URL.revokeObjectURL(blobCache.get(parsed.id)); } catch {}
+          blobCache.delete(parsed.id);
         }
+        map.set(parsed.id, parsed);
+        toStore.push(parsed);
+        if (!firstId) firstId = parsed.id;
       }
 
-      state.tracks = [...existingMap.values()];
-      if (!state.currentId && firstNewId) {
-        state.currentId = firstNewId;
+      tracks = [...map.values()];
+      if (!pref.currentId && firstId) {
+        pref.currentId = firstId;
+        savePref();
       }
 
-      persistState();
+      await saveTracksToDb(toStore);
       renderView();
       syncPlayerUI();
-      showToast(`Diimbas: ${files.length} lagu (${addedCount} baharu)`);
+      showToast(`${chosen.length} lagu diimbas`);
     }
 
     const scanFilesInput = document.getElementById("scanFilesInput");
     const scanFolderInput = document.getElementById("scanFolderInput");
 
-    function triggerScanFiles() {
+    function runAutoScan(folderMode = false) {
       closeDropdown();
-      scanFilesInput.value = "";
-      scanFilesInput.click();
-    }
-
-    function triggerScanFolder() {
-      closeDropdown();
-      scanFolderInput.value = "";
-      scanFolderInput.click();
+      const targetInput = folderMode ? scanFolderInput : scanFilesInput;
+      targetInput.value = "";
+      targetInput.click();
     }
 
     scanFilesInput.addEventListener("change", (e) => ingestFiles(e.target.files));
     scanFolderInput.addEventListener("change", (e) => ingestFiles(e.target.files));
-    document.getElementById("quickScanBtn").addEventListener("click", triggerScanFiles);
-    document.getElementById("menuScanFiles").addEventListener("click", triggerScanFiles);
-    document.getElementById("menuScanFolder").addEventListener("click", triggerScanFolder);
+    document.getElementById("quickScanBtn").addEventListener("click", () => runAutoScan(false));
+    document.getElementById("menuScanFiles").addEventListener("click", () => runAutoScan(false));
+    document.getElementById("menuScanFolder").addEventListener("click", () => runAutoScan(true));
     document.getElementById("settingsScanBtn").addEventListener("click", () => {
       closeSettings();
-      triggerScanFiles();
+      runAutoScan(false);
     });
     document.getElementById("settingsFolderBtn").addEventListener("click", () => {
       closeSettings();
-      triggerScanFolder();
+      runAutoScan(true);
     });
-
-    /* Filter & Sort */
-    let activeGroupFilter = null;
 
     function getFilteredTracks() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      let list = [...state.tracks];
+      let list = [...tracks];
 
-      if (state.tab === "favourites") {
-        list = list.filter((t) => state.favourites.includes(t.id));
+      if (pref.tab === "favourites") {
+        list = list.filter((t) => pref.favourites.includes(t.id));
       }
 
       if (activeGroupFilter) {
@@ -1304,7 +1307,7 @@
 
       list.sort((a, b) => {
         const cmp = a.title.localeCompare(b.title, undefined, { sensitivity: "base" });
-        return state.sortAsc ? cmp : -cmp;
+        return pref.sortAsc ? cmp : -cmp;
       });
 
       return list;
@@ -1312,16 +1315,15 @@
 
     function buildGroups(field) {
       const map = new Map();
-      for (const t of state.tracks) {
+      for (const t of tracks) {
         const key = t[field] || "Tidak diketahui";
         if (!map.has(key)) map.set(key, []);
         map.get(key).push(t);
       }
-      const entries = [...map.entries()].sort((a, b) => {
+      return [...map.entries()].sort((a, b) => {
         const cmp = a[0].localeCompare(b[0], undefined, { sensitivity: "base" });
-        return state.sortAsc ? cmp : -cmp;
+        return pref.sortAsc ? cmp : -cmp;
       });
-      return entries;
     }
 
     function renderView() {
@@ -1332,8 +1334,8 @@
 
       headingEl.textContent = activeGroupFilter ? activeGroupFilter.value : "All songs";
       subEl.textContent = activeGroupFilter
-        ? `Ditapis mengikut ${activeGroupFilter.type} · Ketuk untuk kembali`
-        : "Lyra · Pemain audio tempatan";
+        ? `Tapisan ${activeGroupFilter.type} · Ketuk untuk kembali`
+        : "Lyra · Auto Scan & Liquid Glass";
 
       if (activeGroupFilter) {
         subEl.style.cursor = "pointer";
@@ -1347,27 +1349,26 @@
       }
 
       const showSongsDirectly =
-        state.tab === "songs" || state.tab === "favourites" || Boolean(activeGroupFilter);
+        pref.tab === "songs" || pref.tab === "favourites" || Boolean(activeGroupFilter);
 
       if (!showSongsDirectly) {
-        const field = state.tab === "singers" ? "artist" : state.tab === "albums" ? "album" : "folder";
+        const field = pref.tab === "singers" ? "artist" : pref.tab === "albums" ? "album" : "folder";
         const groups = buildGroups(field);
-        const unitLabel = state.tab === "singers" ? "artis" : state.tab === "albums" ? "album" : "folder";
+        const unitLabel = pref.tab === "singers" ? "artis" : pref.tab === "albums" ? "album" : "folder";
         countEl.textContent = `(${groups.length} ${unitLabel})`;
 
         if (!groups.length) {
-          mainList.innerHTML = renderEmptyScanCard();
-          bindEmptyScanCard();
+          mainList.innerHTML = `<div class="scan-bar-subtle">Auto scan aktif — pilih fail audio untuk mengisi senarai.</div>`;
           return;
         }
 
-        const isRound = state.tab === "singers";
-        const iconChar = state.tab === "singers" ? "👤" : state.tab === "albums" ? "♪" : "📁";
+        const isRound = pref.tab === "singers";
+        const iconChar = pref.tab === "singers" ? "👤" : pref.tab === "albums" ? "♪" : "📁";
 
         mainList.innerHTML = groups
           .map(([name, items]) => {
             const subDetail =
-              state.tab === "folders"
+              pref.tab === "folders"
                 ? `${items.length} lagu · Internal storage/${escapeHtml(name)}`
                 : `${items.length} lagu`;
             return `
@@ -1385,7 +1386,7 @@
         mainList.querySelectorAll("[data-group-val]").forEach((row) => {
           row.addEventListener("click", () => {
             const val = row.dataset.groupVal;
-            const type = state.tab === "singers" ? "singer" : state.tab === "albums" ? "album" : "folder";
+            const type = pref.tab === "singers" ? "singer" : pref.tab === "albums" ? "album" : "folder";
             activeGroupFilter = { type, value: val };
             renderView();
           });
@@ -1393,23 +1394,18 @@
         return;
       }
 
-      const tracks = getFilteredTracks();
-      countEl.textContent = `(${tracks.length})`;
+      const list = getFilteredTracks();
+      countEl.textContent = `(${list.length})`;
 
-      if (!tracks.length) {
-        mainList.innerHTML = renderEmptyScanCard(
-          state.tab === "favourites"
-            ? "Belum ada lagu dalam Favourites. Tekan ikon hati pada lagu untuk menyimpannya."
-            : "Tekan Scan local songs untuk memilih lagu atau folder muzik daripada storan peranti anda."
-        );
-        bindEmptyScanCard();
+      if (!list.length) {
+        mainList.innerHTML = `<div class="scan-bar-subtle">Auto scan aktif — pilih fail audio untuk mengisi senarai.</div>`;
         return;
       }
 
-      mainList.innerHTML = tracks
+      mainList.innerHTML = list
         .map((t) => {
-          const isCurrent = t.id === state.currentId;
-          const isFav = state.favourites.includes(t.id);
+          const isCurrent = t.id === pref.currentId;
+          const isFav = pref.favourites.includes(t.id);
           return `
             <div class="song-row ${isCurrent ? "playing" : ""}" data-track-id="${escapeHtml(t.id)}">
               <div class="song-main">
@@ -1420,7 +1416,7 @@
                 </div>
               </div>
               <div class="song-actions">
-                <button class="row-action-btn ${isFav ? "fav-on" : ""}" data-fav-id="${escapeHtml(t.id)}" type="button" title="Kegemaran">
+                <button class="row-action-btn ${isFav ? "fav-on" : ""}" data-fav-id="${escapeHtml(t.id)}" type="button" title="Favourites">
                   ${isFav ? "♥" : "+≡"}
                 </button>
               </div>
@@ -1432,7 +1428,7 @@
       mainList.querySelectorAll(".song-row .song-main").forEach((el) => {
         el.addEventListener("click", () => {
           const id = el.closest("[data-track-id]").dataset.trackId;
-          playTrackById(id, tracks);
+          playTrackById(id, list);
         });
       });
 
@@ -1444,51 +1440,18 @@
       });
     }
 
-    function renderEmptyScanCard(descText) {
-      return `
-        <div class="scan-card">
-          <div style="font-size:34px; margin-bottom:8px;">♫</div>
-          <div style="font-size:16px; font-weight:800; margin-bottom:6px;">Senarai lagu kosong</div>
-          <div style="font-size:13px; color:var(--text-sub); line-height:1.5; margin-bottom:16px;">
-            ${escapeHtml(descText || "Imbas fail audio daripada storan anda supaya semua lagu muncul di Lyra.")}
-          </div>
-          <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-            <button class="btn-primary" id="emptyScanFilesBtn" type="button">Scan local songs</button>
-            <button class="btn-ghost" id="emptyScanFolderBtn" type="button">Pilih Folder</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function bindEmptyScanCard() {
-      document.getElementById("emptyScanFilesBtn")?.addEventListener("click", triggerScanFiles);
-      document.getElementById("emptyScanFolderBtn")?.addEventListener("click", triggerScanFolder);
-    }
-
-    /* Playback Engine */
-    let activeQueue = [];
-
-    function getTrackUrl(track) {
-      if (!track) return null;
-      if (objectUrls.has(track.id)) return objectUrls.get(track.id);
-      if (track.url) return track.url;
-      return null;
-    }
-
     function playTrackById(id, queueSource = null) {
       const pool = queueSource && queueSource.length ? queueSource : getFilteredTracks();
-      const target = pool.find((t) => t.id === id) || state.tracks.find((t) => t.id === id);
+      const target = pool.find((t) => t.id === id) || tracks.find((t) => t.id === id);
       if (!target) return;
 
-      activeQueue = pool.length ? pool : state.tracks;
-      state.currentId = target.id;
-      persistState();
+      activeQueue = pool.length ? pool : tracks;
+      pref.currentId = target.id;
+      savePref();
 
-      const srcUrl = getTrackUrl(target);
+      const srcUrl = hydrateTrackUrl(target);
       if (!srcUrl) {
-        syncPlayerUI();
-        renderView();
-        showToast("Fail ini perlu diimbas semula dari storan");
+        runAutoScan(false);
         return;
       }
 
@@ -1501,16 +1464,17 @@
     }
 
     function togglePlayPause() {
-      if (!state.currentId && state.tracks.length) {
-        playTrackById(state.tracks[0].id, state.tracks);
+      if (!tracks.length) {
+        runAutoScan(false);
         return;
       }
-      const cur = state.tracks.find((t) => t.id === state.currentId);
-      if (!cur) return;
+      const cur = tracks.find((t) => t.id === pref.currentId) || tracks[0];
+      pref.currentId = cur.id;
+      savePref();
 
-      const srcUrl = getTrackUrl(cur);
+      const srcUrl = hydrateTrackUrl(cur);
       if (!srcUrl) {
-        showToast("Tekan Scan local songs untuk memuatkan audio");
+        runAutoScan(false);
         return;
       }
 
@@ -1524,47 +1488,48 @@
         audio.pause();
       }
       syncPlayerUI();
+      renderView();
     }
 
     function playNext(step = 1) {
       const pool = activeQueue.length ? activeQueue : getFilteredTracks();
       if (!pool.length) return;
 
-      if (state.shuffle) {
+      if (pref.shuffle) {
         const randIdx = Math.floor(Math.random() * pool.length);
         playTrackById(pool[randIdx].id, pool);
         return;
       }
 
-      const idx = pool.findIndex((t) => t.id === state.currentId);
+      const idx = pool.findIndex((t) => t.id === pref.currentId);
       const nextIdx = idx < 0 ? 0 : (idx + step + pool.length) % pool.length;
       playTrackById(pool[nextIdx].id, pool);
     }
 
     function toggleFavourite(id) {
       if (!id) return;
-      const pos = state.favourites.indexOf(id);
+      const pos = pref.favourites.indexOf(id);
       if (pos >= 0) {
-        state.favourites.splice(pos, 1);
-        showToast("Dibuang dari Favourites");
+        pref.favourites.splice(pos, 1);
+        showToast("Dihapus dari Favourites");
       } else {
-        state.favourites.unshift(id);
-        showToast("Ditambah ke Favourites");
+        pref.favourites.unshift(id);
+        showToast("Ditambahkan ke Favourites");
       }
-      persistState();
+      savePref();
       syncPlayerUI();
       renderView();
     }
 
     function syncPlayerUI() {
-      const cur = state.tracks.find((t) => t.id === state.currentId);
+      const cur = tracks.find((t) => t.id === pref.currentId);
       const isPlaying = !audio.paused && Boolean(cur);
-      const isFav = cur ? state.favourites.includes(cur.id) : false;
+      const isFav = cur ? pref.favourites.includes(cur.id) : false;
 
       document.getElementById("miniTitle").textContent = cur ? cur.title : "Tiada lagu dipilih";
       document.getElementById("miniArtist").textContent = cur
         ? `${cur.artist} · ${cur.folder}`
-        : "Imbas lagu dari storan untuk bermula";
+        : "Auto scan siap digunakan";
       document.getElementById("miniPlayBtn").textContent = isPlaying ? "❚❚" : "▶";
       document.getElementById("miniFavBtn").textContent = isFav ? "♥" : "♡";
 
@@ -1574,7 +1539,7 @@
         : "Artis tidak diketahui";
       document.getElementById("fullPlayBtn").textContent = isPlaying ? "❚❚" : "▶";
       document.getElementById("fullFavBtn").textContent = isFav ? "♥ Kegemaran" : "♡ Kegemaran";
-      document.getElementById("shuffleToggleBtn").textContent = `Rawak: ${state.shuffle ? "Aktif" : "Tutup"}`;
+      document.getElementById("shuffleToggleBtn").textContent = `Rawak: ${pref.shuffle ? "Aktif" : "Tutup"}`;
     }
 
     function fmtSec(sec) {
@@ -1606,40 +1571,39 @@
     document.getElementById("playAllBtn").addEventListener("click", () => {
       const list = getFilteredTracks();
       if (!list.length) {
-        triggerScanFiles();
+        runAutoScan(false);
         return;
       }
       playTrackById(list[0].id, list);
     });
 
     document.getElementById("sortCycleBtn").addEventListener("click", () => {
-      state.sortAsc = !state.sortAsc;
-      persistState();
+      pref.sortAsc = !pref.sortAsc;
+      savePref();
       renderView();
-      showToast(state.sortAsc ? "Susunan A → Z" : "Susunan Z → A");
+      showToast(pref.sortAsc ? "Susunan A → Z" : "Susunan Z → A");
     });
 
     document.getElementById("miniPlayBtn").addEventListener("click", togglePlayPause);
     document.getElementById("miniNextBtn").addEventListener("click", () => playNext(1));
-    document.getElementById("miniFavBtn").addEventListener("click", () => toggleFavourite(state.currentId));
+    document.getElementById("miniFavBtn").addEventListener("click", () => toggleFavourite(pref.currentId));
 
     document.getElementById("fullPlayBtn").addEventListener("click", togglePlayPause);
     document.getElementById("nextTrackBtn").addEventListener("click", () => playNext(1));
     document.getElementById("prevTrackBtn").addEventListener("click", () => playNext(-1));
-    document.getElementById("fullFavBtn").addEventListener("click", () => toggleFavourite(state.currentId));
+    document.getElementById("fullFavBtn").addEventListener("click", () => toggleFavourite(pref.currentId));
     document.getElementById("shuffleToggleBtn").addEventListener("click", () => {
-      state.shuffle = !state.shuffle;
-      persistState();
+      pref.shuffle = !pref.shuffle;
+      savePref();
       syncPlayerUI();
-      showToast(state.shuffle ? "Main rawak aktif" : "Main rawak ditutup");
+      showToast(pref.shuffle ? "Main rawak aktif" : "Main rawak ditutup");
     });
 
-    /* Tabs & Search */
     document.querySelectorAll("#catTabs .cat-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        state.tab = tab.dataset.tab;
+        pref.tab = tab.dataset.tab;
         activeGroupFilter = null;
-        persistState();
+        savePref();
         document.querySelectorAll("#catTabs .cat-tab").forEach((t) => {
           t.classList.toggle("active", t === tab);
         });
@@ -1660,7 +1624,6 @@
 
     document.getElementById("searchInput").addEventListener("input", renderView);
 
-    /* Dropdown Menu & Modals */
     const dropdown = document.getElementById("dropdownMenu");
     const menuBackdrop = document.getElementById("menuBackdrop");
 
@@ -1707,57 +1670,67 @@
 
     document.querySelectorAll("#accentSwatches .swatch-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.accent = btn.dataset.color;
-        state.accent2 = btn.dataset.color2;
-        persistState();
+        pref.accent = btn.dataset.color;
+        pref.accent2 = btn.dataset.color2;
+        savePref();
         applyVisualSettings();
       });
     });
 
     document.getElementById("customAccentPicker").addEventListener("input", (e) => {
-      state.accent = e.target.value;
-      state.accent2 = e.target.value;
-      persistState();
+      pref.accent = e.target.value;
+      pref.accent2 = e.target.value;
+      savePref();
       applyVisualSettings();
     });
 
     document.querySelectorAll("[data-theme]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.themeMode = btn.dataset.theme;
-        persistState();
+        pref.themeMode = btn.dataset.theme;
+        savePref();
         applyVisualSettings();
       });
     });
 
     document.querySelectorAll("[data-liquid]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.liquid = btn.dataset.liquid;
-        persistState();
+        pref.liquid = btn.dataset.liquid;
+        savePref();
         applyVisualSettings();
       });
     });
 
-    document.getElementById("clearLibraryBtn").addEventListener("click", () => {
+    document.getElementById("clearLibraryBtn").addEventListener("click", async () => {
       audio.pause();
       audio.src = "";
-      state.tracks = [];
-      state.currentId = null;
-      state.favourites = [];
+      tracks = [];
+      pref.currentId = null;
+      pref.favourites = [];
       activeGroupFilter = null;
-      persistState();
+      savePref();
+      await clearTracksInDb();
       closeSettings();
       renderView();
       syncPlayerUI();
-      showToast("Senarai lagu dikosongkan");
+      showToast("Senarai dikosongkan");
     });
 
-    /* Boot */
-    applyVisualSettings();
-    document.querySelectorAll("#catTabs .cat-tab").forEach((t) => {
-      t.classList.toggle("active", t.dataset.tab === state.tab);
-    });
-    renderView();
-    syncPlayerUI();
+    async function bootLyra() {
+      applyVisualSettings();
+      document.querySelectorAll("#catTabs .cat-tab").forEach((t) => {
+        t.classList.toggle("active", t.dataset.tab === pref.tab);
+      });
+
+      tracks = await loadTracksFromDb();
+      renderView();
+      syncPlayerUI();
+
+      if (!tracks.length) {
+        setTimeout(() => runAutoScan(false), 350);
+      }
+    }
+
+    bootLyra();
   </script>
 </body>
 </html>
