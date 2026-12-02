@@ -935,7 +935,6 @@
       box-shadow: inset 0 1px 0 var(--shine-top), 0 10px 26px var(--accent-glow);
     }
 
-    /* PREMIUM SETTING STYLES */
     .setting-hero-card {
       position: relative;
       border-radius: 24px;
@@ -1343,7 +1342,6 @@
           <button class="icon-btn" id="closeSettingsSheet" type="button">✕</button>
         </div>
 
-        <!-- LIVE PREVIEW & LIBRARY STATS CARD -->
         <div class="setting-hero-card">
           <div class="hero-top">
             <div>
@@ -1372,7 +1370,6 @@
           </div>
         </div>
 
-        <!-- 12 PREMIUM ACCENT COLORS + CUSTOM -->
         <div class="setting-group">
           <div class="setting-head">
             <div class="setting-label">✦ Warna Aksen Liquid Glass</div>
@@ -1397,7 +1394,6 @@
           </div>
         </div>
 
-        <!-- GLASS SURFACE & TINT -->
         <div class="setting-group">
           <div class="setting-head">
             <div class="setting-label">◈ Mod &amp; Corak Permukaan Kaca</div>
@@ -1414,7 +1410,6 @@
           </div>
         </div>
 
-        <!-- LIQUID BLUR INTENSITY & LIST DENSITY -->
         <div class="setting-group">
           <div class="setting-head">
             <div class="setting-label">❖ Intensiti Liquid Glass &amp; Paparan</div>
@@ -1432,7 +1427,6 @@
           </div>
         </div>
 
-        <!-- AUDIO & PLAYBACK CONTROLS -->
         <div class="setting-group">
           <div class="setting-head">
             <div class="setting-label">♫ Kawalan Audio &amp; Pemasa Tidur</div>
@@ -1463,7 +1457,6 @@
           </div>
         </div>
 
-        <!-- VISUAL PREFERENCES TOGGLES -->
         <div class="setting-group">
           <div class="setting-head">
             <div class="setting-label">⚙ Keutamaan Antara Muka</div>
@@ -1486,7 +1479,6 @@
           </div>
         </div>
 
-        <!-- STORAGE & LIBRARY ACTIONS -->
         <div class="setting-group">
           <div class="setting-head">
             <div class="setting-label">▣ Imbasan &amp; Pengurusan Storan</div>
@@ -1509,7 +1501,7 @@
   </div>
 
   <script>
-    const PREF_KEY = "lyra_pref_v7";
+    const PREF_KEY = "lyra_pref_v6";
     const IDB_NAME = "LyraAudioStoreV1";
     const IDB_STORE = "tracks";
     const TAB_ORDER = ["songs", "singers", "albums", "folders", "favourites"];
@@ -1520,15 +1512,15 @@
       tab: "songs",
       sortAsc: true,
       shuffle: false,
-      repeatMode: "all", // off | all | one
+      repeatMode: "all",
       playbackRate: 1,
       accent: "#0ea5e9",
       accent2: "#38bdf8",
       accentName: "Sky Cyan",
-      themeMode: "light", // light | dark | auto
-      glassTint: "crystal", // crystal | aurora | frost
-      liquid: "high", // low | mid | high | ultra
-      density: "normal", // compact | normal | large
+      themeMode: "light",
+      glassTint: "crystal",
+      liquid: "high",
+      density: "normal",
       showEq: true,
       autoScanEmpty: true,
       favourites: [],
