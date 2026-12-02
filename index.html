@@ -1491,7 +1491,7 @@
         </div>
 
         <div style="text-align:center; font-size:11px; color:var(--text-sub); padding-top:4px;">
-          Lyra Music Player · Crystal Liquid Glass Edition v2.5
+          Lyra Music Player · Crystal Liquid Glass Edition v2.7
         </div>
       </div>
     </div>
@@ -1744,50 +1744,15 @@
       showToast(`Pemasa tidur aktif (${minutes} minit)`);
     }
 
-    function cleanDisplayTitle(raw) {
-      return String(raw || "")
-        .replace(/^\.+/, "")
-        .replace(/\b(lirik\s*lagu|official\s*lyric\s*video|lyric\s*video|lyrics|lvrics|official\s*audio|audio\s*resmi|slowed\s*reverb|slowed|sped\s*up)\b/gi, "")
-        .replace(/\(\s*\)|\[\s*\]|【\s*】/g, "")
-        .replace(/\s{2,}/g, " ")
-        .trim();
-    }
-
-    function parseMetaFromName(rawName, folderName = "Music") {
-      const folder = folderName || "Music";
+    function parseMetaFromName(rawName, folderName = "Download") {
+      const folder = folderName || "Download";
       const base = String(rawName || "")
         .replace(/\.[^/.]+$/, "")
-        .replace(/_/g, " ")
         .trim();
 
-      let title = cleanDisplayTitle(base) || "Lagu tanpa tajuk";
-      let artist = "Unknown artist";
-
-      if (base.includes(" - ")) {
-        const idx = base.indexOf(" - ");
-        const left = base.slice(0, idx).trim();
-        const right = base.slice(idx + 3).trim();
-        const leftClean = cleanDisplayTitle(left);
-        const rightClean = cleanDisplayTitle(right);
-
-        if (leftClean && rightClean) {
-          const rightLooksLikeArtist =
-            /\b(lirik|lyric|lvric|lagu|version|remix|bootleg|slowed|sad\s*piano|1\s*jam)\b/i.test(left) &&
-            !/\b(lirik|lyric|lvric|lagu|version|remix|bootleg|slowed)\b/i.test(right);
-
-          if (rightLooksLikeArtist) {
-            title = leftClean;
-            artist = rightClean;
-          } else {
-            title = rightClean;
-            artist = leftClean;
-          }
-        }
-      }
-
       return {
-        title: title || "Lagu tanpa tajuk",
-        artist: artist || "Unknown artist",
+        title: base || "Lagu tanpa tajuk",
+        artist: "Unknown artist",
         album: folder,
         folder
       };
@@ -1796,7 +1761,7 @@
     function parseFileMeta(file) {
       const relPath = file.webkitRelativePath || file.name;
       const parts = relPath.split("/").filter(Boolean);
-      const folder = parts.length > 1 ? parts[parts.length - 2] : "Music";
+      const folder = parts.length > 1 ? parts[parts.length - 2] : "Download";
       const meta = parseMetaFromName(file.name, folder);
 
       return {
@@ -1813,7 +1778,7 @@
       for (const item of list) {
         if (!item) continue;
         const sourceName = item.rawFileName || (item.id ? item.id.split("__")[0] : item.title);
-        const folder = item.folder || item.album || "Music";
+        const folder = item.folder || item.album || "Download";
         const parsed = parseMetaFromName(sourceName, folder);
         if (
           item.title !== parsed.title ||
@@ -1982,7 +1947,7 @@
             <span class="eq-bars"><i></i><i></i><i></i></span>
             <div class="song-text">
               <div class="song-title">${escapeHtml(t.title)}</div>
-              <div class="song-meta">${escapeHtml(t.artist)} - ${escapeHtml(t.folder)}</div>
+              <div class="song-meta">${escapeHtml(t.artist)}-${escapeHtml(t.folder)}</div>
             </div>
           </div>
           <div class="song-actions">
