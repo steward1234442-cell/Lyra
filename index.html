@@ -3,55 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#070a12" />
+  <meta name="theme-color" content="#f5f7ff" />
   <title>Lyra</title>
   <style>
     :root {
-      --accent: #f43f5e;
-      --accent-2: #fb7185;
-      --accent-soft: rgba(244, 63, 94, 0.16);
-      --accent-glow: rgba(244, 63, 94, 0.36);
+      --accent: #0ea5e9;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(14, 165, 233, 0.16);
+      --accent-glow: rgba(14, 165, 233, 0.38);
 
-      --bg-base: #f5f6fa;
-      --bg-orb-1: rgba(244, 63, 94, 0.15);
-      --bg-orb-2: rgba(99, 102, 241, 0.13);
-      --bg-orb-3: rgba(14, 165, 233, 0.11);
+      --bg-base: #f4f7ff;
+      --bg-orb-1: rgba(14, 165, 233, 0.20);
+      --bg-orb-2: rgba(168, 85, 247, 0.15);
+      --bg-orb-3: rgba(244, 63, 94, 0.14);
 
-      --glass-surface: rgba(255, 255, 255, 0.68);
-      --glass-elevated: rgba(255, 255, 255, 0.84);
-      --glass-chip: rgba(255, 255, 255, 0.58);
-      --glass-sheet: rgba(250, 251, 255, 0.96);
+      --glass-surface: rgba(255, 255, 255, 0.74);
+      --glass-elevated: rgba(255, 255, 255, 0.88);
+      --glass-chip: rgba(255, 255, 255, 0.66);
+      --glass-sheet: rgba(252, 253, 255, 0.96);
 
-      --border-glass: rgba(15, 23, 42, 0.09);
-      --shine-top: rgba(255, 255, 255, 0.95);
-      --shine-corner: rgba(255, 255, 255, 0.72);
+      --border-glass: rgba(15, 23, 42, 0.08);
+      --shine-top: rgba(255, 255, 255, 0.98);
+      --shine-corner: rgba(255, 255, 255, 0.82);
 
-      --text-main: #111827;
-      --text-sub: #6b7280;
-      --text-muted: #9ca3af;
-      --hairline: rgba(17, 24, 39, 0.08);
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #94a3b8;
+      --hairline: rgba(15, 23, 42, 0.07);
 
-      --blur-main: blur(24px) saturate(165%);
-      --blur-sub: blur(14px) saturate(150%);
+      --blur-main: blur(26px) saturate(175%);
+      --blur-sub: blur(15px) saturate(160%);
       --radius-pill: 999px;
       --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       --font-num: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --row-scale: 1;
+    }
+
+    body.glass-tint-aurora {
+      --bg-base: #f2f8ff;
+      --bg-orb-1: rgba(56, 189, 248, 0.28);
+      --bg-orb-2: rgba(232, 121, 249, 0.22);
+      --bg-orb-3: rgba(52, 211, 153, 0.20);
+      --glass-surface: rgba(255, 255, 255, 0.72);
+      --glass-elevated: rgba(255, 255, 255, 0.86);
+      --glass-sheet: rgba(248, 252, 255, 0.95);
+    }
+
+    body.glass-tint-frost {
+      --bg-base: #f8fafc;
+      --bg-orb-1: rgba(148, 163, 184, 0.16);
+      --bg-orb-2: rgba(226, 232, 240, 0.30);
+      --bg-orb-3: rgba(14, 165, 233, 0.12);
+      --glass-surface: rgba(255, 255, 255, 0.84);
+      --glass-elevated: rgba(255, 255, 255, 0.94);
+      --glass-sheet: rgba(255, 255, 255, 0.98);
     }
 
     body.theme-glass-dark {
-      --bg-base: #070a12;
-      --bg-orb-1: rgba(244, 63, 94, 0.25);
-      --bg-orb-2: rgba(56, 189, 248, 0.18);
-      --bg-orb-3: rgba(168, 85, 247, 0.17);
+      --bg-base: #070b14;
+      --bg-orb-1: rgba(56, 189, 248, 0.25);
+      --bg-orb-2: rgba(168, 85, 247, 0.20);
+      --bg-orb-3: rgba(244, 63, 94, 0.18);
 
-      --glass-surface: rgba(16, 22, 36, 0.68);
-      --glass-elevated: rgba(24, 33, 52, 0.80);
-      --glass-chip: rgba(255, 255, 255, 0.075);
-      --glass-sheet: rgba(11, 16, 28, 0.97);
+      --glass-surface: rgba(16, 23, 38, 0.72);
+      --glass-elevated: rgba(24, 34, 54, 0.84);
+      --glass-chip: rgba(255, 255, 255, 0.08);
+      --glass-sheet: rgba(12, 18, 32, 0.97);
 
-      --border-glass: rgba(255, 255, 255, 0.13);
-      --shine-top: rgba(255, 255, 255, 0.36);
-      --shine-corner: rgba(255, 255, 255, 0.24);
+      --border-glass: rgba(255, 255, 255, 0.14);
+      --shine-top: rgba(255, 255, 255, 0.38);
+      --shine-corner: rgba(255, 255, 255, 0.25);
 
       --text-main: #f8fafc;
       --text-sub: #94a3b8;
@@ -59,19 +80,24 @@
       --hairline: rgba(255, 255, 255, 0.09);
     }
 
+    body.liquid-ultra {
+      --blur-main: blur(34px) saturate(190%);
+      --blur-sub: blur(20px) saturate(175%);
+    }
+
     body.liquid-high {
-      --blur-main: blur(30px) saturate(175%);
-      --blur-sub: blur(18px) saturate(160%);
+      --blur-main: blur(26px) saturate(175%);
+      --blur-sub: blur(15px) saturate(160%);
     }
 
     body.liquid-mid {
-      --blur-main: blur(16px) saturate(135%);
-      --blur-sub: blur(10px) saturate(125%);
+      --blur-main: blur(15px) saturate(135%);
+      --blur-sub: blur(9px) saturate(125%);
     }
 
     body.liquid-low {
-      --blur-main: blur(7px) saturate(108%);
-      --blur-sub: blur(4px) saturate(102%);
+      --blur-main: blur(7px) saturate(110%);
+      --blur-sub: blur(4px) saturate(105%);
     }
 
     .liquid-line {
@@ -124,7 +150,7 @@
       top: 0;
       z-index: 20;
       padding: 16px 18px 8px;
-      background: linear-gradient(180deg, var(--glass-surface), rgba(255, 255, 255, 0.04));
+      background: linear-gradient(180deg, var(--glass-surface), rgba(255, 255, 255, 0.08));
       backdrop-filter: var(--blur-main);
       -webkit-backdrop-filter: var(--blur-main);
       border-bottom: 1px solid var(--border-glass);
@@ -176,7 +202,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: inset 1px 1px 1px var(--shine-corner), 0 5px 14px rgba(0, 0, 0, 0.08);
+      box-shadow: inset 1px 1px 1px var(--shine-corner), 0 6px 16px rgba(15, 23, 42, 0.07);
       transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -389,7 +415,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 12px;
+      padding: calc(11px * var(--row-scale)) 12px;
       border-radius: 18px;
       border: 1px solid transparent;
       content-visibility: auto;
@@ -407,7 +433,7 @@
       border-color: var(--border-glass);
       border-top-color: var(--shine-top);
       border-left-color: var(--shine-corner);
-      box-shadow: inset 1px 1px 1px var(--shine-corner), 0 8px 22px rgba(0, 0, 0, 0.08);
+      box-shadow: inset 1px 1px 1px var(--shine-corner), 0 8px 22px rgba(15, 23, 42, 0.08);
     }
 
     .song-main {
@@ -440,7 +466,8 @@
     .eq-bars i:nth-child(2) { height: 100%; animation-delay: 0.2s; }
     .eq-bars i:nth-child(3) { height: 45%; animation-delay: 0.4s; }
 
-    .song-row:not(.playing) .eq-bars {
+    .song-row:not(.playing) .eq-bars,
+    body.hide-eq .song-row .eq-bars {
       display: none;
     }
 
@@ -455,7 +482,7 @@
     }
 
     .song-title {
-      font-size: 15px;
+      font-size: calc(15px * var(--row-scale));
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
@@ -532,7 +559,7 @@
       font-size: 20px;
       font-weight: 700;
       flex-shrink: 0;
-      box-shadow: inset 1px 1px 1px var(--shine-corner), 0 6px 14px rgba(0, 0, 0, 0.07);
+      box-shadow: inset 1px 1px 1px var(--shine-corner), 0 6px 14px rgba(15, 23, 42, 0.07);
     }
 
     .group-thumb.round {
@@ -575,7 +602,7 @@
     .btn-primary {
       border: 1px solid var(--shine-corner);
       border-radius: var(--radius-pill);
-      padding: 12px 20px;
+      padding: 11px 18px;
       background:
         radial-gradient(circle at 20% 20%, var(--shine-corner), transparent 60%),
         linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -591,7 +618,7 @@
       border-top-color: var(--shine-top);
       border-left-color: var(--shine-corner);
       border-radius: var(--radius-pill);
-      padding: 11px 16px;
+      padding: 10px 15px;
       background:
         radial-gradient(circle at 15% 15%, var(--shine-corner), transparent 60%),
         var(--glass-elevated);
@@ -623,7 +650,7 @@
       border-left-color: var(--shine-corner);
       box-shadow:
         inset 1px 1px 1px var(--shine-corner),
-        0 14px 34px rgba(0, 0, 0, 0.2);
+        0 14px 34px rgba(15, 23, 42, 0.16);
     }
 
     .mini-top {
@@ -763,7 +790,7 @@
       border: 1px solid var(--border-glass);
       border-top-color: var(--shine-top);
       border-left-color: var(--shine-corner);
-      box-shadow: inset 1px 1px 1px var(--shine-corner), 0 18px 40px rgba(0, 0, 0, 0.24);
+      box-shadow: inset 1px 1px 1px var(--shine-corner), 0 18px 40px rgba(15, 23, 42, 0.22);
       z-index: 45;
       display: none;
     }
@@ -797,7 +824,7 @@
     .sheet-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 14, 0.56);
+      background: rgba(15, 23, 42, 0.45);
       backdrop-filter: var(--blur-sub);
       -webkit-backdrop-filter: var(--blur-sub);
       z-index: 50;
@@ -821,19 +848,19 @@
       max-width: 520px;
       max-height: 92dvh;
       overflow-y: auto;
-      border-top-left-radius: 30px;
-      border-top-right-radius: 30px;
-      padding: 18px 18px 34px;
+      border-top-left-radius: 32px;
+      border-top-right-radius: 32px;
+      padding: 18px 18px 36px;
       background:
-        radial-gradient(circle at 0% 0%, var(--shine-corner), transparent 42%),
-        radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 42%),
+        radial-gradient(circle at 0% 0%, var(--shine-top), transparent 46%),
+        radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 46%),
         var(--glass-sheet);
       backdrop-filter: var(--blur-main);
       -webkit-backdrop-filter: var(--blur-main);
-      border-top: 1px solid var(--shine-top);
+      border-top: 1.5px solid var(--shine-top);
       border-left: 1px solid var(--shine-corner);
       border-right: 1px solid var(--shine-corner);
-      box-shadow: inset 1px 1px 1px var(--shine-corner), 0 -18px 44px rgba(0, 0, 0, 0.32);
+      box-shadow: inset 0 2px 3px var(--shine-top), 0 -18px 46px rgba(15, 23, 42, 0.25);
       animation: sheetSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -843,7 +870,7 @@
     }
 
     .sheet-handle {
-      width: 44px;
+      width: 46px;
       height: 4px;
       border-radius: var(--radius-pill);
       background: linear-gradient(90deg, transparent, var(--shine-corner), var(--text-muted), var(--shine-corner), transparent);
@@ -908,73 +935,259 @@
       box-shadow: inset 0 1px 0 var(--shine-top), 0 10px 26px var(--accent-glow);
     }
 
+    /* PREMIUM SETTING STYLES */
+    .setting-hero-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, var(--shine-top), transparent 52%),
+        radial-gradient(circle at 92% 90%, var(--accent-glow), transparent 58%),
+        linear-gradient(135deg, var(--accent-soft), var(--glass-elevated));
+      border: 1px solid var(--border-glass);
+      border-top-color: var(--shine-top);
+      border-left-color: var(--shine-corner);
+      box-shadow: inset 1px 1px 2px var(--shine-top), 0 12px 28px var(--accent-soft);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--glass-elevated);
+      border: 1px solid var(--shine-corner);
+      box-shadow: inset 0 1px 0 var(--shine-top);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .stat-pill {
+      text-align: center;
+      padding: 9px 6px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 20% 15%, var(--shine-top), transparent 65%),
+        var(--glass-elevated);
+      border: 1px solid var(--border-glass);
+      border-top-color: var(--shine-top);
+      box-shadow: inset 0 1px 0 var(--shine-top);
+    }
+
+    .stat-num {
+      font-size: 15px;
+      font-weight: 800;
+      font-family: var(--font-num);
+      color: var(--accent);
+    }
+
+    .stat-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
     .setting-group {
-      border-radius: 22px;
-      padding: 14px;
+      border-radius: 24px;
+      padding: 15px;
       margin-bottom: 14px;
       background:
-        radial-gradient(circle at 0% 0%, var(--shine-corner), transparent 46%),
-        radial-gradient(circle at 100% 100%, var(--accent-soft), transparent 50%),
+        radial-gradient(circle at 0% 0%, var(--shine-top), transparent 48%),
+        radial-gradient(circle at 100% 100%, var(--accent-soft), transparent 52%),
         var(--glass-chip);
       border: 1px solid var(--border-glass);
       border-top-color: var(--shine-top);
       border-left-color: var(--shine-corner);
-      box-shadow: inset 1px 1px 1px var(--shine-corner);
+      box-shadow: inset 1px 1px 1px var(--shine-top), 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .setting-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 11px;
     }
 
     .setting-label {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--accent);
-      margin-bottom: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .swatch-row {
+      letter-spacing: 0.6px;
       display: flex;
       align-items: center;
+      gap: 6px;
+    }
+
+    .setting-hint {
+      font-size: 11px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
       gap: 10px;
-      flex-wrap: wrap;
+      align-items: center;
     }
 
     .swatch-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
-      border: 2px solid transparent;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 42px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.75);
       cursor: pointer;
-      box-shadow: inset 0 1px 0 var(--shine-corner), 0 4px 12px rgba(0, 0, 0, 0.16);
-      transition: transform 0.15s ease;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.7), 0 5px 12px rgba(15, 23, 42, 0.14);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
     }
 
     .swatch-btn.active {
       border-color: var(--text-main);
       transform: scale(1.12);
+      box-shadow: 0 0 0 3px var(--accent-soft), 0 6px 14px rgba(15, 23, 42, 0.2);
+    }
+
+    .custom-color-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 42px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--shine-top);
+      background: conic-gradient(#f43f5e, #f59e0b, #10b981, #0ea5e9, #8b5cf6, #ec4899, #f43f5e);
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    .custom-color-wrap input[type="color"] {
+      position: absolute;
+      inset: -6px;
+      width: 140%;
+      height: 140%;
+      opacity: 0;
+      cursor: pointer;
     }
 
     .seg-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 7px;
+    }
+
+    .seg-row.four {
+      grid-template-columns: repeat(4, 1fr);
     }
 
     .seg-opt {
-      padding: 9px 8px;
+      padding: 10px 7px;
       border-radius: 14px;
       border: 1px solid var(--border-glass);
       border-top-color: var(--shine-top);
-      background: var(--glass-elevated);
+      background:
+        radial-gradient(circle at 20% 15%, var(--shine-top), transparent 70%),
+        var(--glass-elevated);
       color: var(--text-main);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      box-shadow: inset 0 1px 0 var(--shine-top);
+      transition: transform 0.14s ease, background 0.18s ease;
+    }
+
+    .seg-opt:active {
+      transform: scale(0.95);
     }
 
     .seg-opt.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.45), transparent 60%),
+        linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #ffffff;
       border-color: var(--shine-corner);
+      box-shadow: inset 0 1px 0 var(--shine-top), 0 6px 16px var(--accent-glow);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 4px;
+    }
+
+    .toggle-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .toggle-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .glass-switch {
+      width: 48px;
+      height: 28px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-glass);
+      border-top-color: var(--shine-top);
+      background: var(--glass-elevated);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .glass-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-switch.on {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .glass-switch.on::after {
+      transform: translateX(20px);
     }
 
     .toast-pill {
@@ -985,7 +1198,7 @@
       padding: 9px 16px;
       border-radius: var(--radius-pill);
       background:
-        radial-gradient(circle at 15% 15%, var(--shine-corner), transparent 60%),
+        radial-gradient(circle at 15% 15%, var(--shine-top), transparent 60%),
         var(--glass-sheet);
       backdrop-filter: var(--blur-main);
       -webkit-backdrop-filter: var(--blur-main);
@@ -999,7 +1212,7 @@
       pointer-events: none;
       transition: all 0.2s ease;
       z-index: 70;
-      box-shadow: inset 1px 1px 1px var(--shine-corner), 0 10px 24px rgba(0, 0, 0, 0.16);
+      box-shadow: inset 1px 1px 1px var(--shine-top), 0 10px 24px rgba(15, 23, 42, 0.16);
     }
 
     .toast-pill.show {
@@ -1113,7 +1326,8 @@
 
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
           <button class="btn-ghost" id="shuffleToggleBtn" type="button">Rawak: Tutup</button>
-          <button class="btn-ghost" id="fullFavBtn" type="button">♡ Kegemaran</button>
+          <button class="btn-ghost" id="repeatToggleBtn" type="button">Ulang: Semua</button>
+          <button class="btn-ghost" id="fullFavBtn" type="button">♡</button>
         </div>
       </div>
     </div>
@@ -1122,47 +1336,170 @@
       <div class="sheet-panel">
         <div class="sheet-handle"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <h2 style="margin:0; font-size:19px; font-weight:800;">Setting Lyra</h2>
+          <div>
+            <h2 style="margin:0; font-size:21px; font-weight:800;">Setting Lyra</h2>
+            <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">Liquid Glass Studio &amp; Kawalan Audio</div>
+          </div>
           <button class="icon-btn" id="closeSettingsSheet" type="button">✕</button>
         </div>
 
-        <div class="setting-group">
-          <div class="setting-label">Warna Aksen</div>
-          <div class="swatch-row" id="accentSwatches">
-            <button class="swatch-btn active" data-color="#f43f5e" data-color2="#fb7185" style="background:#f43f5e;" title="Coral Rose"></button>
-            <button class="swatch-btn" data-color="#0ea5e9" data-color2="#38bdf8" style="background:#0ea5e9;" title="Sky Cyan"></button>
-            <button class="swatch-btn" data-color="#8b5cf6" data-color2="#a78bfa" style="background:#8b5cf6;" title="Iris Violet"></button>
-            <button class="swatch-btn" data-color="#10b981" data-color2="#34d399" style="background:#10b981;" title="Emerald Mint"></button>
-            <button class="swatch-btn" data-color="#f59e0b" data-color2="#fbbf24" style="background:#f59e0b;" title="Amber Gold"></button>
-            <input type="color" id="customAccentPicker" value="#f43f5e" style="width:36px; height:36px; border:none; background:transparent; cursor:pointer;" title="Warna Kustom" />
+        <!-- LIVE PREVIEW & LIBRARY STATS CARD -->
+        <div class="setting-hero-card">
+          <div class="hero-top">
+            <div>
+              <div style="font-size:15px; font-weight:800;">Lyra Crystal Glass</div>
+              <div style="font-size:12px; color:var(--text-sub); margin-top:2px;" id="activeThemeSummary">Sky Cyan · Ceruk Kaca · Tinggi</div>
+            </div>
+            <span class="hero-badge">✦ PRO UI</span>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <div class="stat-num" id="statSongs">0</div>
+              <div class="stat-lbl">Lagu</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-num" id="statArtists">0</div>
+              <div class="stat-lbl">Artis</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-num" id="statAlbums">0</div>
+              <div class="stat-lbl">Album</div>
+            </div>
+            <div class="stat-pill">
+              <div class="stat-num" id="statFavs">0</div>
+              <div class="stat-lbl">Kegemaran</div>
+            </div>
           </div>
         </div>
 
+        <!-- 12 PREMIUM ACCENT COLORS + CUSTOM -->
         <div class="setting-group">
-          <div class="setting-label">Mod Permukaan Kaca</div>
-          <div class="seg-row">
+          <div class="setting-head">
+            <div class="setting-label">✦ Warna Aksen Liquid Glass</div>
+            <span class="setting-hint" id="accentNameHint">Sky Cyan</span>
+          </div>
+          <div class="swatch-grid" id="accentSwatches">
+            <button class="swatch-btn active" data-name="Sky Cyan" data-color="#0ea5e9" data-color2="#38bdf8" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8);" title="Sky Cyan"></button>
+            <button class="swatch-btn" data-name="Coral Rose" data-color="#f43f5e" data-color2="#fb7185" style="background:linear-gradient(135deg,#f43f5e,#fb7185);" title="Coral Rose"></button>
+            <button class="swatch-btn" data-name="Iris Violet" data-color="#8b5cf6" data-color2="#a78bfa" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa);" title="Iris Violet"></button>
+            <button class="swatch-btn" data-name="Emerald Mint" data-color="#10b981" data-color2="#34d399" style="background:linear-gradient(135deg,#10b981,#34d399);" title="Emerald Mint"></button>
+            <button class="swatch-btn" data-name="Amber Gold" data-color="#f59e0b" data-color2="#fbbf24" style="background:linear-gradient(135deg,#f59e0b,#fbbf24);" title="Amber Gold"></button>
+            <button class="swatch-btn" data-name="Sakura Pink" data-color="#ec4899" data-color2="#f472b6" style="background:linear-gradient(135deg,#ec4899,#f472b6);" title="Sakura Pink"></button>
+            <button class="swatch-btn" data-name="Ocean Cobalt" data-color="#2563eb" data-color2="#60a5fa" style="background:linear-gradient(135deg,#2563eb,#60a5fa);" title="Ocean Cobalt"></button>
+            <button class="swatch-btn" data-name="Sunset Coral" data-color="#f97316" data-color2="#fb923c" style="background:linear-gradient(135deg,#f97316,#fb923c);" title="Sunset Coral"></button>
+            <button class="swatch-btn" data-name="Royal Indigo" data-color="#6366f1" data-color2="#818cf8" style="background:linear-gradient(135deg,#6366f1,#818cf8);" title="Royal Indigo"></button>
+            <button class="swatch-btn" data-name="Aqua Lagoon" data-color="#06b6d4" data-color2="#22d3ee" style="background:linear-gradient(135deg,#06b6d4,#22d3ee);" title="Aqua Lagoon"></button>
+            <button class="swatch-btn" data-name="Lime Neon" data-color="#65a30d" data-color2="#84cc16" style="background:linear-gradient(135deg,#65a30d,#84cc16);" title="Lime Neon"></button>
+            <label class="custom-color-wrap" title="Pilih Warna Bebas">
+              +
+              <input type="color" id="customAccentPicker" value="#0ea5e9" />
+            </label>
+          </div>
+        </div>
+
+        <!-- GLASS SURFACE & TINT -->
+        <div class="setting-group">
+          <div class="setting-head">
+            <div class="setting-label">◈ Mod &amp; Corak Permukaan Kaca</div>
+          </div>
+          <div class="seg-row" style="margin-bottom:9px;">
             <button class="seg-opt active" data-theme="light" type="button">Ceruk Kaca</button>
             <button class="seg-opt" data-theme="dark" type="button">Gelap Kaca</button>
             <button class="seg-opt" data-theme="auto" type="button">Ikut Jam</button>
           </div>
-        </div>
-
-        <div class="setting-group">
-          <div class="setting-label">Intensiti Liquid Glass</div>
           <div class="seg-row">
-            <button class="seg-opt" data-liquid="low" type="button">Ringan</button>
-            <button class="seg-opt" data-liquid="mid" type="button">Sederhana</button>
-            <button class="seg-opt active" data-liquid="high" type="button">Tinggi</button>
+            <button class="seg-opt active" data-tint="crystal" type="button">Kristal Bening</button>
+            <button class="seg-opt" data-tint="aurora" type="button">Aurora Pastel</button>
+            <button class="seg-opt" data-tint="frost" type="button">Frost Putih</button>
           </div>
         </div>
 
+        <!-- LIQUID BLUR INTENSITY & LIST DENSITY -->
         <div class="setting-group">
-          <div class="setting-label">Imbasan &amp; Storan</div>
+          <div class="setting-head">
+            <div class="setting-label">❖ Intensiti Liquid Glass &amp; Paparan</div>
+          </div>
+          <div class="seg-row four" style="margin-bottom:10px;">
+            <button class="seg-opt" data-liquid="low" type="button">Ringan</button>
+            <button class="seg-opt" data-liquid="mid" type="button">Sederhana</button>
+            <button class="seg-opt active" data-liquid="high" type="button">Tinggi</button>
+            <button class="seg-opt" data-liquid="ultra" type="button">Ultra</button>
+          </div>
+          <div class="seg-row">
+            <button class="seg-opt" data-density="compact" type="button">Padat</button>
+            <button class="seg-opt active" data-density="normal" type="button">Selesa</button>
+            <button class="seg-opt" data-density="large" type="button">Besar</button>
+          </div>
+        </div>
+
+        <!-- AUDIO & PLAYBACK CONTROLS -->
+        <div class="setting-group">
+          <div class="setting-head">
+            <div class="setting-label">♫ Kawalan Audio &amp; Pemasa Tidur</div>
+            <span class="setting-hint" id="sleepStatusHint">Pemasa: Mati</span>
+          </div>
+
+          <div style="font-size:11px; font-weight:700; color:var(--text-sub); margin-bottom:6px;">Mod Ulang Lagu</div>
+          <div class="seg-row" style="margin-bottom:11px;">
+            <button class="seg-opt" data-repeat="off" type="button">Mati</button>
+            <button class="seg-opt active" data-repeat="all" type="button">Ulang Semua</button>
+            <button class="seg-opt" data-repeat="one" type="button">Ulang 1 Lagu</button>
+          </div>
+
+          <div style="font-size:11px; font-weight:700; color:var(--text-sub); margin-bottom:6px;">Kelajuan Main</div>
+          <div class="seg-row four" style="margin-bottom:11px;">
+            <button class="seg-opt" data-speed="0.85" type="button">0.85x</button>
+            <button class="seg-opt active" data-speed="1" type="button">1.0x</button>
+            <button class="seg-opt" data-speed="1.15" type="button">1.15x</button>
+            <button class="seg-opt" data-speed="1.3" type="button">1.3x</button>
+          </div>
+
+          <div style="font-size:11px; font-weight:700; color:var(--text-sub); margin-bottom:6px;">Pemasa Tidur (Auto Henti)</div>
+          <div class="seg-row four">
+            <button class="seg-opt active" data-sleep="0" type="button">Mati</button>
+            <button class="seg-opt" data-sleep="15" type="button">15 Min</button>
+            <button class="seg-opt" data-sleep="30" type="button">30 Min</button>
+            <button class="seg-opt" data-sleep="60" type="button">60 Min</button>
+          </div>
+        </div>
+
+        <!-- VISUAL PREFERENCES TOGGLES -->
+        <div class="setting-group">
+          <div class="setting-head">
+            <div class="setting-label">⚙ Keutamaan Antara Muka</div>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-title">Animasi Equalizer Lagu Aktif</div>
+              <div class="toggle-sub">Tunjukkan bar gelombang bergerak pada lagu yang sedang dimainkan</div>
+            </div>
+            <button class="glass-switch on" id="toggleEqSwitch" type="button" aria-label="Animasi Equalizer"></button>
+          </div>
+          <div class="liquid-line"></div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-title">Auto Imbas Bila Pustaka Kosong</div>
+              <div class="toggle-sub">Buka pemilih lagu secara automatik jika tiada lagu tersimpan</div>
+            </div>
+            <button class="glass-switch on" id="toggleAutoScanSwitch" type="button" aria-label="Auto Imbas"></button>
+          </div>
+        </div>
+
+        <!-- STORAGE & LIBRARY ACTIONS -->
+        <div class="setting-group">
+          <div class="setting-head">
+            <div class="setting-label">▣ Imbasan &amp; Pengurusan Storan</div>
+          </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn-primary" id="settingsScanBtn" type="button">Scan local songs</button>
             <button class="btn-ghost" id="settingsFolderBtn" type="button">Pilih Folder</button>
             <button class="btn-ghost" id="clearLibraryBtn" type="button">Kosongkan</button>
           </div>
+        </div>
+
+        <div style="text-align:center; font-size:11px; color:var(--text-sub); padding-top:4px;">
+          Lyra Music Player · Crystal Liquid Glass Edition v2.4
         </div>
       </div>
     </div>
@@ -1172,7 +1509,7 @@
   </div>
 
   <script>
-    const PREF_KEY = "lyra_pref_v6";
+    const PREF_KEY = "lyra_pref_v7";
     const IDB_NAME = "LyraAudioStoreV1";
     const IDB_STORE = "tracks";
     const TAB_ORDER = ["songs", "singers", "albums", "folders", "favourites"];
@@ -1183,10 +1520,17 @@
       tab: "songs",
       sortAsc: true,
       shuffle: false,
-      accent: "#f43f5e",
-      accent2: "#fb7185",
-      themeMode: "light",
-      liquid: "high",
+      repeatMode: "all", // off | all | one
+      playbackRate: 1,
+      accent: "#0ea5e9",
+      accent2: "#38bdf8",
+      accentName: "Sky Cyan",
+      themeMode: "light", // light | dark | auto
+      glassTint: "crystal", // crystal | aurora | frost
+      liquid: "high", // low | mid | high | ultra
+      density: "normal", // compact | normal | large
+      showEq: true,
+      autoScanEmpty: true,
       favourites: [],
       currentId: null
     };
@@ -1198,6 +1542,8 @@
     let isScanning = false;
     let renderedLimit = RENDER_PAGE_SIZE;
     let currentFilteredCache = [];
+    let sleepEndTime = 0;
+    let sleepTimerInterval = null;
     const audio = document.getElementById("audioEngine");
     let activeGroupFilter = null;
     let activeQueue = [];
@@ -1291,18 +1637,30 @@
 
     function hexToRgba(hex, alpha) {
       const clean = hex.replace("#", "");
-      if (clean.length !== 6) return `rgba(244, 63, 94, ${alpha})`;
+      if (clean.length !== 6) return `rgba(14, 165, 233, ${alpha})`;
       const r = parseInt(clean.slice(0, 2), 16);
       const g = parseInt(clean.slice(2, 4), 16);
       const b = parseInt(clean.slice(4, 6), 16);
       return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
+    function updateLibraryStats() {
+      const artists = new Set(tracks.map((t) => t.artist || "Unknown artist")).size;
+      const albums = new Set(tracks.map((t) => t.album || "Album tidak diketahui")).size;
+      document.getElementById("statSongs").textContent = tracks.length;
+      document.getElementById("statArtists").textContent = artists;
+      document.getElementById("statAlbums").textContent = albums;
+      document.getElementById("statFavs").textContent = pref.favourites.length;
+    }
+
     function applyVisualSettings() {
       document.documentElement.style.setProperty("--accent", pref.accent);
       document.documentElement.style.setProperty("--accent-2", pref.accent2);
-      document.documentElement.style.setProperty("--accent-glow", hexToRgba(pref.accent, 0.36));
+      document.documentElement.style.setProperty("--accent-glow", hexToRgba(pref.accent, 0.38));
       document.documentElement.style.setProperty("--accent-soft", hexToRgba(pref.accent, 0.16));
+
+      const scaleMap = { compact: "0.88", normal: "1", large: "1.1" };
+      document.documentElement.style.setProperty("--row-scale", scaleMap[pref.density] || "1");
 
       let useDark = pref.themeMode === "dark";
       if (pref.themeMode === "auto") {
@@ -1311,20 +1669,87 @@
       }
 
       document.body.classList.toggle("theme-glass-dark", useDark);
-      document.body.classList.remove("liquid-high", "liquid-mid", "liquid-low");
+      document.body.classList.remove("glass-tint-aurora", "glass-tint-frost");
+      if (!useDark && pref.glassTint === "aurora") {
+        document.body.classList.add("glass-tint-aurora");
+      } else if (!useDark && pref.glassTint === "frost") {
+        document.body.classList.add("glass-tint-frost");
+      }
+
+      document.body.classList.remove("liquid-ultra", "liquid-high", "liquid-mid", "liquid-low");
       document.body.classList.add(`liquid-${pref.liquid || "high"}`);
+      document.body.classList.toggle("hide-eq", !pref.showEq);
+
+      audio.playbackRate = Number(pref.playbackRate) || 1;
 
       document.querySelectorAll("#accentSwatches .swatch-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.color.toLowerCase() === pref.accent.toLowerCase());
       });
       document.getElementById("customAccentPicker").value = pref.accent;
+      document.getElementById("accentNameHint").textContent = pref.accentName || "Kustom";
 
       document.querySelectorAll("[data-theme]").forEach((b) => {
         b.classList.toggle("active", b.dataset.theme === pref.themeMode);
       });
+      document.querySelectorAll("[data-tint]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tint === (pref.glassTint || "crystal"));
+      });
       document.querySelectorAll("[data-liquid]").forEach((b) => {
         b.classList.toggle("active", b.dataset.liquid === pref.liquid);
       });
+      document.querySelectorAll("[data-density]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.density === (pref.density || "normal"));
+      });
+      document.querySelectorAll("[data-repeat]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.repeat === (pref.repeatMode || "all"));
+      });
+      document.querySelectorAll("[data-speed]").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.speed) === Number(pref.playbackRate || 1));
+      });
+
+      document.getElementById("toggleEqSwitch").classList.toggle("on", Boolean(pref.showEq));
+      document.getElementById("toggleAutoScanSwitch").classList.toggle("on", Boolean(pref.autoScanEmpty));
+
+      const modeLabel = pref.themeMode === "dark" ? "Gelap Kaca" : pref.themeMode === "auto" ? "Ikut Jam" : "Ceruk Kaca";
+      const liqLabel = { low: "Ringan", mid: "Sederhana", high: "Tinggi", ultra: "Ultra" }[pref.liquid] || "Tinggi";
+      document.getElementById("activeThemeSummary").textContent = `${pref.accentName || "Kustom"} · ${modeLabel} · ${liqLabel}`;
+      updateLibraryStats();
+    }
+
+    function setSleepTimer(minutes) {
+      clearInterval(sleepTimerInterval);
+      document.querySelectorAll("[data-sleep]").forEach((b) => {
+        b.classList.toggle("active", Number(b.dataset.sleep) === minutes);
+      });
+
+      if (!minutes || minutes <= 0) {
+        sleepEndTime = 0;
+        document.getElementById("sleepStatusHint").textContent = "Pemasa: Mati";
+        showToast("Pemasa tidur dimatikan");
+        return;
+      }
+
+      sleepEndTime = Date.now() + minutes * 60 * 1000;
+      const updateHint = () => {
+        const leftMs = sleepEndTime - Date.now();
+        if (leftMs <= 0) {
+          clearInterval(sleepTimerInterval);
+          sleepEndTime = 0;
+          audio.pause();
+          syncPlayerUI();
+          document.getElementById("sleepStatusHint").textContent = "Pemasa: Mati";
+          document.querySelectorAll("[data-sleep]").forEach((b) => {
+            b.classList.toggle("active", Number(b.dataset.sleep) === 0);
+          });
+          showToast("Pemasa tidur tamat · Lagu dijeda");
+          return;
+        }
+        const minsLeft = Math.ceil(leftMs / 60000);
+        document.getElementById("sleepStatusHint").textContent = `Baki: ${minsLeft} min`;
+      };
+      updateHint();
+      sleepTimerInterval = setInterval(updateHint, 5000);
+      showToast(`Pemasa tidur aktif (${minutes} minit)`);
     }
 
     function parseFileMeta(file) {
@@ -1413,6 +1838,7 @@
       }
 
       renderedLimit = RENDER_PAGE_SIZE;
+      updateLibraryStats();
       renderView();
       syncPlayerUI();
       showToast(`${total} lagu selesai diimbas`);
@@ -1726,6 +2152,7 @@
       if (audio.src !== srcUrl) {
         audio.src = srcUrl;
       }
+      audio.playbackRate = Number(pref.playbackRate) || 1;
       audio.play().catch(() => {});
       syncPlayerUI();
       renderView(false);
@@ -1750,6 +2177,7 @@
         audio.src = srcUrl;
       }
 
+      audio.playbackRate = Number(pref.playbackRate) || 1;
       if (audio.paused) {
         audio.play().catch(() => {});
       } else {
@@ -1759,9 +2187,15 @@
       renderView(false);
     }
 
-    function playNext(step = 1) {
+    function playNext(step = 1, autoEnded = false) {
       const pool = activeQueue.length ? activeQueue : getFilteredTracks();
       if (!pool.length) return;
+
+      if (autoEnded && pref.repeatMode === "one" && pref.currentId) {
+        audio.currentTime = 0;
+        audio.play().catch(() => {});
+        return;
+      }
 
       if (pref.shuffle) {
         const randIdx = Math.floor(Math.random() * pool.length);
@@ -1770,6 +2204,12 @@
       }
 
       const idx = pool.findIndex((t) => t.id === pref.currentId);
+      if (autoEnded && pref.repeatMode === "off" && idx === pool.length - 1) {
+        audio.pause();
+        syncPlayerUI();
+        return;
+      }
+
       const nextIdx = idx < 0 ? 0 : (idx + step + pool.length) % pool.length;
       playTrackById(pool[nextIdx].id, pool);
     }
@@ -1785,6 +2225,7 @@
         showToast("Ditambahkan ke Favourites");
       }
       savePref();
+      updateLibraryStats();
       syncPlayerUI();
       renderView(false);
     }
@@ -1806,8 +2247,11 @@
         ? `${cur.artist} — ${cur.album}`
         : "Artis tidak diketahui";
       document.getElementById("fullPlayBtn").textContent = isPlaying ? "❚❚" : "▶";
-      document.getElementById("fullFavBtn").textContent = isFav ? "♥ Kegemaran" : "♡ Kegemaran";
+      document.getElementById("fullFavBtn").textContent = isFav ? "♥" : "♡";
       document.getElementById("shuffleToggleBtn").textContent = `Rawak: ${pref.shuffle ? "Aktif" : "Tutup"}`;
+
+      const repTxt = { off: "Mati", all: "Semua", one: "1 Lagu" }[pref.repeatMode] || "Semua";
+      document.getElementById("repeatToggleBtn").textContent = `Ulang: ${repTxt}`;
 
       syncMediaSession();
     }
@@ -1831,7 +2275,7 @@
 
     audio.addEventListener("play", syncPlayerUI);
     audio.addEventListener("pause", syncPlayerUI);
-    audio.addEventListener("ended", () => playNext(1));
+    audio.addEventListener("ended", () => playNext(1, true));
 
     document.getElementById("seekBar").addEventListener("input", (e) => {
       if (!audio.duration) return;
@@ -1855,18 +2299,30 @@
     });
 
     document.getElementById("miniPlayBtn").addEventListener("click", togglePlayPause);
-    document.getElementById("miniNextBtn").addEventListener("click", () => playNext(1));
+    document.getElementById("miniNextBtn").addEventListener("click", () => playNext(1, false));
     document.getElementById("miniFavBtn").addEventListener("click", () => toggleFavourite(pref.currentId));
 
     document.getElementById("fullPlayBtn").addEventListener("click", togglePlayPause);
-    document.getElementById("nextTrackBtn").addEventListener("click", () => playNext(1));
-    document.getElementById("prevTrackBtn").addEventListener("click", () => playNext(-1));
+    document.getElementById("nextTrackBtn").addEventListener("click", () => playNext(1, false));
+    document.getElementById("prevTrackBtn").addEventListener("click", () => playNext(-1, false));
     document.getElementById("fullFavBtn").addEventListener("click", () => toggleFavourite(pref.currentId));
+
     document.getElementById("shuffleToggleBtn").addEventListener("click", () => {
       pref.shuffle = !pref.shuffle;
       savePref();
       syncPlayerUI();
       showToast(pref.shuffle ? "Main rawak aktif" : "Main rawak ditutup");
+    });
+
+    document.getElementById("repeatToggleBtn").addEventListener("click", () => {
+      const order = ["all", "one", "off"];
+      const next = order[(order.indexOf(pref.repeatMode) + 1) % order.length];
+      pref.repeatMode = next;
+      savePref();
+      applyVisualSettings();
+      syncPlayerUI();
+      const label = { all: "Ulang semua lagu", one: "Ulang 1 lagu", off: "Ulang dimatikan" }[next];
+      showToast(label);
     });
 
     document.querySelectorAll("#catTabs .cat-tab").forEach((tab) => {
@@ -1937,6 +2393,7 @@
       btn.addEventListener("click", () => {
         pref.accent = btn.dataset.color;
         pref.accent2 = btn.dataset.color2;
+        pref.accentName = btn.dataset.name || "Aksen";
         savePref();
         applyVisualSettings();
       });
@@ -1945,6 +2402,7 @@
     document.getElementById("customAccentPicker").addEventListener("input", (e) => {
       pref.accent = e.target.value;
       pref.accent2 = e.target.value;
+      pref.accentName = "Warna Kustom";
       savePref();
       applyVisualSettings();
     });
@@ -1957,12 +2415,66 @@
       });
     });
 
+    document.querySelectorAll("[data-tint]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pref.glassTint = btn.dataset.tint;
+        if (pref.themeMode === "dark") pref.themeMode = "light";
+        savePref();
+        applyVisualSettings();
+      });
+    });
+
     document.querySelectorAll("[data-liquid]").forEach((btn) => {
       btn.addEventListener("click", () => {
         pref.liquid = btn.dataset.liquid;
         savePref();
         applyVisualSettings();
       });
+    });
+
+    document.querySelectorAll("[data-density]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pref.density = btn.dataset.density;
+        savePref();
+        applyVisualSettings();
+      });
+    });
+
+    document.querySelectorAll("[data-repeat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pref.repeatMode = btn.dataset.repeat;
+        savePref();
+        applyVisualSettings();
+        syncPlayerUI();
+      });
+    });
+
+    document.querySelectorAll("[data-speed]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pref.playbackRate = Number(btn.dataset.speed) || 1;
+        audio.playbackRate = pref.playbackRate;
+        savePref();
+        applyVisualSettings();
+        showToast(`Kelajuan main ${pref.playbackRate}x`);
+      });
+    });
+
+    document.querySelectorAll("[data-sleep]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setSleepTimer(Number(btn.dataset.sleep) || 0);
+      });
+    });
+
+    document.getElementById("toggleEqSwitch").addEventListener("click", () => {
+      pref.showEq = !pref.showEq;
+      savePref();
+      applyVisualSettings();
+    });
+
+    document.getElementById("toggleAutoScanSwitch").addEventListener("click", () => {
+      pref.autoScanEmpty = !pref.autoScanEmpty;
+      savePref();
+      applyVisualSettings();
     });
 
     document.getElementById("clearLibraryBtn").addEventListener("click", async () => {
@@ -2005,10 +2517,10 @@
         audio.pause();
       });
       navigator.mediaSession.setActionHandler("previoustrack", () => {
-        playNext(-1);
+        playNext(-1, false);
       });
       navigator.mediaSession.setActionHandler("nexttrack", () => {
-        playNext(1);
+        playNext(1, false);
       });
     }
 
@@ -2019,10 +2531,11 @@
       });
 
       tracks = await loadTracksFromDb();
+      updateLibraryStats();
       renderView(true);
       syncPlayerUI();
 
-      if (!tracks.length) {
+      if (!tracks.length && pref.autoScanEmpty) {
         setTimeout(() => runAutoScan(false), 350);
       }
     }
